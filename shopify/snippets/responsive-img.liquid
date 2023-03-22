@@ -1,0 +1,48 @@
+{%- liquid
+	if imageMobile == nil
+		assign imageMobile = image
+	endif 
+	unless imageWidth
+		assign imageWidth = image.width
+	endunless 
+-%}
+
+
+<picture>
+	<source 
+		srcset="
+			{%- if image.width >= 992 -%}{{ image | image_url: width: 992 }} 992w,{%- endif -%}
+			{%- if image.width >= 1024 -%}{{ image | image_url: width: 1024 }} 1024w,{%- endif -%}
+			{%- if image.width >= 1280 -%}{{ image | image_url: width: 1280 }} 1280w,{%- endif -%}
+			{%- if image.width >= 1440 -%}{{ image | image_url: width: 1440 }} 1440w,{%- endif -%}
+			{%- if image.width >= 1600 -%}{{ image | image_url: width: 1600 }} 1600w,{%- endif -%}
+			{%- if image.width >= 1980 -%}{{ image | image_url: width: 1980 }} 1980w,{%- endif -%}
+			{%- if image.width >= 2160 -%}{{ image | image_url: width: 2160 }} 2160w,{%- endif -%}
+			{{ image | image_url: width: 1280 }} 1280w
+		"
+		sizes="100vw"		
+		media="(min-width: 769px)" />
+
+	<source	
+		srcset="
+			{%- if imageMobile.width >= 160 -%}{{ imageMobile | image_url: width: 160 }} 160w,{%- endif -%}
+			{%- if imageMobile.width >= 160 -%}{{ imageMobile | image_url: width: 240 }} 240w,{%- endif -%}
+			{%- if imageMobile.width >= 320 -%}{{ imageMobile | image_url: width: 320 }} 320w,{%- endif -%}
+			{%- if imageMobile.width >= 375 -%}{{ imageMobile | image_url: width: 375 }} 375w,{%- endif -%}
+			{%- if imageMobile.width >= 550 -%}{{ imageMobile | image_url: width: 550 }} 550w,{%- endif -%}
+			{%- if imageMobile.width >= 750 -%}{{ imageMobile | image_url: width: 750 }} 750w,{%- endif -%}			
+		"
+		sizes="100vw" />
+	<img 
+		{% unless lazy_load == false %}loading="lazy"{% endunless %}
+		{% if classes != blank %}class="{{ classes }}"{% endif %}				 
+		src="{{ imageMobile | image_url: width: imageWidth }}" 
+		{% if slideshow %}data-splide-lazy="{{ imageMobile | image_url: width: imageWidth }}"{% endif %}			
+		alt="{% if image.alt != blank %}{{ image.alt }}{% else %}{{ imageAlt }}{% endif %}"
+		width="{{ image.width }}"
+    height="{{ image.width | divided_by: image.aspect_ratio }}"
+		{% if imageFocal %}
+			style="--image-focal: {{ imageFocal }}"
+		{% endif %}		
+	>
+</picture>

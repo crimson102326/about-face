@@ -1,0 +1,47 @@
+{% comment %}
+    Renders a collection card
+
+    Accepts:
+    - card_collection: {Object} Collection Liquid object
+    - media_aspect_ratio: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+    - columns: {Number} 
+    - extend_height: {Boolean} Card height extends to available container space. Default: false (optional)
+    
+    Usage:
+    {% render 'card-collection' %}
+{% endcomment %}
+
+{%- liquid
+  assign ratio = 1
+  if collection.featured_image and aspect_ratio == 'portrait'
+    assign ratio = 0.8
+  elsif collection.featured_image and aspect_ratio == 'adapt'
+    assign ratio = collection.featured_image.aspect_ratio
+  endif
+  if ratio == 0 or ratio == nil
+    assign ratio = 1
+  endif
+-%}
+
+
+<div class="media media-ratio {% unless collection.featured_image %}no-image container flex aic{% endunless %}" style="--media-ratio:{{ 1 | divided_by: ratio | times: 100 }}%">
+  <a{% if collection == blank %} role="link" aria-disabled="true"{% else %} href="{{ collection.url }}"{% endif %}>
+    {%- if collection.featured_image -%}
+      {% render 'responsive-img', image: collection.featured_image, imageWidth: '550' %}
+    {%- endif -%}  
+  </a>
+</div>    
+<div class="collection-list__item-content">  
+  <h3 class="h6">
+    <a{% if collection == blank %} role="link" aria-disabled="true"{% else %} href="{{ collection.url }}"{% endif %} class="link-styled">
+      {%- if collection.title != blank -%}
+        {{- collection.title | escape -}}
+      {%- else -%}
+        {{ 'onboarding.collection_title' | t }}
+      {%- endif -%}              
+    </a>
+  </h3>
+  {%- if collection.description != blank -%}
+    <p>{{- collection.description | strip_html | truncatewords: 12 -}}</p>                          
+  {%- endif -%}
+</div>

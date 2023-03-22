@@ -1,0 +1,134 @@
+@media screen and (max-width: 768px) {  
+  .multicolumn-styles .col-content--floating .container {
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  .multicolumn-styles .media {
+    width: 100%;
+  }
+  .multicolumn-styles .block-layout--1 .media {
+    min-height: 336px;
+  }
+  .multicolumn-styles .mobile-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }           
+  .multicolumn-styles .mobile-scroll .container {
+    flex: 0 0 94%;              
+    gap: 1rem;          
+  }
+  .multicolumn-styles .block-layout--3.mobile-scroll {          
+    gap: 0;      
+  }
+  .multicolumn-styles .block-layout--3.col-content--floating.mobile-scroll .container {
+    justify-content: flex-end;     
+  }
+  .multicolumn-styles .block-layout--3.mobile-scroll .content.content--floating {          
+    width: calc(100% - 1rem);
+  }    
+
+  .multicolumn-styles .block-layout--3.mobile-scroll .container {          
+    flex: 0 0 98%;
+    gap: 1rem;
+    padding-right: 1rem;
+  }    
+
+  .multicolumn-styles .block-layout--3 .col--two-thirds {
+    display: flex;
+    flex: 0 0 100%;      
+  }    
+  .multicolumn-styles .block-layout--3.mobile-grid,
+  .multicolumn-styles .mobile-grid .col--two-thirds {
+    flex-direction: column;
+  }
+  .multicolumn-styles .mobile-grid .col--two-thirds {
+    gap: 1rem;
+  }
+  .multicolumn-styles .mobile-grid:not(.block-layout--3) {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .multicolumn-styles .mobile-grid:not(.block-layout--3) .container {
+    flex: 0 0 calc(50% - 8px);
+  }
+  .multicolumn-styles .mobile-grid:not(.block-layout--3) h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+@media screen and (min-width: 769px) {            
+  .multicolumn-styles .block-layout--4 > .container {
+    flex: 0 0 calc(25% - 15px);
+  }
+  .multicolumn-styles .block-layout--2 > .container,
+  .multicolumn-styles .block-layout--3.col-content--floating > .container {
+    flex: 0 0 calc(50% - 10px);
+  }  
+  .multicolumn-styles .block-layout--3:not(.col-content--floating) > .container:first-child {
+    flex-direction: column;
+    flex: 0 0 calc(40% - 10px);
+  }
+  .multicolumn-styles .block-layout--3 > .container:first-child .media {
+    height: 100%;
+  }
+  .multicolumn-styles .block-layout--3.col-content--floating > .container:first-child .media {
+    max-height: 740px;
+    width: 100%;
+  }
+  .multicolumn-styles .block-layout--3.col-content--floating .col--two-thirds {
+    width: 100%;
+  }
+  .multicolumn-styles .block-layout--3.col-content--floating .col--two-thirds .media {
+    max-height: 360px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .multicolumn-styles .block-layout--3:not(.col-content--floating) .col--two-thirds {
+    flex-direction: column;
+    flex: 0 0 calc(60% - 10px);
+  }    
+  .multicolumn-styles .block-layout--3 .col--two-thirds > .container:first-child {
+    margin-bottom: 20px;      
+  }
+  .multicolumn-styles .block-layout--3.padded-layout:not(.col-content--floating) .col--two-thirds {
+    margin-top: 36px;
+    margin-left: -36px;
+    z-index: 1;
+  }
+  .multicolumn-styles .block-layout--3.padded-layout:not(.col-content--floating) .col--two-thirds > .container:nth-child(2) {      
+    margin-left: 56px;
+    margin-top: -56px;
+    z-index: 2;
+  }
+  .multicolumn-styles .block-layout--3.padded-layout.col-content--floating  .col--two-thirds {
+    margin-top: 20px;      
+  }
+  .multicolumn-styles .block-layout--3.padded-layout.col-content--floating  .col--two-thirds > .container {      
+    max-width: 65%;        
+  }
+  .multicolumn-styles .block-layout--3.padded-layout.col-content--floating  .col--two-thirds > .container:nth-child(2) {      
+    margin-left: auto;
+  }
+  .multicolumn-styles .padded-layout:not(.block-layout--3) > .container:nth-child(even) {
+    top: 1rem;      
+  }  
+}
+
+.multicolumn-styles .section__background {
+  background-color: var(--bg-color);
+}
+
+.multicolumn-styles .block-layout--1 .container {
+  flex: 0 0 100%;              
+}
+
+.multicolumn-styles .content.content--floating {
+  padding: 24px;
+}
+
+.multicolumn-styles .rte {
+  max-width: 414px;
+}
+

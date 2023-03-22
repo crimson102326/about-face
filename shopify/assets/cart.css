@@ -1,0 +1,23 @@
+.free-shipping-calculator {
+  font-size: 12.8px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.free-shipping-calculator label {
+  margin-bottom: 1rem;
+}
+
+progress {
+  width: min(100%, 230px);
+  border-radius: 0;
+  height: 2px;
+}
+
+progress::-webkit-progress-value {
+  background-color: #525252;  
+}
+
+progress::-webkit-progress-bar {
+  background-color: #D4D4D4;
+}

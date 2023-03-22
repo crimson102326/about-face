@@ -1,0 +1,137 @@
+{{ 'utilities-page.css' | asset_url | stylesheet_tag }}
+
+{%- assign menu = linklists[section.settings.menu].links -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .section-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+
+  @media screen and (min-width: 769px) {        
+    #shopify-section-{{ section.id }} .section-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-padding page-width">
+  <h1 class="visually-hidden">{{ page.title | escape }}</h1>
+  <div class="flex flex--mobile">
+    <div class="utilities__sidebar">
+      {%- if menu.size > 0 -%}
+        <ul class="list-unstyled">
+          {%- for link in menu -%}            
+            {%- if link.levels > 0 -%}
+              <li>
+                <div class="h2">{{ link.title }}</div>                  
+
+                <ul class="utilities__subnav list-unstyled">
+                {% for child_link in link.links %}  
+                  <li class="tab-trigger link-styled--reverse" data-trigger="{{ child_link.title | handleize }}">
+                    {{ child_link.title }}
+                  </li>                  
+                {% endfor %}      
+                </ul>
+              </li>
+            {%- else -%}
+              <li class="tab-trigger link-styled--reverse" data-trigger="{{ link.title | handleize }}">
+                {{ link.title }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}    
+        </ul>              
+
+        <div class="flex jce aic">
+          <select name="utilities-sidebar-select" id="UtilitiesSidebarSelect" class="container">
+            {%- for link in menu -%}            
+              {%- if link.levels > 0 -%}
+                <optgroup label="{{ link.title }}">
+                  {% for child_link in link.links %}  
+                    <option value="{{ child_link.title | handleize }}">{{ child_link.title }}</option>
+                  {%- endfor -%}
+                </optgroup>
+              {%- else -%}
+                <option value="{{ link.title | handleize }}">{{ link.title }}</option>            
+              {%- endif -%}            
+            {%- endfor -%}          
+          </select>
+          <span class="select-icon flex content--floating">{% render 'icon', icon: 'carret' %}</span>
+        </div>        
+      {%- endif -%}  
+    </div>
+
+    <div class="utilities__content">
+      {%- for block in section.blocks -%}
+        {%- assign _page = pages[block.settings.page] -%}
+  
+        <div id="{{ _page.title | handleize }}" class="utilities__item{% if forloop.first %} utilities__item--active{% endif %}">                
+          <h2>{{ _page.title }}</h2>
+          
+          <div class="rte">{{ _page.content }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'utilities-page.js' | asset_url }}" defer="defer"></script>
+
+
+{% schema %}
+  {
+    "name": "t:sections.utilities.name",
+    "tag": "section",    
+    "class": "section-utilities",    
+    "settings": [  
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "t:sections.utilities.settings.menu.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.padding.section_padding_heading"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_top",
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_bottom",
+        "default": 50
+      }
+    ],
+    "blocks": [      
+      {
+        "name": "t:sections.utilities.blocks.content.name",
+        "type": "content",        
+        "settings": [          
+          {
+            "type": "page",
+            "id": "page",
+            "label": "t:sections.utilities.blocks.content.settings.label"
+          }
+        ]
+      }
+    ],    
+    "presets": [
+      {
+        "name": "t:sections.utilities.presets.name"
+      }
+    ]
+  }
+{% endschema %}

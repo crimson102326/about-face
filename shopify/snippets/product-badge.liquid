@@ -1,0 +1,10 @@
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+{%- if product.available == false -%}
+  <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+{%- else -%}
+  {%- if current_variant.compare_at_price > current_variant.price -%}
+    <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+  {%- endif -%}
+{%- endif -%}

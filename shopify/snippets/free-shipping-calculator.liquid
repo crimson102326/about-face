@@ -1,0 +1,11 @@
+<div class="free-shipping-calculator flex flex--column">        
+  {%- assign cart_total = cart.total_price | times: 0.01 -%}        
+  {%- assign amount_til_free_shipping = settings.free_shipping_threashold | minus: cart_total -%}
+
+  {%- if cart_total >= settings.free_shipping_threashold -%}    
+    {{ 'general.cart.free_shipping' | t }}
+  {%- else -%}                              
+    <label for="freeShippingProgress">{{ 'general.cart.til_free_shipping' | t: amount: amount_til_free_shipping }}</label>
+    <progress id="freeShippingProgress" value="{{ cart_total | divided_by: settings.free_shipping_threashold | times: 100 }}" max="100">{{ cart_total | divided_by: settings.free_shipping_threashold | times: 100 -}}%</progress>
+  {%- endif -%}
+</div>      

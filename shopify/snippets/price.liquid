@@ -1,0 +1,85 @@
+{% comment %}
+    Renders a list of product's price (regular, sale)
+
+    Accepts:
+    - product: {Object} Product Liquid object (optional)
+    - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+    - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
+    - price_class: {String} Adds a price class to the price element (optional)
+
+    Usage:
+    {% render 'price', product: product %}
+{% endcomment %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign available = current_variant.available | default: false
+  assign compare_at_price = current_variant.compare_at_price
+  assign price = current_variant.price | default: 1999
+  assign money_price = price | money  
+  assign min_price = product.price_min | money
+  assign max_price = product.price_max | money
+
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+    assign min_price = product.price_min | money_with_currency  
+    assign max_price = product.price_max | money_with_currency  
+  endif
+-%}
+
+<div id="price-{{ section_id }}" class="price flex aic flex--wrap flex--gap" role="status"  style="--flex-gap: 0 .5rem">  
+  {%- if product.price_varies and show_price_varies %}
+    <span class="price-varies__label">From</span>
+    <span class="price-item price-item--regular price-item--varies" aria-label="{{ 'products.product.price.price_varies' | t: min_price: min_price, max_price: max_price }}">
+      {{- min_price -}}
+    </span>   
+    {%- if compare_at_price > price -%}                
+      <s class="price-item price-item--compare" aria-label="{{ 'products.product.price.regular_price' | t }}">
+        {% if settings.currency_code_enabled %}
+          {{ compare_at_price | money_with_currency }}
+        {% else %}
+          {{ compare_at_price | money }}
+        {% endif %}
+      </s>      
+    {%- endif -%}     
+  {%- else -%}      
+    {%- capture price_label -%}{%- if compare_at_price != blank -%}{{ 'products.product.price.sale_price' | t }}{%- else -%}{{ 'products.product.price.regular_price' | t }}{%- endif -%}{%- endcapture -%}      
+    <span class="price-item price-item--regular" aria-label="{{ price_label }}">{{ money_price }}</span>                  
+    {%- if compare_at_price > price -%}                
+      <s class="price-item price-item--compare" aria-label="{{ 'products.product.price.regular_price' | t }}">
+        {% if settings.currency_code_enabled %}
+          {{ compare_at_price | money_with_currency }}
+        {% else %}
+          {{ compare_at_price | money }}
+        {% endif %}
+      </s>
+      {%- if show_badges -%}
+        <span class="badge badge--sale">
+          {{ 'products.product.on_sale' | t }}
+        </span>        
+      {%- endif -%}        
+    {%- endif -%}
+  {%- endif -%}        
+  {%- if show_badges and available == false -%}      
+    <span class="badge badge--sold">
+      {{ 'products.product.sold_out' | t }}
+    </span>      
+  {%- endif -%}
+  {%- if unit_price -%}
+    <div class="price__unit-price">
+      <small {% if current_variant.unit_price_measurement == nil %}hidden aria-hidden="true"{% endif %}>
+        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+        <span>
+          <span>{{- current_variant.unit_price | money -}}</span>
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+          <span>
+            {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+              {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+            {%- endif -%}
+            {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+          </span>
+        </span>
+      </small>
+    </div>    
+  {%- endif -%}
+</div>

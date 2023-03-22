@@ -1,0 +1,175 @@
+{% comment %}
+    Renders a product card
+
+    Accepts:
+    - _product: {Object} Product Liquid object (optional)
+    - settings.card_image_ratio: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+    - show_secondary_image: {Boolean} Show the secondary image on hover. Default: false (optional)
+    - show_vendor: {Boolean} Show the product vendor. Default: false
+    - show_rating: {Boolean} Show the product rating. Default: false
+    - extend_height: {Boolean} Card height extends to available container space. Default: true (optional)
+    - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+    - show_quick_add: {Boolean} Show the quick add button.
+    - section_id: {String} The ID of the section that contains this card.
+
+    Usage:
+    {% render 'product-card', show_vendor: section.settings.show_vendor %}
+{% endcomment %}
+
+{%- if product and product != empty -%}
+  {%- liquid
+    assign ratio = 1
+    if product.featured_media and settings.card_image_ratio == 'portrait'
+      assign ratio = 0.8
+    elsif product.featured_media and settings.card_image_ratio == 'adapt'
+      assign ratio = product.featured_media.aspect_ratio
+    endif
+    if ratio == 0 or ratio == nil
+      assign ratio = 1
+    endif
+
+    assign variant_type = variant_picker | default: settings.variant_picker
+  -%}
+
+  <div id="{{ product.id }}" class="product-card">
+    {%- if product.featured_media -%}
+      <div class="product-card__media container media media-ratio" style="--media-ratio:{{ 1 | divided_by: ratio | times: 100 }}%">              
+        <a href="{{ product.url | within: collection }}">
+          <div class="media--primary">                    
+            {% render 'responsive-img', image: product.featured_media, imageWidth: '550' %}            
+          </div>        
+          {%- if product.media[1] != nil and settings.card_show_secondary_image -%}
+            <div class="media--rollover visually-hidden">
+              {% render 'responsive-img', image: product.media[1], imageWidth: '550' %}              
+            </div>
+          {%- endif -%}        
+        </a>  
+
+        <div class="product-info__floating content--floating content--full-width{% if card_layout_floating %} color-schema-gradient{% endif %}">
+          {%- if card_layout_floating == false -%}
+            {% render 'product-badge', product: product %}  
+          {%- else -%}
+          
+            {%- if card_layout_floating -%}
+              {% render 'product-badge', product: product %}  
+            {%- endif -%}
+            <div class="product-card__info flex jcb flex--mobile">
+              <div>          
+                <div class="product-card__title">
+                  <a href="{{ product.url | within: collection }}" class="link-styled--reverse">{{ product.title | escape }}</a>
+                </div>
+          
+                {%- if settings.card_show_vendor -%}
+                  <div class="product-card__vendor text-uppercase" aria-label="{{ 'accessibility.vendor' | t }}">
+                    {{ product.vendor }}                      
+                  </div>      
+                {%- endif -%}      
+              </div>
+              <div class="price-rating__wrapper">          
+                {%- if settings.card_show_rating and product.metafields.reviews.rating.value != blank -%}
+                  {% render 'rating', product: product %}
+                {%- endif -%}                    
+      
+                {% render 'price', product: product, show_price_varies: settings.card_show_price_varies, section_id: section_id %}
+              </div>        
+            </div>                                
+          {%- endif -%}        
+        </div>        
+      </div>
+    {%- endif -%}
+
+    <div class="product-card__info{% if card_layout_floating %} product-card--floating{% endif %}">            
+      {%- unless card_layout_floating -%}
+        <div {% unless variant_picker == 'dropdown' %}class="flex jcb flex--mobile"{% endunless %}>
+          <div>          
+            <div class="product-card__title">
+              <a href="{{ product.url | within: collection }}" class="link-styled--reverse">
+                {{ product.title | escape }}
+              </a>
+            </div>
+      
+            {%- if settings.card_show_vendor -%}
+              <div class="product-card__vendor text-uppercase" aria-label="{{ 'accessibility.vendor' | t }}">
+                {{ product.vendor }}                      
+              </div>      
+            {%- endif -%}      
+          </div>
+          <div class="price-rating__wrapper">       
+          {%- if settings.card_show_rating and product.metafields.reviews.rating.value != blank -%}
+            {% render 'rating', product: product %}
+          {%- endif -%}                    
+  
+            {% render 'price', product: product, show_price_varies: settings.card_show_price_varies, section_id: section_id %}
+          </div>        
+        </div>            
+      {%- endunless -%}      
+
+      {%- if settings.card_enable_quick_add == 'none' -%}
+        {% render 'variant-picker', product: product, variant_picker: variant_type %}
+      {%- else -%}
+        <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+        {%- assign product_form_id = 'product-form-' | append: section_id -%}
+
+        <product-form>
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            {% render 'icon' with 'icon-error' %}
+            <span class="product-form__error-message"></span>
+          </div>
+
+          {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
+
+            {% render 'variant-picker', product: product, variant_picker: variant_type %}  
+
+            <div class="loading-overlay__spinner" hidden>
+              <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </div>
+
+            <button
+              type="submit"
+              name="add"
+              class="product-form__submit btn btn--primary content--full-width"
+              {% if settings.card_enable_quick_add != 'button' and variant_type != 'dropdown' %}hidden{% endif %}
+              {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
+                <span>
+                  {%- if product.selected_or_first_available_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>                
+            </button>                          
+          {%- endform -%}
+        </product-form>
+      {%- endif -%}      
+    </div>    
+  </div>
+{%- else -%}
+  <div class="product-card">    
+    <div class="placeholder container">
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg content--floating' }}
+    </div>            
+    <div class="product-card__info">            
+      <div class="flex jcb">              
+        <div>
+          <div class="product-card__title">
+            <a role="link" aria-disabled="true">
+              {{ 'onboarding.product_title' | t }}
+            </a>            
+          </div>
+    
+          {%- if settings.card_show_vendor -%}
+            <div class="product__vendor">
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>              
+            </div>      
+          {%- endif -%}      
+        </div>
+        <div>                    
+          {% render 'price', product: product %}
+        </div>        
+      </div>            
+    </div>    
+  </div>
+{%- endif -%}

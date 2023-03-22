@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "utilities",
+      "blocks": {
+        "d8a5cedf-2898-4b71-a752-03bf0eac4b08": {
+          "type": "content",
+          "settings": {
+            "page": "terms-of-service"
+          }
+        },
+        "bba888ee-ad35-41be-a0a3-05e548f09ac9": {
+          "type": "content",
+          "settings": {
+            "page": "size-guide"
+          }
+        },
+        "52be63b5-b08a-46c2-8d02-587c811a99fa": {
+          "type": "content",
+          "settings": {
+            "page": "test"
+          }
+        }
+      },
+      "block_order": [
+        "d8a5cedf-2898-4b71-a752-03bf0eac4b08",
+        "bba888ee-ad35-41be-a0a3-05e548f09ac9",
+        "52be63b5-b08a-46c2-8d02-587c811a99fa"
+      ],
+      "settings": {
+        "menu": "utilities",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

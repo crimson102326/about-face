@@ -1,0 +1,17 @@
+.breadcrumbs {
+  font-size: 12.8px;
+  line-height: 16px;
+  text-transform: capitalize;    
+}
+
+.breadcrumbs span[aria-hidden="true"] {
+  margin: 0 0.5rem;
+}
+
+.breadcrumbs span {
+  font-weight: 600;
+}
+
+.template-collection .breadcrumbs {
+  padding: 12px 1rem;
+}

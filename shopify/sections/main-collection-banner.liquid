@@ -1,0 +1,218 @@
+{%- liquid
+  if section.settings.show_collection_image and collection.image
+    assign image = true
+    assign mobile_image = collection.image  
+
+    if section.settings.image_mobile != nil
+      assign mobile_image = section.settings.image_mobile  
+    endif
+  endif  
+-%}
+
+{%- style -%}
+  {%- unless image -%}  
+    .section-collection-banner .content--wrapper {
+      margin-top: 56px;
+    }
+  {%- endunless -%}
+  {%- if image -%}
+    @media screen and (max-width: 768px) {    
+      .section-collection-banner .image-height {
+        height: {{ section.settings.mobile_image_height }}px;       
+      }        
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div class="container flex scroll-animation animation-scale {{ section.settings.content_position }} {% if image %}image-height{% endif %}" {% if image %}style="--image-height: {{ section.settings.image_height }}"{% endif %}>  
+  {%- if image -%}            
+    <div class="media--cover">          
+      {%- render 'responsive-img', image: collection.image, imageMobile: mobile_image, imageFocal: section.settings.image_focal, imageWidth: '1440', lazy_load: false -%}          
+    </div>
+  {%- endif -%}    
+
+  <div class="content--wrapper text-{{ section.settings.text_alignment }}{% if image %} content--floating {{ section.settings.color_schema }} {% if section.settings.color_schema == 'color-schema-gradient' %} content--full-width{% endif %}{% endif %}" {% unless section.settings.color_schema == 'color-schema-gradient' %}style="--content-max-width:882px"{% endunless %}>          
+    <div class="content">
+      <h1 class="h0">
+        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+        {{- collection.title | escape -}}
+        <sup class="content--floating">{{ collection.all_products_count }}</sup>        
+      </h1>
+
+      {%- if section.settings.show_collection_description and collection.description != blank -%}
+        <div class="rte">{{ collection.description }}</div>
+      {%- endif -%}      
+    </div>    
+  </div>  
+</div>
+
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-banner.name",
+  "class": "section section-collection-banner has-image",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": false,
+      "label": "t:sections.main-collection-banner.settings.show_collection_image.label",
+      "info": "t:sections.main-collection-banner.settings.show_collection_image.info"
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "options": [
+        {
+          "value": "512px",
+          "label": "t:sections.all.image_height.options__1.label"
+        },
+        {
+          "value": "768px",
+          "label": "t:sections.all.image_height.options__2.label"
+        },
+        {
+          "value": "1024px",
+          "label": "t:sections.all.image_height.options__3.label"
+        },        
+        {
+          "value": "auto",
+          "label": "t:sections.all.image_height.options__5.label"
+        }
+      ],
+      "default": "auto",
+      "label": "t:sections.all.image_height.label"
+    },
+    {
+      "type": "select",
+      "id": "image_focal",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.all.image_focal.options__4.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.image_focal.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.all.image_focal.options__5.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.image_focal.label"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "options": [
+        {
+          "value": "ais jcs",
+          "label": "t:sections.all.content_position.options__1.label"
+        },
+        {
+          "value": "ais jcc",
+          "label": "t:sections.all.content_position.options__2.label"
+        },
+        {
+          "value": "ais jce",
+          "label": "t:sections.all.content_position.options__3.label"
+        },
+        {
+          "value": "aic jcs",
+          "label": "t:sections.all.content_position.options__4.label"
+        },
+        {
+          "value": "aic jcc",
+          "label": "t:sections.all.content_position.options__5.label"
+        },
+        {
+          "value": "aic jce",
+          "label": "t:sections.all.content_position.options__6.label"
+        },
+        {
+          "value": "aie jcs",
+          "label": "t:sections.all.content_position.options__7.label"
+        },
+        {
+          "value": "aie jcc",
+          "label": "t:sections.all.content_position.options__8.label"
+        },
+        {
+          "value": "aie jce",
+          "label": "t:sections.all.content_position.options__9.label"
+        }
+      ],
+      "default": "aic jcc",
+      "label": "t:sections.all.content_position.label"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.all.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.all.text_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.text_alignment.label"
+    },
+    {
+      "type": "select",
+      "id": "color_schema",
+      "label": "t:settings_schema.colors.settings.color_schema_heading.label",
+      "options": [
+        {"value": "color-schema-1","label": "t:settings_schema.colors.settings.color_schema_1.label"},
+        {"value": "color-schema-2","label": "t:settings_schema.colors.settings.color_schema_2.label"},
+        {"value": "color-schema-3","label": "t:settings_schema.colors.settings.color_schema_3.label"},
+        {"value": "color-schema-4","label": "t:settings_schema.colors.settings.color_schema_4.label"},            
+        {"value": "color-schema-gradient","label": "t:settings_schema.colors.settings.color_schema_5.label"},
+        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_6.label"},
+        {"value": "color-schema-opaque","label": "t:settings_schema.colors.settings.color_schema_7.label"}
+      ],
+      "default": "color-schema-1",
+      "info": "t:settings_schema.colors.settings.color_schema_heading.info"
+    },
+    {
+      "type": "header",
+      "content": "Mobile controls"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.all.image_mobile.label"
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_height",
+      "min": 250,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Image height",
+      "default": 400
+    }
+  ]
+}
+{% endschema %}

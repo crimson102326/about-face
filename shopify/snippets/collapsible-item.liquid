@@ -1,0 +1,14 @@
+<details class="collapsible-item{% if open_first and first_item %} details--active{% endif %}" {% if open_first and first_item %}open{% endif %}>  
+  <summary>              
+    <h2 class="h6 flex aic jcb content--full-width">
+      {{ heading }}
+      <span class="details__icon"></span>
+    </h2>                            
+  </summary>
+  <div class="details__content">
+    <div class="details__content-inner">
+      {{ content }}
+      {{ page_content }}
+    </div>    
+  </div>
+</details>          

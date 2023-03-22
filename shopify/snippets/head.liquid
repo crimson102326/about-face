@@ -1,0 +1,127 @@
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+{%- if settings.favicon != blank -%}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{%- endif -%}
+
+{%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+{%- endunless -%}
+
+{%- unless settings.type_body_font.system? -%}
+  <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+{%- endunless -%}
+{%- unless settings.type_header_font.system? -%}
+  <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+{%- endunless -%}
+
+<link rel="preload" href="{{ 'main.css' | asset_url }}" as="style">
+<link rel="preload" href="{{ 'main.js' | asset_url }}" as="script">
+
+<title>
+  {{ page_title }}
+  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+</title>
+
+{% if page_description %}
+  <meta name="description" content="{{ page_description | escape }}">
+{% endif %}
+
+{% render 'meta-tags' %}
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  {%- assign js_enabled = true -%}
+</script>
+
+{% comment %} Translations {% endcomment %}
+<script>
+  window.shopUrl = '{{ request.origin }}';
+  window.routes = {
+    cart_add_url: '{{ routes.cart_add_url }}',
+    cart_change_url: '{{ routes.cart_change_url }}',
+    cart_update_url: '{{ routes.cart_update_url }}',
+    cart_url: '{{ routes.cart_url }}',
+    predictive_search_url: '{{ routes.predictive_search_url }}'
+  };
+  
+  window.cartStrings = {
+    error: `{{ 'sections.cart.cart_error' | t }}`,
+    quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+  }
+  
+  window.variantStrings = {
+    addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+    soldOut: `{{ 'products.product.sold_out' | t }}`,
+    unavailable: `{{ 'products.product.unavailable' | t }}`,
+  }
+  
+  window.accessibilityStrings = {
+    imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+    shareSuccess: `{{ 'general.share.success_message' | t }}`,
+    pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+    playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+  }
+</script>
+
+{% render 'variables' %}
+
+{%- if js_enabled -%}
+    
+{%- endif -%}
+
+<link id="MainCssPath" rel="stylesheet" href="{{ 'main.css' | asset_url }}" type="text/css" media="all">
+
+<script id="MainJsPath" src="{{ 'main.js' | asset_url }}" defer="defer"></script>
+
+{%- if request.page_type == 'collection' or request.page_type == 'search' -%}    
+  {{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
+  {{ 'collection.css' | asset_url | stylesheet_tag }}
+  {{ 'product-card.css' | asset_url | stylesheet_tag }}  
+  {{ 'variants.css' | asset_url | stylesheet_tag }}
+  {{ 'pagination.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>  
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  <link rel="preload" href="{{ 'product.css' | asset_url }}" as="style">  
+  {{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
+  {{ 'product.css' | asset_url | stylesheet_tag }} 
+  {{ 'variants.css' | asset_url | stylesheet_tag }}   
+{%- endif -%}
+
+{%- if request.page_type == 'cart' -%}
+  <link rel="preload" href="{{ 'cart.css' | asset_url }}" as="style">  
+  {{ 'cart.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- if request.page_type == 'customer' -%}
+  <link rel="preload" href="{{ 'customer.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'customer.js' | asset_url }}" as="script">
+  {{ 'customer.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'customer.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if request.page_type == 'gift-card' -%}
+  <link rel="preload" href="{{ 'gift-card.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'gift-card.js' | asset_url }}" as="script">
+  {{ 'gift-card.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'gift-card.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if request.page_type == 'password' -%}
+  <link rel="preload" href="{{ 'password.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'password.js' | asset_url }}" as="script">
+  {{ 'password.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'password.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+    
+

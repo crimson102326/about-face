@@ -1,0 +1,558 @@
+{%- style -%}
+  .site-footer {
+    margin-top: {{ section.settings.margin_top }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }  
+{%- endstyle -%}
+
+<footer class="site-footer {{ section.settings.color_schema }}{% if section.settings.enable_border %} site-footer--border{% endif %}">  
+  <div class="footer__inner page-width">    
+    {%- if section.blocks.size > 0 or section.settings.newsletter_enable -%}      
+      <div class="footer__blocks-wrapper flex jcb flex--mobile {% if section.settings.newsletter_enable and section.settings.newletter_first %}newsletter-first{% endif %}">
+        <div class="footer__blocks flex flex--gap flex--mobile" style="--flex-gap: 1rem">
+          {%- for block in section.blocks -%}
+            <div class="footer-block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <details class="footer-block__disclosure mobile--only details--active" open>                    
+                  <summary 
+                    class="flex jcb aic footer__heading"
+                    aria-label="Toggle {{ block.settings.heading | escape -}}"      
+                    role="button"
+                    aria-controls="footer-block-{{ block.type }}"
+                    aria-expanded="true">                    
+                    {{- block.settings.heading | escape -}}
+                    <span class="details__icon"></span>
+                  </summary>                
+
+                {%- case block.type -%}
+                  {%- when 'text' -%}
+                    <div id="footer-block-text" class="footer-block__text details__content">
+                      <div class="details__content-inner">
+                        {{ block.settings.subtext }}
+
+                        {%- if block.settings.button_link_1 != blank -%}
+                          <div class="cta-container">                          
+                            {%- if block.settings.button_link_1 != blank -%}                
+                              <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
+                                {{ block.settings.button_label_1 }}
+                              </a>
+                            {%- endif -%}                  
+                          </div>                
+                        {%- endif -%}        
+                      </div>                      
+                    </div>
+                  {%- when 'link_list' -%}
+                    {%- if block.settings.menu != blank -%}
+                      <div id="footer-block-link_list" class="details__content">
+                        <ul class="footer-block__linklist list-unstyled details__content-inner">
+                          {%- for link in block.settings.menu.links -%}
+                            <li>
+                              <a href="{{ link.url }}" class="menu-item link-styled--reverse{% if link.active %} link-styled--active{% endif %}">
+                                {{ link.title }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>                      
+                    {%- endif -%}                
+                {%- endcase -%}
+                </details>  
+              {%- endif -%}
+              {%- if block.type == 'image' -%}                
+                  {%- if block.settings.image != blank -%}
+                    <div class="footer-block__image">
+                      {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
+                      <img
+                        srcset= "{{ block.settings.image | image_url: width: block.settings.image_width }}, {{ block.settings.image | image_url: width: image_size_2x }} 2x"
+                        src="{{ block.settings.image | image_url: width: 400 }}"
+                        alt="{{ block.settings.image.alt | escape }}"
+                        loading="lazy"
+                        width="{{ block.settings.image.width }}"
+                        height="{{ block.settings.image.height }}"
+                        style="max-width: min(100%, {{ block.settings.image_width }}px);"
+                      >
+                    </div>
+                  {%- else -%}
+                    <div class="placeholder container">
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg content--floating' }}
+                    </div>
+                  {%- endif -%}                         
+              {%- endif -%}                               
+            </div>
+          {%- endfor -%}                
+        </div>              
+  
+        {%- if section.settings.newsletter_enable -%}          
+          <div class="footer-block footer__newsletter">
+            {%- if section.settings.newsletter_heading != blank -%}
+              <h2 class="footer__heading">{{ section.settings.newsletter_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.newsletter_description != blank -%}
+              {{ section.settings.newsletter_description }}
+            {%- endif -%}            
+            {% render 'newsletter_form', newsletter_class: 'footer__newsletter newsletter-form', newsletter_id: 'ContactFooter' %}            
+          </div>
+        {%- endif -%}          
+      </div>      
+    {%- endif -%}
+      
+    <div class="footer__social-wrapper flex flex--gap flex--mobile jcb" style="--flex-gap: 1.5rem">
+      {%- if section.settings.show_social -%}
+        <div class="footer__list-social">
+          {%- if section.settings.show_social_heading != blank -%}
+            <h2 class="footer__heading">{{ section.settings.show_social_heading | escape }}</h2>
+          {%- endif -%}
+          {%- assign social_accounts = 'Facebook, Twitter, Instagram, Pinterest, YouTube, Vimeo, Snapchat, TikTok' | split: ', ' -%}        
+          <ul class="list-unstyled flex flex--gap aic" role="list" style="--flex-gap: 1rem">
+            {% for social in social_accounts %}
+              {%- assign social_handle = social | handleize -%}
+              {% capture social_link %}social_{{ social_handle }}_link{% endcapture %}
+              {% capture social_icon %}{{ social_handle }}{% endcapture %}
+              {% capture social_icon_alt %}{{ social_handle | append: '--alt' }}{% endcapture %}
+          
+              {% if settings[social_link] != blank %}
+                <li>
+                  <a href="{{ settings[social_link] }}" target="_blank" title="{{ social }}" class="flex aic">
+                    {%- if section.settings.color_schema == 'color-schema-inverse' -%}
+                      {% render 'icon' with social_icon_alt %}
+                    {%- else -%}
+                      {% render 'icon' with social_icon %}
+                    {%- endif -%}
+                    <span class="visually-hidden">{{ social }}</span>                                        
+                  </a>
+                </li>
+              {% endif %}        
+            {% endfor %}          
+          </ul>
+        </div>        
+      {%- endif -%}
+
+      {%- if section.settings.enable_language_selector or section.settings.enable_country_selector -%}
+        <div class="footer__localization-wrapper flex flex--gap jcb" style="--flex-gap: .5rem">
+          {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}            
+            <localization-form>
+              {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form no-js-hidden' -%}
+                <h2 class="visually-hidden" id="FooterLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                <div class="disclosure container">
+                  <button type="button" class="btn btn--unstyled aic" aria-expanded="false" aria-controls="FooterLanguageList" aria-describedby="FooterLanguageLabel">                                 
+                    {%- assign flag = localization.language.iso_code | prepend: 'flag-' -%}                              
+                    {% render 'icon' with flag %}
+                    {{ localization.language.endonym_name | capitalize }}                    
+                    {% render 'icon' with 'carret' %}              
+                  </button>
+                  <ul id="FooterLanguageList" role="list" class="disclosure__list list-unstyled content--floating" hidden>
+                    {%- for language in localization.available_languages -%}
+                      <li class="disclosure__item" tabindex="-1">
+                        <a class="link-styled--reverse {% if language.iso_code == localization.language.iso_code %} link-styled--active{% endif %}" href="#" hreflang="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %} data-value="{{ language.iso_code }}">
+                          {{ language.endonym_name | capitalize }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+                <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+              {%- endform -%}
+            </localization-form>
+
+            <noscript>
+              {%- form 'localization', id: 'FooterLanguageFormNoScript', class: 'localization-form' -%}
+                <h2 class="visually-hidden" id="FooterLanguageLabelNoScript">{{ 'localization.language_label' | t }}</h2>
+                <select class="localization-selector link" name="locale_code" aria-labelledby="FooterLanguageLabelNoScript">
+                  {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {%- if language.iso_code == localization.language.iso_code %} selected{% endif %}>
+                      {{ language.endonym_name | capitalize }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                {% render 'icon' with 'carret' %}
+                <button class="btn btn--unstyled">{{ 'localization.update_language' | t }}</button>
+              {%- endform -%}
+            </noscript>
+          {%- endif -%}
+          {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+            <localization-form>
+              {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form no-js-hidden' -%}
+                <h2 class="visually-hidden" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                <div class="disclosure container">
+                  <button type="button" class="btn btn--unstyled aic" aria-expanded="false" aria-controls="FooterCountryList" aria-describedby="FooterCountryLabel">
+                    {{ localization.country.name }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})
+                    {% render 'icon' with 'carret' %}
+                  </button>
+
+                  <ul id="FooterCountryList" role="list" class="disclosure__list list-unstyled content--floating" hidden>
+                    {%- for country in localization.available_countries -%}
+                      <li class="disclosure__item" tabindex="-1">
+                        <a class="link-styled--reverse{% if country.iso_code == localization.country.iso_code %} link-styled--active{% endif %}" href="#"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %} data-value="{{ country.iso_code }}">
+                          {{ country.name }} <span class="localization-form__currency">({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+                <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+              {%- endform -%}
+            </localization-form>
+
+            <noscript>
+              {%- form 'localization', id: 'FooterCountryFormNoScript', class: 'localization-form' -%}
+                <h2 class="visually-hidden" id="FooterCountryLabelNoScript">{{ 'localization.country_label' | t }}</h2>
+                <select name="country_code" aria-labelledby="FooterCountryLabelNoScript">
+                  {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}" {%- if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                      {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                    </option>
+                  {%- endfor -%}
+                </select>
+                {% render 'icon' with 'carret' %}
+                <button class="btn btn--unstyled">{{ 'localization.update_country' | t }}</button>
+              {%- endform -%}
+            </noscript>
+          {%- endif -%}        
+        </div>
+      {%- endif -%}
+    </div>
+          
+    {%- if section.settings.banner != blank -%}        
+      <div class="footer__banner">
+        <img
+          srcset= "{{ section.settings.banner | image_url: width: section.settings.banner.width }}"
+          src="{{ section.settings.banner | image_url: width: 400 }}"
+          alt="{{ section.settings.banner.alt | escape }}"
+          loading="lazy"
+          width="{{ section.settings.banner.width }}"
+          height="{{ section.settings.banner.height }}">
+      </div>    
+    {%- endif -%}    
+  
+    <div class="footer__copyright flex jcb flex--mobile">
+      <div class="footer__copyright caption">
+        <small class="copyright__content">&copy; {{ 'now' | date: "%Y" }} {{ shop.name | link_to: routes.root_url }} • </small>      
+        <small class="copyright__content">{{ powered_by_link }}</small>
+      </div>
+      {%- if section.settings.payment_enable -%}
+        <div class="footer__payment">
+          <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+          <ul class="flex flex--gap list-unstyled" role="list" style="--flex-gap: .5rem">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'icon flex' }}</li>                          
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>  
+</footer>
+
+{% javascript %}
+  class LocalizationForm extends HTMLElement {
+    constructor() {
+      super();
+      this.elements = {
+        input: this.querySelector('input[name="locale_code"], input[name="country_code"]'),
+        button: this.querySelector('button'),
+        panel: this.querySelector('.disclosure__list'),
+      };
+      this.elements.button.addEventListener('click', this.openSelector.bind(this));
+      this.elements.button.addEventListener('focusout', this.closeSelector.bind(this));
+      this.addEventListener('keyup', this.onContainerKeyUp.bind(this));
+
+      this.querySelectorAll('a').forEach(item => item.addEventListener('click', this.onItemClick.bind(this)));
+    }
+
+    hidePanel() {
+      this.elements.button.setAttribute('aria-expanded', 'false');
+      this.elements.panel.setAttribute('hidden', true);
+    }
+
+    onContainerKeyUp(event) {
+      if (event.code.toUpperCase() !== 'ESCAPE') return;
+
+      this.hidePanel();
+      this.elements.button.focus();
+    }
+
+    onItemClick(event) {
+      event.preventDefault();
+      const form = this.querySelector('form');
+      this.elements.input.value = event.currentTarget.dataset.value;
+      if (form) form.submit();
+    }
+
+    openSelector() {
+      this.elements.button.focus();
+      this.elements.panel.toggleAttribute('hidden');
+      this.elements.button.setAttribute('aria-expanded', (this.elements.button.getAttribute('aria-expanded') === 'false').toString());
+    }
+
+    closeSelector(event) {
+      const shouldClose = event.relatedTarget && event.relatedTarget.nodeName === 'BUTTON';
+      if (event.relatedTarget === null || shouldClose) {
+        this.hidePanel();
+      }
+    }
+  }
+
+  customElements.define('localization-form', LocalizationForm);
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Quick links",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menu.info"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Heading",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "<p>Share contact information, store details, and brand content with your customers.</p>",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Button label",
+          "label": "t:sections.all.buttons.settings.button_label_1.label",
+          "info": "t:sections.all.buttons.settings.button_label_1.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "t:sections.all.buttons.settings.button_link_1.label"
+        },        
+        {
+          "type": "select",
+          "id": "button_style",
+          "options": [
+            {
+              "value": "btn--primary",
+              "label": "t:sections.all.buttons.settings.button_style_1.label"
+            },
+            {
+              "value": "btn--secondary",
+              "label": "t:sections.all.buttons.settings.button_style_2.label"
+            },
+            {
+              "value": "btn--tertiary",
+              "label": "t:sections.all.buttons.settings.button_style_3.label"
+            },
+            {
+              "value": "btn--link link-styled",
+              "label": "t:sections.all.buttons.settings.button_style_4.label"
+            }
+          ],
+          "default": "btn--primary",
+          "label": "t:sections.all.buttons.settings.button_style.label"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 50,
+          "max": 300,
+          "step": 5,
+          "unit": "px",
+          "label": "Image width",
+          "default": 220
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_schema",
+      "label": "t:settings_schema.colors.settings.color_schema_heading.label",
+      "options": [
+        {"value": "color-schema-1","label": "t:settings_schema.colors.settings.color_schema_1.label"},
+        {"value": "color-schema-2","label": "t:settings_schema.colors.settings.color_schema_2.label"},
+        {"value": "color-schema-3","label": "t:settings_schema.colors.settings.color_schema_3.label"},        
+        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_6.label"}
+      ],
+      "default": "color-schema-inverse"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "Border top"      
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__1.content",
+      "info": "t:sections.footer.settings.header__1.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.newsletter_enable.label"      
+    },
+    {
+      "type": "checkbox",
+      "id": "newletter_first",
+      "default": false,
+      "label": "t:sections.footer.settings.newsletter_first.label"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "default": "Text Title",
+      "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_description",
+      "default": "<p>Kitsch +1 gluten-free skateboard id la croix. YOLO vexillologist praxis, freegan neutra hashtag minim cold-pressed street art.<\/p>",
+      "label": "t:sections.footer.settings.newsletter_description.label"
+    },    
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__2.content",
+      "info": "t:sections.footer.settings.header__2.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "default": false,
+      "label": "t:sections.footer.settings.show_social.label"
+    },
+    {
+      "type": "text",
+      "id": "show_social_heading",
+      "label": "Heading",
+      "default": "Stay connected"
+    },    
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__3.content",
+      "info": "t:sections.footer.settings.header__4.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_country_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__5.content",
+      "info": "t:sections.footer.settings.header__6.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_language_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "Footer banner"      
+    },
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Footer banner"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__7.content",
+      "info": "t:sections.footer.settings.header__7.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.payment_enable.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.footer.settings.margin_top.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 24
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list"
+      },
+      {
+        "type": "text"
+      }
+    ]
+  }
+}
+{% endschema %}

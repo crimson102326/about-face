@@ -1,0 +1,103 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{%- if predictive_search.performed -%}
+  <span class="content--floating" data-predictive-search-live-region-count-value>
+    {%- if search.results_count == 0 -%}
+      {{ 'templates.search.no_results' | t: terms: predictive_search.terms }}
+    {%- else -%}
+      {{ 'templates.search.results_with_count' | t: terms: predictive_search.terms, count: predictive_search.resources.products.size }}
+    {%- endif -%}
+  </span> 
+
+  <div id="predictive-search-results">
+    {%- if predictive_search.resources.products.size > 0 -%} 
+      <h2 class="predictive-search__heading">
+        {{ 'templates.search.products' | t }}
+      </h2>
+
+      <ul class="predictive-search__list predictive-search__products flex list-unstyled" role="listbox" aria-labelledby="predictive-search-products">
+        {%- for product in predictive_search.resources.products -%}
+          <li role="option" aria-selected="false">
+            <a href="{{ product.url }}" tabindex="-1">
+              {%- if product.featured_media != blank -%}
+                <img
+                  src="{{ product.featured_media | image_url: width: 150 }}"
+                  alt="{{ product.featured_media.alt }}"
+                  width="50"
+                  height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                >
+              {%- endif -%}
+              <div class="item__content">
+                {%- if settings.predictive_search_show_vendor -%} 
+                  <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+                  <div class="text-uppercase">{{ product.vendor }}</div>
+                {%- endif -%}
+                <h3 class="item__title">{{ product.title }}</h3> 
+                {%- if settings.predictive_search_show_price -%}
+                  {% render 'price', product: product %}
+                {%- endif -%}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    
+    {%- if predictive_search.resources.collections.size > 0 -%} 
+      <h2 class="predictive-search__heading">
+        {{ 'templates.search.collections' | t }}
+      </h2>
+
+      <ul class="predictive-search__list flex list-unstyled" role="listbox" aria-labelledby="predictive-search-collections">
+        {%- for collection in predictive_search.resources.collections -%}
+          <li role="option" aria-selected="false">
+            <a href="{{ collection.url }}" class="link-styled" tabindex="-1">
+              {{ collection.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    
+    {%- if predictive_search.resources.pages.size > 0 -%} 
+      <h2 class="predictive-search__heading">
+        {{ 'templates.search.pages' | t }}
+      </h2>
+
+      <ul class="predictive-search__list flex list-unstyled" role="listbox" aria-labelledby="predictive-search-pages">
+        {%- for page in predictive_search.resources.pages -%}
+          <li role="option" aria-selected="false">
+            <a href="{{ page.url }}" class="link-styled" tabindex="-1">
+              {{ page.title }}
+            </a>
+          </li>
+        {%- endfor -%}          
+      </ul>
+    {%- endif -%}
+
+    {%- if predictive_search.resources.articles.size > 0 -%} 
+      <h2 class="predictive-search__heading">
+        {{ 'templates.search.articles' | t }}
+      </h2>
+
+      <ul class="predictive-search__list flex list-unstyled" role="listbox" aria-labelledby="predictive-search-articles">
+        {%- for article in predictive_search.resources.articles -%}
+          <li role="option" aria-selected="false">
+            <a href="{{ article.url }}" class="link-styled" tabindex="-1">
+              {{ article.title }}
+            </a>
+          </li>
+        {%- endfor -%}          
+      </ul>
+    {%- endif -%}
+    
+    <div class="predictive-search__loading-state text-center" aria-hidden="true">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+        <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+      </svg>
+    </div>
+  </div>
+  
+  <button class="btn--search btn btn--unstyled content--full-width" tabindex="-1">
+    {{ 'templates.search.search_for' | t: terms: predictive_search.terms }}          
+  </button>        
+{%- endif -%}

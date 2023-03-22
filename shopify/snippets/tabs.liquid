@@ -1,0 +1,19 @@
+<div class="product-tabs container flex flex--wrap">
+  {%- if tab1 != blank and tab1_content != blank -%}
+    <input type="radio" id="tab1" name="pdpTabs" hidden checked>                                                    
+    <label for="tab1">{{ tab1 }}</label>                                
+    <div class="tabs__content">{{ tab1_content }}</div>
+  {%- endif -%}  
+
+  {%- if tab2 != blank and tab2_content != blank -%}
+    <input type="radio" id="tab2" name="pdpTabs" hidden {% if tab1_content == blank %}checked{% endif %}>                                                    
+    <label for="tab2">{{ tab2 }}</label>                                
+    <div class="tabs__content">{{ tab2_content }}</div>  
+  {%- endif -%}
+
+  {%- if tab3 != blank and tab3_content != blank -%}
+    <input type="radio" id="tab3" name="pdpTabs" hidden>                                                    
+    <label for="tab3">{{ tab3 }}</label>                                
+    <div class="tabs__content">{{ tab3_content }}</div>
+  {%- endif -%}  
+</div>

@@ -1,0 +1,8 @@
+<span class="visually-hidden">
+  {{ 'templates.cart.cart' | t }}
+  ({{ cart.item_count }})
+</span>
+{%- render 'icon' with 'cart' -%}
+{%- if cart != empty -%}
+  <span class="cart-populated content--floating"></span>
+{%- endif -%}

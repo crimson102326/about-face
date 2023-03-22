@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+          }
+        },
+        "54fec8f3-2515-4245-8faf-0639fcadd731": {
+          "type": "rating",
+          "settings": {
+          }
+        },
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "uppercase": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "radios"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+          }
+        },
+        "bdc94ac1-eaf2-4c6a-a43c-044c05302b95": {
+          "type": "popup",
+          "settings": {
+            "popup_trigger": "Size guide",
+            "popup_page": "size-guide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "a08482c3-65f1-438a-82e9-d909ce45f9a7": {
+          "type": "pickup",
+          "settings": {
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "f69eca88-1afa-45f4-a049-4c9a56e8c35b": {
+          "type": "tabs",
+          "settings": {
+            "tab1": "Description",
+            "show_product_description": true,
+            "tab1_content": "",
+            "tab2": "Details",
+            "tab2_content": "<p>Details<\/p>",
+            "tab3": "Shipping",
+            "tab3_content": "<p>Shipping<\/p>"
+          }
+        },
+        "16121764-1560-481d-a9cd-78b44068a3f1": {
+          "type": "complimentary_products",
+          "settings": {
+            "heading": "Complete the look",
+            "product1": "amazing-aluminum-bag-collection1",
+            "product2": "amazing-aluminum-bag-collection1",
+            "product3": "amazing-aluminum-bag-collection1"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "54fec8f3-2515-4245-8faf-0639fcadd731",
+        "vendor",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "bdc94ac1-eaf2-4c6a-a43c-044c05302b95",
+        "buy_buttons",
+        "a08482c3-65f1-438a-82e9-d909ce45f9a7",
+        "description",
+        "share",
+        "f69eca88-1afa-45f4-a049-4c9a56e8c35b",
+        "16121764-1560-481d-a9cd-78b44068a3f1"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "enable_sticky_info": true,
+        "enable_breadcrumbs": true,
+        "gallery_layout": "stacked",
+        "enable_background": true,
+        "bg_image_position": "2"
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "full_width": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "card_layout": "floating",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image-with-text",
+    "product-recommendations"
+  ]
+}

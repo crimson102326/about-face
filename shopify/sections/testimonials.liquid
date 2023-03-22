@@ -1,0 +1,347 @@
+{%- style -%}
+  .section--testimonials .splide__arrow--prev {
+    left: -1em;
+  }
+
+  .section--testimonials .splide__arrow--next {
+    right: -1em;
+  }
+  {% if section.settings.padding_top == 0 or section.settings.padding_top == 0 -%}
+    #shopify-section-{{ section.id }} .section-padding {
+      padding: 1rem 0;
+    }    
+  {%- else -%}
+    #shopify-section-{{ section.id }} .section-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+  {%- endif -%}    
+
+  @media screen and (min-width: 769px) {
+    #shopify-section-{{ section.id }} .section-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }   
+    
+    .section--testimonials .splide__arrow--prev {
+      left: -4em;
+    }
+
+    .section--testimonials .splide__arrow--next {
+      right: -4em;
+    }
+  }    
+{%- endstyle -%}
+  
+{%- capture testimonials -%}
+  {%- for block in section.blocks -%}              
+    <li class="content {% if section.settings.layout == 'slider' %}splide__slide {% endif %} text-{{ section.settings.text_alignment }}" {{ block.shopify_attributes }}>          
+      {%- if block.settings.heading != blank -%}
+        <h2 class="{{ block.settings.heading_size }}">{{ block.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if block.settings.text != blank -%}
+        <div class="rte">{{ block.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if block.settings.subheading != blank -%}
+        <p class="text-uppercase">{{ block.settings.subheading }}</p>
+      {%- endif -%}      
+      
+      {%- if block.settings.button_link_1 != blank -%}
+        <div class="cta-container">
+          {%- if block.settings.button_link_1 != blank -%}
+            <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
+              {{ block.settings.button_label_1 }}
+            </a>
+          {%- endif -%}                  
+        </div>                
+      {%- endif -%}        
+    </li>      
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="section-padding {{ section.settings.color_schema }} scroll-animation">
+  <div class="page-width jcc" {% if section.settings.layout == 'slider' %}style="--page-width: 672px"{% endif %}>  
+    {%- if section.settings.layout == 'slider' and section.blocks.size > 0 -%}
+      {{ 'slider.css' | asset_url | stylesheet_tag }}
+      
+      <div class="splide" aria-label="{{ section.settings.accessibility_info }}">
+        <div class="splide__track">
+          <ul class="splide__list list-unstyled">        
+            {{ testimonials }}
+          </ul>
+        </div>
+      </div>
+
+      <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+      <script type="text/javascript">
+        document.addEventListener( 'DOMContentLoaded', function() {
+          const splide = new Splide( '#shopify-section-{{ section.id }} .splide', {            
+            {% if section.settings.slider_pagination != 'arrows' %}
+              pagination: true,
+              arrows: false,                      
+            {% else %}
+              pagination: false,
+              arrows: true,                      
+            {% endif %}
+            autoplay: {{ section.settings.auto_rotate }},                
+            keyboard: true,                        
+            focus: 'center',
+            pauseOnHover: true,
+            pauseOnFocus: true,                                        
+            type: 'loop',
+          });          
+          splide.mount();      
+        });
+      </script>  
+    {%- elsif section.settings.layout == 'grid' -%}
+      <ul class="list-unstyled flex flex--mobile jcb flex--gap" style="--flex-gap: 20px">
+        {{ testimonials }}
+      </ul>            
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "section",
+  "class": "section section--testimonials",
+  "settings": [    
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.testimonials.settings.layout.options__1.label"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.testimonials.settings.layout.options__2.label"
+        }
+      ],
+      "default": "grid",
+      "label": "t:sections.testimonials.settings.layout.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.testimonials.heading_1"
+    },    
+    {
+      "type": "select",
+      "id": "slider_pagination",
+      "options": [
+        {
+          "value": "arrows",
+          "label": "t:sections.testimonials.settings.slider_controls.options__1.label"
+        },
+        {
+          "value": "dots",
+          "label": "t:sections.testimonials.settings.slider_controls.options__2.label"
+        }
+      ],
+      "default": "dots",
+      "label": "t:sections.testimonials.settings.slider_controls.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "t:sections.testimonials.settings.auto_rotate.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "change_slides_speed",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "unit": "s",
+      "label": "t:sections.testimonials.settings.change_slides_speed.label",
+      "default": 5
+    },        
+    {
+      "type": "text",
+      "id": "accessibility_info",
+      "label": "t:sections.testimonials.settings.accessibility.label",
+      "info": "t:sections.testimonials.settings.accessibility.info",
+      "default": "Slideshow about our brand"
+    },
+    {
+      "type": "select",
+      "id": "color_schema",
+      "label": "t:settings_schema.colors.settings.color_schema_heading.label",
+      "options": [
+        {"value": "color-schema-1","label": "t:settings_schema.colors.settings.color_schema_1.label"},
+        {"value": "color-schema-2","label": "t:settings_schema.colors.settings.color_schema_2.label"},
+        {"value": "color-schema-3","label": "t:settings_schema.colors.settings.color_schema_3.label"},                
+        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_6.label"}
+      ],
+      "default": "color-schema-1"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.all.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.all.text_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.text_alignment.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "t:sections.testimonials.blocks.testimonial.name",      
+      "settings": [
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "subheading",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.subheading.label"
+        },
+        {
+          "type": "select",
+          "id": "subheading_size",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.heading_size.options__3.label"
+            }
+          ],
+          "default": "h6",
+          "label": "t:sections.all.subheading_size.label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Heading",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h4",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__4.label"
+            }
+          ],
+          "default": "h2",
+          "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Give customers details about the banner image(s) or content on the template.</p>",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Button label",
+          "label": "t:sections.all.buttons.settings.button_label_1.label",
+          "info": "t:sections.all.buttons.settings.button_label_1.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "t:sections.all.buttons.settings.button_link_1.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "options": [
+            {
+              "value": "btn--primary",
+              "label": "t:sections.all.buttons.settings.button_style_1.label"
+            },
+            {
+              "value": "btn--secondary",
+              "label": "t:sections.all.buttons.settings.button_style_2.label"
+            },
+            {
+              "value": "btn--tertiary",
+              "label": "t:sections.all.buttons.settings.button_style_3.label"
+            },
+            {
+              "value": "btn--link",
+              "label": "t:sections.all.buttons.settings.button_style_4.label"
+            }
+          ],
+          "default": "btn--primary",
+          "label": "t:sections.all.buttons.settings.button_style.label"
+        }
+      ]
+    }    
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.presets.name",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

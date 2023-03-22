@@ -1,0 +1,230 @@
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+{{ 'variants.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign card_layout_floating = false
+  if section.settings.card_layout == 'floating'
+    assign card_layout_floating = true 
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 1025px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="page-width scroll-animation fade-grid">
+  <product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <h2 class="product-recommendations__heading text-center {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.enable_slider -%}
+        {{ 'slider.css' | asset_url | stylesheet_tag }}
+
+        <div class="splide">
+          <div class="splide__track">
+            <ul class="splide__list list-unstyled" role="list">
+              {% for recommendation in recommendations.products %}
+                <li class="splide__slide">
+                  {% render 'product-card', product: recommendation, section_id: section.id, card_layout_floating: card_layout_floating %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>          
+        </div>                        
+      {%- else -%}
+        <ul class="product-recommendations__grid flex list-unstyled" role="list">
+          {% for recommendation in recommendations.products %}
+            <li class="fade-in-up transition-delay" style="--grid-layout: {% if section.settings.products_to_show == 3 %}33.33%{% else %}25%{% endif %};--transition-delay: {{ forloop.index | times: 0.15 }}s;">
+              {% render 'product-card', product: recommendation, section_id: section.id, card_layout_floating: card_layout_floating %}            
+            </li>
+          {% endfor %}
+        </ul>
+      {%- endif -%}
+    {% endif %}
+  </product-recommendations>
+</div>
+
+{%- unless settings.card_enable_quick_add == 'none' -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}  
+
+{%- if section.settings.enable_slider -%}
+  <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+  <script type="text/javascript">
+    const checkExist = setInterval(function() {
+      if (document.querySelector('.section-product-recommendations .splide')) {    
+        clearInterval(checkExist)
+
+        const splide = new Splide( '.section-product-recommendations .splide', {                                  
+          pagination: {{ section.settings.slider_pagination }},
+          arrows: {{ section.settings.slider_navigation }},
+          perPage: 4,        
+          gap: '1rem',   
+          perMove: 1,                     
+          keyboard: true,                                  
+          pauseOnHover: true,
+          pauseOnFocus: true,                                                  
+          breakpoints: {
+            768: {              
+              perPage: 1,
+              padding: { right: '1rem' },        
+              gap: 0,   
+            }
+          }
+        });            
+        splide.mount();      
+      }
+    }, 100);          
+  </script>  
+{%- endif -%}
+
+{% javascript %}
+  class ProductRecommendations extends HTMLElement {
+    constructor() {
+      super();
+
+      const handleIntersection = (entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.unobserve(this);
+        
+        fetch(this.dataset.url)
+          .then(response => response.text())
+          .then(text => {
+            const html = document.createElement('div');
+            html.innerHTML = text;
+            const recommendations = html.querySelector('product-recommendations');
+
+            if (recommendations && recommendations.innerHTML.trim().length) {
+              this.innerHTML = recommendations.innerHTML;
+            }
+
+            if (html.querySelector('.grid__item')) {
+              this.classList.add('product-recommendations--loaded');
+            }
+          })
+          .catch(e => {
+            console.error(e);
+          });
+      }
+
+      new IntersectionObserver(handleIntersection.bind(this), {rootMargin: '0px 0px 100px 0px'}).observe(this);
+    }
+  }
+
+  customElements.define('product-recommendations', ProductRecommendations);
+{% endjavascript %}
+
+
+{% schema %}
+{
+  "name": "t:sections.product-recommendations.name",
+  "tag": "section",
+  "class": "section section-product-recommendations",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.product-recommendations.settings.paragraph__1.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "You may also like",
+      "label": "t:sections.product-recommendations.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.product-recommendations.settings.products_to_show.label"
+    },      
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "default": false,
+      "label": "Enable slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_navigation",
+      "label": "t:sections.slideshow.settings.slider_navigation.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_pagination",
+      "label": "t:sections.slideshow.settings.slider_pagination.options__2.label",
+      "default": true
+    },    
+    {
+      "type": "header",
+      "content": "t:sections.product-recommendations.settings.header__2.content"
+    },    
+    {
+      "type": "select",
+      "id": "card_layout",
+      "label": "t:sections.shop-the-look.settings.layout.label",
+      "options": [
+        {"value": "floating","label": "t:sections.shop-the-look.settings.layout.options__1.label"},
+        {"value": "stacked","label": "t:sections.shop-the-look.settings.layout.options__2.label"}
+      ],
+      "default": "floating"
+    },    
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

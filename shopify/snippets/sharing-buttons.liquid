@@ -1,0 +1,71 @@
+<p>{{ share_label | escape }}</p>
+
+<div class="share-buttons flex container">
+  <details id="Share-{{ section.id }}" class="share-button">
+    <summary class="btn btn--unstyled">
+      {% render 'icon' icon: 'share' %}    
+    </summary>
+    <div class="details__content content--floating content--full-width">
+      <div class="details__content-inner flex container">
+        <span id="ShareSuccessMessage" class="share-success-message content--floating flex aic" role="status" hidden>
+          {% render 'icon', icon: 'tick' %}
+          {{ 'general.share.success_message' | t }}                  
+        </span>
+        <div class="input-field">                  
+          <label class="visually-hidden" for="url">{{ 'general.share.share_url' | t }}</label>
+          <input type="text"
+                class="field__input"
+                id="url"
+                value="{{ product.selected_variant.url | default: product.url | prepend: request.origin }}"
+                placeholder="{{ 'general.share.share_url' | t }}"
+                onclick="this.select();"
+                readonly
+          >                  
+        </div>              
+        <button class="btn btn--unstyled btn--copy no-js-hidden" onclick="copyToClipboard()">
+          {% render 'icon', icon: 'clipboard' %}
+          <span class="visually-hidden">{{ 'general.share.copy_to_clipboard' | t }}</span>
+        </button>
+      </div>              
+    </div>
+  </details> 
+  
+  <div class="social-sharing flex ">
+    {% if settings.share_facebook %}
+      <a target="_blank" href="//www.facebook.com/sharer.php?u={{ shop.url | append: share_permalink }}">
+        {% render 'icon', icon: 'facebook' %}
+        <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.share_on_facebook' | t }}</span>        
+      </a>
+    {% endif %}
+  
+    {% if settings.share_twitter %}
+      <a target="_blank" href="//twitter.com/share?text={{ share_title | url_param_escape }}&amp;url={{ shop.url | append: share_permalink }}">
+        {% render 'icon', icon: 'twitter' %}        
+        <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.alt_text.share_on_twitter' | t }}</span>
+      </a>
+    {% endif %}
+  
+    {% if settings.share_pinterest %}
+      <a target="_blank" href="//pinterest.com/pin/create/button/?url={{ shop.url | append: share_permalink }}&amp;media={{ share_image | img_url: '1024x1024' }}&amp;description={{ share_title | url_param_escape }}">
+        {% render 'icon', icon: 'pinterest' %}        
+        <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.share_on_pinterest' | t }}</span>
+      </a>
+    {% endif %}            
+  </div>          
+</div>
+
+
+<script type="text/javascript">
+  function copyToClipboard() {
+    const share = document.querySelector('.share-button')
+    const input = share.querySelector('input')
+    navigator.clipboard.writeText(input.value).then(() => {
+      share.querySelector('#ShareSuccessMessage').removeAttribute('hidden')
+
+      setTimeout(() => {
+        share.querySelector('summary').click()
+        share.querySelector('#ShareSuccessMessage').setAttribute('hidden', '')  
+      }, 3000)
+    });
+  }            
+</script>

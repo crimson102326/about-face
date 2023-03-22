@@ -1,0 +1,161 @@
+{
+  "current": {
+    "gradient": "linear-gradient(0deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.01) 100%)",
+    "border_color": "#a3a3a3",
+    "type_header_font": "americana_n4",
+    "type_body_font": "avenir_next_n4",
+    "body_scale": 100,
+    "card_image_ratio": "adapt",
+    "card_show_price_varies": false,
+    "card_enable_quick_add": "button",
+    "color_swatch_config": "",
+    "cart_type": "drawer",
+    "social_twitter_link": "\/",
+    "social_facebook_link": "\/",
+    "social_instagram_link": "\/",
+    "currency_code_enabled": true,
+    "primary_color": "#3d4e37",
+    "primary_background_color": "#ffffff",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "1636fb42-2a80-4520-84e4-91b87ebc8e69": {
+            "type": "announcement",
+            "settings": {
+              "text": "1. Welcome to our store",
+              "link": "\/"
+            }
+          },
+          "06fc026a-c2f8-4616-8c28-01fa22ae5569": {
+            "type": "announcement",
+            "settings": {
+              "text": "2. Welcome to our store",
+              "link": ""
+            }
+          },
+          "310c50a5-b626-4995-b3c6-3d3fbf7cd71b": {
+            "type": "announcement",
+            "settings": {
+              "text": "3. Welcome to our store",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "1636fb42-2a80-4520-84e4-91b87ebc8e69",
+          "06fc026a-c2f8-4616-8c28-01fa22ae5569",
+          "310c50a5-b626-4995-b3c6-3d3fbf7cd71b"
+        ],
+        "settings": {
+          "color_schema": "color-schema-inverse"
+        }
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "bf32c6ce-43fd-4b7f-9436-5154e6b74a8b": {
+            "type": "mega_menu",
+            "settings": {
+              "menu_title": "Catalog",
+              "promo_image_1": "shopify:\/\/shop_images\/NSF_August_2022-0978_1.png",
+              "promo_subheading_1": "Subheading",
+              "promo_heading_1": "Heading",
+              "promo_button_1": "Button",
+              "promo_link_1": "\/",
+              "promo_image_2": "shopify:\/\/shop_images\/NSF_August_2022-0978_1.png",
+              "promo_subheading_2": "Subheading",
+              "promo_heading_2": "Heading",
+              "promo_button_2": "Button",
+              "promo_link_2": "\/"
+            }
+          }
+        },
+        "block_order": [
+          "bf32c6ce-43fd-4b7f-9436-5154e6b74a8b"
+        ],
+        "settings": {
+          "logo": "shopify:\/\/shop_images\/Logo_3e8a9c4b-5635-4c69-b87b-41a6847bdb2d.png",
+          "alt_logo": "shopify:\/\/shop_images\/Logo_3.png",
+          "logo_width": 165,
+          "menu": "main-menu",
+          "mobile_menu": "",
+          "header_behavior": "header--reveal_onscroll",
+          "header_layout": "header-layout--logo_center",
+          "header_style": "header-style--floating"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "a7e243c0-3126-4b7b-947a-9f6de7557e75": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Column.png",
+              "image_width": 220
+            }
+          },
+          "9582020e-954c-490b-8ab2-0a5084ebe9bf": {
+            "type": "text",
+            "settings": {
+              "heading": "Heading",
+              "subtext": "<p>Share contact information, store details, and brand content with your customers.<\/p>",
+              "button_label_1": "Button label",
+              "button_link_1": "",
+              "button_style": "btn--primary"
+            }
+          },
+          "35cc2e71-eabf-4724-a00b-2ebc83716f3f": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Quick links",
+              "menu": "footer"
+            }
+          }
+        },
+        "block_order": [
+          "a7e243c0-3126-4b7b-947a-9f6de7557e75",
+          "9582020e-954c-490b-8ab2-0a5084ebe9bf",
+          "35cc2e71-eabf-4724-a00b-2ebc83716f3f"
+        ],
+        "settings": {
+          "color_schema": "color-schema-inverse",
+          "enable_border": false,
+          "newsletter_enable": true,
+          "newletter_first": false,
+          "newsletter_heading": "Heading",
+          "newsletter_description": "<p>Kitsch +1 gluten-free skateboard id la croix. YOLO vexillologist praxis, freegan neutra hashtag minim cold-pressed street art.<\/p>",
+          "show_social": true,
+          "show_social_heading": "Stay connected",
+          "enable_country_selector": true,
+          "enable_language_selector": true,
+          "banner": "shopify:\/\/shop_images\/Logo_0878dd60-e86c-41d7-93e7-ef5546404079.png",
+          "payment_enable": true,
+          "margin_top": 0,
+          "padding_top": 24,
+          "padding_bottom": 24
+        }
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "show_free_shipping_calculator": true,
+          "show_cart_note": true,
+          "show_vendor": true,
+          "show_dynamic_checkout": true
+        }
+      }
+    },
+    "content_for_index": [
+
+    ]
+  },
+  "presets": {
+    "Geometric": {
+    },
+    "Textile": {
+    },
+    "Splendid": {
+    }
+  }
+}
