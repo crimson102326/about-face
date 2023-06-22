@@ -19,7 +19,7 @@
 <div class="section-padding page-width">
   <h1 class="visually-hidden">{{ page.title | escape }}</h1>
   <div class="flex flex--mobile">
-    <div class="utilities__sidebar">
+    <div class="utilities__sidebar">      
       {%- if menu.size > 0 -%}
         <ul class="list-unstyled">
           {%- for link in menu -%}            
@@ -29,14 +29,14 @@
 
                 <ul class="utilities__subnav list-unstyled">
                 {% for child_link in link.links %}  
-                  <li class="tab-trigger link-styled--reverse" data-trigger="{{ child_link.title | handleize }}">
+                  <li class="tab-trigger link-styled--reverse{% if forloop.first %} tab--active{% endif %}" data-trigger="{{ child_link.title | handleize }}">
                     {{ child_link.title }}
                   </li>                  
                 {% endfor %}      
                 </ul>
               </li>
             {%- else -%}
-              <li class="tab-trigger link-styled--reverse" data-trigger="{{ link.title | handleize }}">
+              <li class="tab-trigger link-styled--reverse{% if forloop.first %} tab--active{% endif %}" data-trigger="{{ link.title | handleize }}">
                 {{ link.title }}
               </li>
             {%- endif -%}
@@ -57,20 +57,28 @@
               {%- endif -%}            
             {%- endfor -%}          
           </select>
-          <span class="select-icon flex content--floating">{% render 'icon', icon: 'carret' %}</span>
+          <span class="select-icon flex content--floating">{% render 'icon', icon: 'caret' %}</span>
         </div>        
       {%- endif -%}  
     </div>
 
     <div class="utilities__content">
       {%- for block in section.blocks -%}
-        {%- assign _page = pages[block.settings.page] -%}
-  
-        <div id="{{ _page.title | handleize }}" class="utilities__item{% if forloop.first %} utilities__item--active{% endif %}">                
-          <h2>{{ _page.title }}</h2>
+        {%- assign content = pages[block.settings.page].content -%}
+        {%- assign heading = pages[block.settings.page].title -%}
+        
+        {% if block.settings.content_reference == 'custom' %}
+          {%- assign content = block.settings.custom_content -%}        
+          {%- assign heading = block.settings.custom_heading -%}
+        {%- endif -%}
+        
+
+        
+        <div id="{{ heading | handleize }}" class="utilities__item{% if forloop.first %} utilities__item--active{% endif %}">                
+          <h2>{{ heading }}</h2>
           
-          <div class="rte">{{ _page.content }}</div>
-        </div>
+          <div class="rte">{{ content }}</div>
+        </div>        
       {%- endfor -%}
     </div>
   </div>
@@ -119,7 +127,28 @@
       {
         "name": "t:sections.utilities.blocks.content.name",
         "type": "content",        
-        "settings": [          
+        "settings": [                    
+          {
+            "type": "select",
+            "id": "content_reference",
+            "label": "Content reference",
+            "options": [
+              {"value": "page","label": "Page"},
+              {"value": "custom","label": "Custom content"}
+            ],
+            "default": "page"
+          },
+          {
+            "type": "text",
+            "id": "custom_heading",
+            "label": "Heading",
+            "info": "Must match utitlities menu"
+          },
+          {
+            "type": "richtext",
+            "id": "custom_content",
+            "label": "Content"
+          },
           {
             "type": "page",
             "id": "page",

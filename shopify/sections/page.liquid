@@ -12,7 +12,7 @@
   }
 {%- endstyle -%}
 
-<div class="section-padding {{ section.settings.color_schema }} text-{{ section.settings.content_alignment }} scroll-animation">
+<div class="section-padding {{ section.settings.color_schema }} text-{{ section.settings.text_alignment }} scroll-animation">
   <div class="page-width" style="--page-width: 992px">
     {%- if template.name == 'page' -%}
       <h1 class="section-heading {{ section.settings.heading_size }} text-{{ section.settings.heading_alignment }}">
@@ -101,7 +101,8 @@
         {"value": "color-schema-1","label": "t:settings_schema.colors.settings.color_schema_1.label"},
         {"value": "color-schema-2","label": "t:settings_schema.colors.settings.color_schema_2.label"},
         {"value": "color-schema-3","label": "t:settings_schema.colors.settings.color_schema_3.label"},                
-        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_7.label"}
+        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_7.label"},
+        {"value": "color-schema-none","label": "none"}
       ],
       "default": "color-schema-1"
     },

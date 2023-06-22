@@ -1,0 +1,186 @@
+{% assign bg_image_desktop 	= section.settings.bg_image_desktop %}
+{% assign bg_image_mobile 	= section.settings.bg_image_mobile %}
+
+{% assign title 	= section.settings.title %}
+{% assign subtitle 	= section.settings.subtitle %}
+{% assign text 		= section.settings.text %}
+
+{% if title != blank and subtitle != blank and text != blank %}
+	<div class="brand-statement">
+		{% if bg_image_desktop != blank %}
+			<picture>
+				<source srcset="{{ bg_image_mobile | img_url: '480x' }} 1x, {{ bg_image_mobile | img_url: '960x' }} 2x" media="(max-width: 480px)">
+				<source srcset="{{ bg_image_mobile | img_url: '575x' }} 1x, {{ bg_image_mobile | img_url: '1150x' }} 2x" media="(max-width: 575px)">
+
+				<source srcset="{{ bg_image_desktop | img_url: '767x' }} 1x, {{ bg_image_desktop | img_url: '1534x' }} 2x" media="(max-width: 767px)">
+				<source srcset="{{ bg_image_desktop | img_url: '991x' }} 1x, {{ bg_image_desktop | img_url: '1982x' }} 2x" media="(max-width: 991px)">
+				<source srcset="{{ bg_image_desktop | img_url: '1199x' }} 1x, {{ bg_image_desktop | img_url: '2398x' }} 2x" media="(max-width: 1199px)">
+
+				<img src="{{ bg_image_desktop | img_url: '1920x' }}"
+					 srcset="{{ bg_image_desktop | img_url: '1920x' }} 1x, {{ bg_image_desktop | img_url: '3840x' }} 2x"
+					 alt="{{ bg_image_desktop.alt | default: shop.name }}"
+					 class="brand-statement__bg-image"
+				>
+			</picture>
+		{% endif %}
+
+		<div class="brand-statement__container">
+			<div class="brand-statement__row">
+				<div class="brand-statement__col brand-statement__col--title">
+					{{- title | newline_to_br -}}
+
+					<div class="brand-statement__mobile-text">
+						{{- subtitle | newline_to_br -}}
+					</div>
+				</div>
+
+				<div class="brand-statement__col brand-statement__col--subtitle">
+					{{- subtitle | newline_to_br -}}
+				</div>
+
+				<div class="brand-statement__col brand-statement__col--text">
+					{{- text -}}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endif %}
+
+<style>
+	.brand-statement {
+		position: relative;
+		padding-top: 100px;
+		padding-bottom: 70px;
+	}
+	
+	@media screen and (max-width: 767px) {
+		.brand-statement {
+			padding-top: 60px;
+			padding-bottom: 30px;
+		}
+	}
+
+	.brand-statement__bg-image {
+		position: absolute;
+		top: 10%;
+		left: 0;
+	}
+
+	.brand-statement__container {
+		position: relative;
+		width: 100%;
+		max-width: 910px;
+		margin: 0 auto;
+		padding-left: 15px;
+		padding-right: 15px;
+	}
+
+	.brand-statement__row {
+		display: flex;
+		margin-left: -15px;
+		margin-right: -15px;
+	}
+
+	.brand-statement__col {
+		padding-left: 15px;
+		padding-right: 15px;
+		font-size: var(--font-size-heading-small); 
+		line-height: 1.25;
+		letter-spacing: 0.25px;
+	}
+
+	.brand-statement__col.brand-statement__col--title,
+	.brand-statement__col.brand-statement__col--subtitle {
+		min-width: 25%;
+		text-transform: uppercase;
+	}
+
+	.brand-statement__col--text {
+		flex-grow: 1;
+	}
+
+	.brand-statement__mobile-text {
+		display: none;
+		margin-top: 25px;
+	}
+
+	@media screen and (max-width: 991px) {
+		.brand-statement__bg-image {
+			top: 50%;
+			transform: translateY(-50%);
+		}
+	}
+
+	@media screen and (max-width: 767px) {
+		.brand-statement__col.brand-statement__col--title {
+			width: 47%;
+		}
+		.brand-statement__col.brand-statement__col--subtitle {
+			display: none;
+		}
+		.brand-statement__col.brand-statement__col--text {
+			width: 53%;
+		}
+
+		.brand-statement__mobile-text {
+			display: block;
+		}
+	}
+
+	@media screen and (max-width: 575px) {
+		.brand-statement__bg-image {
+			top: 20%;
+			left: unset;
+			right: 0;
+			transform: translateY(-20%);
+		}
+
+		.brand-statement__col {
+			font-size: var(--font-size-body-small); /* previously 15px */
+			line-height: 1.33;
+		}
+	}
+	
+</style>
+
+{% schema %}
+{
+	"name": "Brand statement",
+	"settings": [
+		{
+			"type": "image_picker",
+			"id": "bg_image_desktop",
+			"label": "Desktop background image"
+		},
+		{
+			"type": "image_picker",
+			"id": "bg_image_mobile",
+			"label": "Mobile background image"
+		},
+		{
+			"type": "textarea",
+			"id": "title",
+			"label": "Heading",
+			"default": "MULTI–DIMENSIONAL MAKEUP"
+		},
+		{
+			"type": "textarea",
+			"id": "subtitle",
+			"label": "Subheading",
+			"default": "FOR EVERY ONE FOR EVERY WHERE FOR EVERY WAY"
+		},
+		{
+			"type": "textarea",
+			"id": "text",
+			"label": "Text",
+			"default": "We are about the undefinable celebration of all forms of self, for when three dimensions aren’t enough."
+		}
+	],
+	"presets": [
+		{
+			"name": "Brand statement",
+			"category": "Text"
+		}
+	]
+}
+{% endschema %}

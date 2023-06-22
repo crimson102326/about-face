@@ -37,158 +37,31 @@
       {% render 'breadcrumbs' %}
     {%- endif -%}    
 
+		{% if product.metafields.global.badgeImage != blank or product.variants[0].metafields.tags.tag != blank %}
+			<div class="product-media__badge-wrapper">
+				<div class="{% if product.metafields.global.badgeImage != blank %}badge__img{% else %}product-media__badge{% endif %}">
+					{% if product.metafields.global.badgeImage != blank %}
+						<img src="{{ product.metafields.global.badgeImage }}" alt="product-badge-image">
+					{% else %}
+						<span>{{ product.variants[0].metafields.tags.tag }}</span>
+					{% endif %}
+				</div>
+			</div>
+		{% endif %}
+
     {%- if product.media.size > 1 -%}          
-      {{ 'slider.css' | asset_url | stylesheet_tag }}
-      <div id="main-carousel" class="splide">
-        <div class="splide__track">
-          <ul class="splide__list list-unstyled">        
-            {%- for media in product.media -%}
-              {%- liquid                              
-                assign media_position = media_position | default: 0 | plus: 1
-                assign preload_video = 'none'
-                assign lazy_load = false
-                if media_position > 1
-                  assign lazy_load = true
-                  assign preload_video = 'auto'
-                endif
-              -%}
-                    
-              <li data-media-position="{{ media.position }}" class="splide__slide product__media-item media-ratio{% if media.media_type == 'video' %} media-video{% elsif media.media_type == 'external_video' %} media-video external-video external-video--{{ media.host }} external-video__cover{% endif %}" style="--media-ratio:{{ 1 | divided_by: product.featured_media.aspect_ratio | times: 100 }}%">
-                {%- case media.media_type -%}
-                  {%- when 'external_video' -%}
-                    {%- assign video_class = 'js-' | append: media.host -%}
-                    {%- if media.host == 'youtube' -%}
-                      {{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
-                    {%- else -%}
-                      {{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
-                    {%- endif -%}                                        
-                  {%- when 'video' -%}
-                    {{ media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: preload_video, title: media.alt }}
-                  {%- when 'model' -%}
-                    {{ media | media_tag: image_size: "1440x", toggleable: true }}
-                  {%- when 'image' -%}
-                    {%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
-                {%- endcase -%}                
-              </li>
-            {%- endfor -%}          
-          </ul>
-        </div>
-      </div>
+      <div id="main-carousel" class="splide"></div>
 
       {%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
         <div
           id="thumbnail-carousel"
           class="splide"
           aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
-        >
-          <div class="splide__track">
-            <ul class="splide__list">
-              {%- for media in product.media -%}                        
-                <li class="splide__slide">                      
-                  {%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
-                  {%- if media.media_type == 'external_video' or media.media_type == 'video' -%}
-                    <span class="video-icon">
-                      {% render 'icon', icon: 'play' %}
-                    </span>
-                  {%- endif -%}
-                </li>
-              {%- endfor -%}          
-            </ul>
-          </div>
+				>
         </div>
       {%- endif -%}
 
-      <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
-      <script type="text/javascript">
-        var main
-        document.addEventListener( 'DOMContentLoaded', function() {
-          main = new Splide( '#shopify-section-{{ section.id }} .splide', {
-            pagination: true,                  
-            arrows: false,                    
-            type: 'loop',        
-            autoHeight: true,    
-            mediaQuery: 'min',
-            breakpoints: {
-              769: {        
-                pagination: false,      
-                {% if section.settings.gallery_layout == 'stacked' %}          
-                  destroy: true
-                {% endif %}                        
-              }
-            }            
-          });                      
-
-          main.on('pagination:mounted', function( data ){
-            const videos = []
-            document.querySelectorAll('.splide__slide.media-video').forEach(el => {
-              if(!el.classList.contains('splide__slide--clone')){
-                videos.push(el.dataset.mediaPosition)
-              }              
-            })            
-            
-            data.items.forEach( function ( item, index ) {
-              videos.forEach(el => {                
-                if(el == (index + 1)) {
-                  item.button.classList.add('video');
-                }                
-              })                            
-            });
-          });          
-
-          {%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
-            const thumbnails = new Splide( '#thumbnail-carousel', {              
-              perPage     : 3,               
-              gap         : 16,              
-              type        : 'loop',
-              pagination  : false,
-              isNavigation: true,              
-              mediaQuery  : 'min',              
-              breakpoints : {
-                1025: {
-                  direction : 'ttb',
-                  height    : '408px',    
-                  gap       : 24,                  
-                  fixedWidth  : 90,
-                  fixedHeight : 120, 
-                }
-              }
-            });
-
-            main.sync(thumbnails);            
-            main.mount();
-            thumbnails.mount();
-          {%- else -%}
-            main.mount();                                    
-          {%- endif -%}
-        });                   
-      </script>  
-      
-      <script type="text/javascript">                
-        const mediaObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {            
-              entry.target.removeAttribute('src')                                                                        
-              if(entry.isIntersecting){                             
-                setTimeout(() => {                  
-                  if(entry.target.classList.contains('js-youtube')){                  
-                    entry.target.src = `https://www.youtube.com/embed/${entry.target.id}?autoplay=1&controls=1&enablejsapi=1&loop=&modestbranding=1&origin=https%3A%2F%2Felevated-theme.myshopify.com&playlist=0naJdo9ue4E&playsinline=1&rel=0`                              
-
-                  } else {
-                    entry.target.src = `https://player.vimeo.com/video/${entry.target.id}?autoplay=1&byline=0&controls=1&loop=&playsinline=1&title=0`
-                  }               
-                }, 100)                   
-              } else {                
-                entry.target.removeAttribute('src')                              
-              }                            
-            });
-          },
-          {
-            threshold: .01
-          }
-        );
-      
-        document.querySelectorAll('.external-video iframe').forEach(video => mediaObserver.observe(video))                                                    
-      </script>        
+     {% render 'pdp-gallery-logic' product: product %} 
     {%- else -%}
       <div class="product__media-item">
         {%- case product.featured_media.media_type -%}
@@ -228,6 +101,7 @@
           <div {{ block.shopify_attributes }}>
             {%- render 'price', product: product, section_id: section.id, show_badges: true, unit_price: true -%}
           </div>
+        {%- when 'shipping_tax' -%}
           {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
             <div class="product__tax">
               {%- if shop.taxes_included -%}
@@ -238,12 +112,15 @@
               {%- endif -%}
             </div>
           {%- endif -%}
-          <div {{ block.shopify_attributes }}>
-            {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
-            {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
-              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-              {{ form | payment_terms }}
-            {%- endform -%}
+        {%- when 'installments' -%}
+          <div class="installments-wrapper">
+						<div {{ block.shopify_attributes }}>
+							{%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+							{%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+								<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+								{{ form | payment_terms }}
+							{%- endform -%}
+						</div>
           </div>
         {%- when 'description' -%}
           {%- if product.description != blank -%}
@@ -257,14 +134,29 @@
             {{ block.settings.custom_liquid }}
           </div>        
         {%- when 'collapsible_tab' -%}          
+					{%- liquid 
+						assign heading = block.settings.heading | downcase
+						assign content = nil
+					  if heading  == "description" and product.description != blank
+							assign content = product.description
+						elsif heading == "ingredients" and product.metafields.product.ingredients != blank
+							assign content = product.metafields.product.ingredients
+						elsif heading == "how-to" and product.metafields.prod.howto != blank
+							assign content = product.metafields.prod.howto
+						else
+							assign content = block.settings.content
+						endif 
+					-%}
+					{%- if content != blank-%}
           <div {{ block.shopify_attributes }}>
             {%- assign heading = block.settings.heading | default: block.settings.page.title -%}
             {% render 'collapsible-item', 
               heading: heading,                            
-              content: block.settings.content,
+              content: content,
               page_content: block.settings.page.content,              
             %}
           </div>          
+					{%- endif -%}
         {%- when 'tabs' -%}
           {%- assign tab1_content = block.settings.tab1_content -%}
           {%- if block.settings.show_product_description -%}
@@ -279,18 +171,28 @@
             tab3_content: block.settings.tab3_content
           -%}        
         {%- when 'quantity_selector' -%}
-          <div class="product-form__quantity" {{ block.shopify_attributes }}>
-            <div class="quantity-wrapper">
-              <label for="Quantity-{{ section.id }}">
-                {{ 'products.product.quantity.label' | t }}
-              </label><br>
-              <input class="quantity__input"
-                type="number"
-                name="quantity"
-                id="Quantity-{{ section.id }}"
-                min="1"
-                value="1"
-                form="{{ product_form_id }}">
+
+					<div class="quantity-wrapper">
+						<div class="product-form__quantity" {{ block.shopify_attributes }}>
+
+               <quantity-input class="quantity">
+								<button class="btn btn--unstyled quantity__button no-js-hidden" name="minus" type="button">
+                  <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}</span>
+									-
+                </button>
+                <input class="quantity__input"
+                    type="number"
+                    name="quantity"
+                    id="Quantity-{{ section.id }}"
+                    min="1"
+                    value="1"
+                    form="{{ product_form_id }}"
+                  >
+								<button class="btn btn--unstyled quantity__button no-js-hidden" name="plus" type="button">
+                  <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: product.title | escape }}</span>
+									+
+                </button>
+              </quantity-input>
             </div>            
           </div>        
         {%- when 'popup' -%}
@@ -298,10 +200,11 @@
 
           {%- if block.settings.popup_trigger != blank -%}
             <modal-dialog>
-              <button id="ModalTrigger" class="btn btn--unstyled link-styled">{{ block.settings.popup_trigger }}</button>
+              <button class="modal-trigger btn btn--unstyled link-styled">{{ block.settings.popup_trigger }}</button>
               <div class="modal flex aic jcc">
-                <div class="overlay"></div>
+                <div class="overlay modal__close"></div>
                 <dialog class="modal__container">
+                  <button class="modal__close btn btn--unstyled content--floating">
                   <button id="ModalClose" class="modal__close btn btn--unstyled content--floating">
                     {% render 'icon', icon: 'close' %}
                   </button>
@@ -315,7 +218,11 @@
         {%- when 'share' -%}          
           {% render 'sharing-buttons', section_id: section.id, share_label: block.settings.share_label %}          
         {%- when 'variant_picker' -%}
-          {% render 'variant-picker', product: product, variant_picker: block.settings.picker_type, single_product: true %}
+					{% if product.metafields.product.finish_list %}
+						{% render 'variant-picker-finishes', product: product, variant_picker: block.settings.picker_type, single_product: true, product_page: true %}
+					{% else %}
+						{% render 'variant-picker', product: product, variant_picker: block.settings.picker_type, single_product: true, product_page: true  %}
+					{% endif %}
         {%- when 'buy_buttons' -%}
           <div class="product-form{% if block.settings.show_dynamic_checkout %} product-form--dynamic-checkout{% endif %}" {{ block.shopify_attributes }}>                      
             <product-form>
@@ -352,9 +259,19 @@
                         </svg>
                       </div>
                   </button>
+
                   {%- if block.settings.show_dynamic_checkout -%}
                     {{ form | payment_button }}
                   {%- endif -%}
+
+
+                  <div id="klaviyo-target" class="{%- unless product.selected_or_first_available_variant.available -%}open{% endunless %}">
+                        {% comment %}<button class="btn btn--secondary btn--full btn--status">
+                            Email Me When Available 
+                        </button>
+                        {% endcomment %}
+                  </div>
+
                 </div>
               {%- endform -%}
             </product-form>                          
@@ -416,8 +333,23 @@
               <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
             {%- endunless -%}  
           {%- endif -%}          
+        {%- when 'subtitle' -%}
+			    <h3 class="product-page-info__subtitle">{{product.metafields.prod.desc}}</h3>
+        {%- when 'weight' -%}
+				  <div class="product-page-info__weight">{{- product.metafields.product.weight -}}</div>
         {%- endcase -%}
       {%- endfor -%}      
+
+			{%- if product.metafields['prod']['about_the_collection'] != blank -%}
+				<div {{ block.shopify_attributes }}>
+					{%- assign heading = block.settings.heading | default: block.settings.page.title -%}
+					{% render 'collapsible-item', 
+						heading: "ABOUT THE COLLECTION",                            
+						content: product.metafields['prod']['about_the_collection']              
+					%}
+				</div>          
+			{%- endif -%}
+			
     </div>
   </div>
 
@@ -513,6 +445,23 @@
         {%- endfor -%}
       ]
     }
+  </script>
+
+  <script>
+    /* bis */
+		if(document.getElementsByClassName('color').length > 0){
+			Array.from(document.getElementsByClassName('color')[0].getElementsByClassName('swatch')).forEach(el => {
+				el.addEventListener('click', e => {
+						let inputId = el.parentNode.getAttribute('for');
+						let input = document.getElementById(inputId);
+						if(input.classList.contains('sold-out')){
+								document.getElementById('klaviyo-target').classList.add('open');
+						} else {
+								document.getElementById('klaviyo-target').classList.remove('open');           
+						}
+				})
+			})
+		}
   </script>
 </section>
 
@@ -788,6 +737,26 @@
           "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
         }
       ]
+    },
+    {
+      "type": "subtitle",
+      "name": "Subtitle",
+      "limit": 1
+    },
+    {
+      "type": "weight",
+      "name": "Weight",
+      "limit": 1
+    },
+    {
+      "type": "shipping_tax",
+      "name": "Shipping / tax message",
+      "limit": 1
+    },
+    {
+      "type": "installments",
+      "name": "Installments",
+      "limit": 1
     }
   ],
   "settings": [

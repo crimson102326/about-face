@@ -15,14 +15,14 @@
   assign available = current_variant.available | default: false
   assign compare_at_price = current_variant.compare_at_price
   assign price = current_variant.price | default: 1999
-  assign money_price = price | money  
-  assign min_price = product.price_min | money
-  assign max_price = product.price_max | money
+  assign money_price = price | money_without_trailing_zeros
+  assign min_price = product.price_min | money_without_trailing_zeros
+  assign max_price = product.price_max | money_without_trailing_zeros
 
   if settings.currency_code_enabled
-    assign money_price = price | money_with_currency
-    assign min_price = product.price_min | money_with_currency  
-    assign max_price = product.price_max | money_with_currency  
+    assign money_price = price | money_without_trailing_zeros
+    assign min_price = product.price_min | money_without_trailing_zeros  
+    assign max_price = product.price_max | money_without_trailing_zeros  
   endif
 -%}
 
@@ -35,21 +35,20 @@
     {%- if compare_at_price > price -%}                
       <s class="price-item price-item--compare" aria-label="{{ 'products.product.price.regular_price' | t }}">
         {% if settings.currency_code_enabled %}
-          {{ compare_at_price | money_with_currency }}
+          {{ compare_at_price | money_with_currency | money_without_trailing_zeros }}
         {% else %}
-          {{ compare_at_price | money }}
+          {{ compare_at_price | money_without_trailing_zeros }}
         {% endif %}
       </s>      
     {%- endif -%}     
   {%- else -%}      
     {%- capture price_label -%}{%- if compare_at_price != blank -%}{{ 'products.product.price.sale_price' | t }}{%- else -%}{{ 'products.product.price.regular_price' | t }}{%- endif -%}{%- endcapture -%}      
-    <span class="price-item price-item--regular" aria-label="{{ price_label }}">{{ money_price }}</span>                  
     {%- if compare_at_price > price -%}                
       <s class="price-item price-item--compare" aria-label="{{ 'products.product.price.regular_price' | t }}">
         {% if settings.currency_code_enabled %}
-          {{ compare_at_price | money_with_currency }}
+          {{ compare_at_price | money_with_currency | money_without_trailing_zeros }}
         {% else %}
-          {{ compare_at_price | money }}
+          {{ compare_at_price | money_without_trailing_zeros }}
         {% endif %}
       </s>
       {%- if show_badges -%}
@@ -58,28 +57,29 @@
         </span>        
       {%- endif -%}        
     {%- endif -%}
+    <span class="price-item price-item--regular" aria-label="{{ price_label }}">{{ money_price }}</span>                  
   {%- endif -%}        
   {%- if show_badges and available == false -%}      
     <span class="badge badge--sold">
       {{ 'products.product.sold_out' | t }}
     </span>      
-  {%- endif -%}
-  {%- if unit_price -%}
-    <div class="price__unit-price">
-      <small {% if current_variant.unit_price_measurement == nil %}hidden aria-hidden="true"{% endif %}>
-        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-        <span>
-          <span>{{- current_variant.unit_price | money -}}</span>
-          <span aria-hidden="true">/</span>
-          <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
-          <span>
-            {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
-              {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
-            {%- endif -%}
-            {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
-          </span>
-        </span>
-      </small>
-    </div>    
-  {%- endif -%}
+  {%- endif -%}  
 </div>
+{%- if unit_price -%}
+  <div class="unit-price">
+    <small {% if current_variant.unit_price_measurement == nil %}hidden aria-hidden="true"{% endif %}>
+      <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+      <span>
+        <span>{{- current_variant.unit_price | money_without_trailing_zeros -}}</span>
+        <span aria-hidden="true">/</span>
+        <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+        <span>
+          {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+            {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+          {%- endif -%}
+          {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+        </span>
+      </span>
+    </small>
+  </div>    
+{%- endif -%}

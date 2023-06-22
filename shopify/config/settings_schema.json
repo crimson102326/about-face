@@ -36,13 +36,13 @@
         "id": "border_color",
         "default": "#000000",
         "label": "t:settings_schema.colors.settings.border_color.label"
-      },      
+      },
       {
         "type": "color",
         "id": "focus_color",
         "default": "#738E9E",
         "label": "t:settings_schema.colors.settings.focus_color.label"
-      },      
+      },
       {
         "type": "header",
         "content": "t:settings_schema.colors.settings.header__3.content"
@@ -124,7 +124,7 @@
         "id": "color_schema3_background_color",
         "default": "#738E9E",
         "label": "t:settings_schema.colors.settings.primary_background_color.label"
-      }      
+      }
     ]
   },
   {
@@ -313,7 +313,7 @@
       {
         "type": "header",
         "content": "t:settings_schema.social-media.settings.header.content"
-      },                  
+      },
       {
         "type": "text",
         "id": "social_twitter_link",
@@ -390,7 +390,7 @@
   },
   {
     "name": "t:settings_schema.search.name",
-    "settings": [            
+    "settings": [
       {
         "type": "select",
         "id": "search_type",
@@ -406,7 +406,7 @@
         ],
         "default": "modal",
         "label": "t:settings_schema.search.settings.search_type.label"
-      },      
+      },
       {
         "type": "checkbox",
         "id": "predictive_search_enabled",
@@ -426,9 +426,9 @@
         "label": "Price"
       },
       {
-        "type": "header",        
-        "content": "t:settings_schema.search.settings.search_defaults.label"        
-      },    
+        "type": "header",
+        "content": "t:settings_schema.search.settings.search_defaults.label"
+      },
       {
         "type": "checkbox",
         "id": "search_defaults_enabled",
@@ -449,7 +449,7 @@
       },
       {
         "type": "url",
-        "id": "popular_searches_1_url"        
+        "id": "popular_searches_1_url"
       },
       {
         "type": "text",
@@ -480,14 +480,14 @@
       {
         "type": "collection",
         "id": "suggested_products",
-        "label": "t:settings_schema.search.settings.search_defaults.products.collection"        
+        "label": "t:settings_schema.search.settings.search_defaults.products.collection"
       },
       {
         "type": "range",
         "id": "suggested_products_limit",
         "min": 2,
         "max": 8,
-        "step": 2,        
+        "step": 2,
         "label": "t:settings_schema.search.settings.search_defaults.products.collection_limit",
         "default": 2
       }

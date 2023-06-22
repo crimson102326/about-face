@@ -1,3 +1,4 @@
+{{ 'pagination.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -7,8 +8,9 @@
 
   .blog-articles {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     grid-gap: 1rem;
+    margin-top: 4rem;
   }
 
   @media screen and (min-width: 750px) {
@@ -16,35 +18,43 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
+    
+    .blog-articles {
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 60px;
+    }
 
-    .blog-articles {    
-      grid-template-columns: repeat(4, 1fr)      
+    .blog-articles.blog-articles--collage {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .blog-articles--collage>*:nth-child(3n + 1), .blog-articles--collage>*:nth-child(3n + 2):last-child {
+        grid-column: span 2;
+        text-align: center;    
     }
   }
 {%- endstyle -%}
 
 {%- paginate blog.articles by 6 -%}
   <div class="main-blog page-width section-{{ section.id }}-padding">
-    <h1 class="title--primary">{{ blog.title | escape }}</h1>
+    <h1 class="h4 text-center">{{ blog.title | escape }}</h1>
 
     <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
       {%- for article in blog.articles -%}
-        <div class="blog-articles__article article">
-          {%- render 'article-card',
-            article: article,
-            media_height: section.settings.image_height,
-            media_aspect_ratio: article.image.aspect_ratio,
-            show_image: section.settings.show_image,
-            show_date: section.settings.show_date,
-            show_author: section.settings.show_author,
-            show_excerpt: true 
-          -%}
-        </div>
+        {%- render 'article-card',
+          article: article,
+          media_height: section.settings.image_height,
+          image_ratio: section.settings.image_ratio,
+          show_image: section.settings.show_image,
+          show_date: section.settings.show_date,
+          show_author: section.settings.show_author,
+          show_excerpt: true 
+        -%}
       {%- endfor -%}
     </div>
 
     {%- if paginate.pages > 1 -%}
-      {%- render 'pagination', paginate: paginate -%}
+      {% render 'pagination', paginate: paginate, anchor: '' %}
     {%- endif -%}
   </div>
 {%- endpaginate -%}
@@ -83,29 +93,15 @@
       "label": "t:sections.main-blog.settings.show_image.label"
     },
     {
-      "type": "select",
-      "id": "image_height",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.main-blog.settings.image_height.options__1.label"
-        },
-        {
-          "value": "small",
-          "label": "t:sections.main-blog.settings.image_height.options__2.label"
-        },
-        {
-          "value": "medium",
-          "label": "t:sections.main-blog.settings.image_height.options__3.label"
-        },
-        {
-          "value": "large",
-          "label": "t:sections.main-blog.settings.image_height.options__4.label"
-        }
+      "type":"select",
+      "id":"image_ratio",
+      "options":[
+        {"value":"adapt","label":"t:settings_schema.product-card.settings.image_ratio.options__1.label"},
+        {"value":"portrait","label":"t:settings_schema.product-card.settings.image_ratio.options__2.label"},
+        {"value":"square","label":"t:settings_schema.product-card.settings.image_ratio.options__3.label"}
       ],
-      "default": "medium",
-      "label": "t:sections.main-blog.settings.image_height.label",
-      "info": "t:sections.main-blog.settings.image_height.info"
+      "default":"adapt",
+      "label":"t:settings_schema.product-card.settings.image_ratio.label"
     },
     {
       "type": "checkbox",
@@ -132,7 +128,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
       "default": 36
@@ -142,7 +138,7 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36

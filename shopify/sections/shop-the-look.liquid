@@ -1,22 +1,12 @@
 {{ 'shop-the-look.css' | asset_url | stylesheet_tag }}
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'variants.css' | asset_url | stylesheet_tag }}
-{{ 'slider.css' | asset_url | stylesheet_tag }}
+
 
 {%- style -%}
   #shopify-section-{{ section.id }} {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  #shopify-section-{{ section.id }} details[open] {
-    background-color: {{ section.settings.bg_color }};    
-  }
-  
-  @media screen and (max-width: 768px) {
-    .section-shop-the-look .shop-the-look__modal .splide {          
-      background-color: {{ section.settings.bg_color }};
-    }        
   }  
 
   @media screen and (min-width: 1024px) {
@@ -30,7 +20,7 @@
 <div class="page-width--narrow">  
   <div class="container flex scroll-animation animation-scale {{ section.settings.content_position }}">      
     {%- if section.blocks.size > 0 -%}
-      <details class="shop-the-look__trigger">    
+      <details class="shop-the-look__trigger {{ section.settings.color_schema_inner }}">    
         <summary 
           aria-label="Toggle shop the look"      
           role="button"
@@ -117,7 +107,7 @@
 </div>
 
 {%- if section.blocks.size > 0 -%}
-  <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+    
   <script type="text/javascript">
     document.addEventListener( 'DOMContentLoaded', function() {
       const splide = new Splide( '#shopify-section-{{ section.id }} .splide', {        
@@ -389,17 +379,24 @@
     {
       "type": "header",
       "content": "Popup active controls"
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background color",
-      "default": "#3D4E37"
-    },
+    },    
     {
       "type": "image_picker",
       "id": "image_inner",
       "label": "t:sections.shop-the-look.settings.image_inner.label"
+    },
+    {
+      "type": "select",
+      "id": "color_schema_inner",
+      "label": "t:settings_schema.colors.settings.color_schema_heading.label",
+      "options": [
+        {"value": "color-schema-1","label": "t:settings_schema.colors.settings.color_schema_1.label"},
+        {"value": "color-schema-2","label": "t:settings_schema.colors.settings.color_schema_2.label"},
+        {"value": "color-schema-3","label": "t:settings_schema.colors.settings.color_schema_3.label"},        
+        {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_6.label"},
+        {"value": "color-schema-default","label": "t:settings_schema.colors.settings.color_schema_8.label"}
+      ],
+      "default": "color-schema-1"
     },
     {
       "type": "header",

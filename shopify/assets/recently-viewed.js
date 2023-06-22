@@ -1,22 +1,25 @@
 // Init section function when it's visible, then disable observer
-initWhenVisible = function(options) {
+initWhenVisible = function (options) {
   const threshold = options.threshold ? options.threshold : 0;
 
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        if (typeof options.callback === 'function') {
-          options.callback();
-          observer.unobserve(entry.target);
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (typeof options.callback === 'function') {
+            options.callback();
+            observer.unobserve(entry.target);
+          }
         }
-      }
-    });
-  }, {rootMargin: `0px 0px ${threshold}px 0px`});
+      });
+    },
+    { rootMargin: `0px 0px ${threshold}px 0px` }
+  );
 
   observer.observe(options.element);
 };
 
-function isStorageSupported (type) {
+function isStorageSupported(type) {
   // Return false if we are in an iframe without access to sessionStorage
   if (window.self !== window.top) {
     return false;
@@ -35,8 +38,7 @@ function isStorageSupported (type) {
     storage.setItem(testKey, '1');
     storage.removeItem(testKey);
     return true;
-  }
-  catch (error) {
+  } catch (error) {
     // Do nothing, this may happen in Safari in incognito mode
     return false;
   }
@@ -45,7 +47,7 @@ function isStorageSupported (type) {
 class ProductRecentlyViewed extends HTMLElement {
   constructor() {
     super();
-    
+
     // We save the product ID in local storage to be eventually used for recently viewed section
     if (isStorageSupported('local')) {
       const productId = parseInt(this.dataset.productId);
@@ -64,42 +66,79 @@ class ProductRecentlyViewed extends HTMLElement {
 }
 customElements.define('product-recently-viewed', ProductRecentlyViewed);
 
-
 if (!customElements.get('recently-viewed-products')) {
-  customElements.define('recently-viewed-products', class RecentlyViewedProducts extends HTMLElement {
-    constructor() {
-      super();
+  customElements.define(
+    'recently-viewed-products',
+    class RecentlyViewedProducts extends HTMLElement {
+      constructor() {
+        super();
 
-      initWhenVisible({
-        element: this,
-        callback: this.init.bind(this),
-        threshold: 600
-      });
-    }
+        const handleIntersection = (entries, observer) => {
+          if (!entries[0].isIntersecting) return;
+          observer.unobserve(this);
 
-    init() {              
-      fetch(this.dataset.url + this.getQueryString())
-        .then(response => response.text())
-        .then(text => {
-          const html = document.createElement('div');
-          html.innerHTML = text;
-          const recommendations = html.querySelector('recently-viewed-products');
-          if (recommendations && recommendations.innerHTML.trim().length) {            
-            this.innerHTML = recommendations.innerHTML;
-          }
-        })
-        .catch(e => {
-          console.error(e);
-        });
-    }
+          fetch(this.dataset.url + this.getQueryString())
+            .then((response) => response.text())
+            .then((text) => {
+              const html = document.createElement('div');
+              html.innerHTML = text;
+              const recommendations = html.querySelector('recently-viewed-products');
 
-    getQueryString() {
-      const cookieName = 'elevated:recently-viewed';
-      const items = JSON.parse(window.localStorage.getItem(cookieName) || "[]");
-      if (this.dataset.productId && items.includes(parseInt(this.dataset.productId))) {
-        items.splice(items.indexOf(parseInt(this.dataset.productId)), 1);
+              if (recommendations && recommendations.innerHTML.trim().length) {
+                this.innerHTML = recommendations.innerHTML;
+              }
+            })
+            .then(() => {
+              if (this.querySelector('.splide')) {
+                this.initSlider(this.querySelector('.splide'));
+              }
+              setTimeout(() => {
+                if (this.querySelector('.scroll-animation')) {
+                  this.querySelector('.scroll-animation').classList.add('scroll-animation--active');
+                }
+              }, 500);
+            })
+            .catch((e) => {
+              console.error(e);
+            });
+        };
+
+        new IntersectionObserver(handleIntersection.bind(this), { rootMargin: '0px 0px 100px 0px' }).observe(this);
       }
-      return items.map((item) => "id:" + item).slice(0, 13).join(" OR ");
+
+      initSlider(target) {
+        const splide = new Splide(target, {
+          pagination: target.dataset.pagination,
+          arrows: target.dataset.navigation,
+          perPage: target.dataset.columnsDesktop,
+          type: target.dataset.type,
+          gap: '1rem',
+          perMove: 1,
+          keyboard: true,
+          pauseOnHover: true,
+          pauseOnFocus: true,
+          breakpoints: {
+            768: {
+              type: 'loop',
+              perPage: 1,
+              padding: { right: '2rem' },
+            },
+          },
+        });
+        splide.mount();
+      }
+
+      getQueryString() {
+        const cookieName = 'elevated:recently-viewed';
+        const items = JSON.parse(window.localStorage.getItem(cookieName) || '[]');
+        if (this.dataset.productId && items.includes(parseInt(this.dataset.productId))) {
+          items.splice(items.indexOf(parseInt(this.dataset.productId)), 1);
+        }
+        return items
+          .map((item) => 'id:' + item)
+          .slice(0, 13)
+          .join(' OR ');
+      }
     }
-  })
+  );
 }

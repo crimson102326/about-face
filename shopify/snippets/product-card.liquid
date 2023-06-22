@@ -32,7 +32,22 @@
   -%}
 
   <div id="{{ product.id }}" class="product-card">
-    {%- if product.featured_media -%}
+    <span class="item-added__success content--floating">
+      {% render 'icon', icon: 'success' %}
+    </span>
+		{% if product.metafields.global.badgeImage != blank or product.variants[0].metafields.tags.tag != blank %}
+			<div class="product-card__badge-wrapper">
+				<div class="{% if product.metafields.global.badgeImage != blank %}badge__img{% else %}product-card__badge{% endif %}">
+					{% if product.metafields.global.badgeImage != blank %}
+						<img src="{{ product.metafields.global.badgeImage }}" alt="product-badge-image">
+					{% else %}
+						<span>{{ product.variants[0].metafields.tags.tag }}</span>
+					{% endif %}
+				</div>
+			</div>
+		{% endif %}
+				
+    {%- if product.featured_media -%}          
       <div class="product-card__media container media media-ratio" style="--media-ratio:{{ 1 | divided_by: ratio | times: 100 }}%">              
         <a href="{{ product.url | within: collection }}">
           <div class="media--primary">                    
@@ -45,19 +60,24 @@
           {%- endif -%}        
         </a>  
 
-        <div class="product-info__floating content--floating content--full-width{% if card_layout_floating %} color-schema-gradient{% endif %}">
+				<div class="product-info content--floating {% if card_layout_floating %}product-info--floating color-schema-gradient{% endif %}">
           {%- if card_layout_floating == false -%}
-            {% render 'product-badge', product: product %}  
+            {% comment %} {% render 'product-badge', product: product %}   {% endcomment %}
           {%- else -%}
           
             {%- if card_layout_floating -%}
-              {% render 'product-badge', product: product %}  
+              {% comment %} {% render 'product-badge', product: product %}   {% endcomment %}
             {%- endif -%}
             <div class="product-card__info flex jcb flex--mobile">
               <div>          
                 <div class="product-card__title">
                   <a href="{{ product.url | within: collection }}" class="link-styled--reverse">{{ product.title | escape }}</a>
+									 <a href="{{ product.url | within: collection }}" class="product-card__subtitle">{{ product.metafields.prod.desc | strip_html | truncate: 32 }}</a>
                 </div>
+
+								{%- if settings.card_show_rating and product.metafields.reviews.rating.value != blank -%}
+										{% render 'rating', product: product %}
+								{%- endif -%}                    
           
                 {%- if settings.card_show_vendor -%}
                   <div class="product-card__vendor text-uppercase" aria-label="{{ 'accessibility.vendor' | t }}">
@@ -86,7 +106,13 @@
               <a href="{{ product.url | within: collection }}" class="link-styled--reverse">
                 {{ product.title | escape }}
               </a>
+
+							 <a href="{{ product.url | within: collection }}" class="product-card__subtitle">{{ product.metafields.prod.desc | strip_html | truncate: 32 }}</a>
             </div>
+
+						{%- if settings.card_show_rating and product.metafields.reviews.rating.value != blank -%}
+								{% render 'rating', product: product %}
+						{%- endif -%}                    
       
             {%- if settings.card_show_vendor -%}
               <div class="product-card__vendor text-uppercase" aria-label="{{ 'accessibility.vendor' | t }}">
@@ -95,19 +121,13 @@
             {%- endif -%}      
           </div>
           <div class="price-rating__wrapper">       
-          {%- if settings.card_show_rating and product.metafields.reviews.rating.value != blank -%}
-            {% render 'rating', product: product %}
-          {%- endif -%}                    
   
             {% render 'price', product: product, show_price_varies: settings.card_show_price_varies, section_id: section_id %}
           </div>        
         </div>            
       {%- endunless -%}      
 
-      {%- if settings.card_enable_quick_add == 'none' -%}
-        {% render 'variant-picker', product: product, variant_picker: variant_type %}
-      {%- else -%}
-        <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+      {%- unless settings.card_enable_quick_add == 'none' -%}      
         {%- assign product_form_id = 'product-form-' | append: section_id -%}
 
         <product-form>
@@ -142,8 +162,8 @@
                 </span>                
             </button>                          
           {%- endform -%}
-        </product-form>
-      {%- endif -%}      
+        </product-form>                
+      {%- endunless -%}      
     </div>    
   </div>
 {%- else -%}

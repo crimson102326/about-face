@@ -1,0 +1,169 @@
+{%- if product.media.size > 1 -%}                
+  <div id="main-carousel" class="splide">
+    <div class="splide__track">
+      <ul class="splide__list list-unstyled">        
+        {%- for media in product.media -%}
+          {%- liquid                              
+            assign media_position = media_position | default: 0 | plus: 1
+            assign preload_video = 'none'
+            assign lazy_load = false
+            if media_position > 1
+              assign lazy_load = true
+              assign preload_video = 'auto'
+            endif
+          -%}
+                
+          <li data-media-position="{{ media.position }}" class="splide__slide product__media-item media-ratio{% if media.media_type == 'video' %} media-video{% elsif media.media_type == 'external_video' %} media-video external-video external-video--{{ media.host }} external-video__cover{% endif %}" style="--media-ratio:{{ 1 | divided_by: product.featured_media.aspect_ratio | times: 100 }}%">
+            {%- case media.media_type -%}
+              {%- when 'external_video' -%}
+                {%- assign video_class = 'js-' | append: media.host -%}
+                {%- if media.host == 'youtube' -%}
+                  {{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+                {%- else -%}
+                  {{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+                {%- endif -%}                                        
+              {%- when 'video' -%}
+                {{ media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: preload_video, title: media.alt }}
+              {%- when 'model' -%}
+                {{ media | media_tag: image_size: "1440x", toggleable: true }}
+              {%- when 'image' -%}
+                {%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
+            {%- endcase -%}                
+          </li>
+        {%- endfor -%}          
+      </ul>
+    </div>
+  </div>
+
+  {%- if gallery_layout == 'thumbnail_slider' -%}
+    <div
+      id="thumbnail-carousel"
+      class="splide"
+      aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
+    >
+      <div class="splide__track">
+        <ul class="splide__list">
+          {%- for media in product.media -%}                        
+            <li class="splide__slide">                      
+              {%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
+              {%- if media.media_type == 'external_video' or media.media_type == 'video' -%}
+                <span class="video-icon">
+                  {% render 'icon', icon: 'play' %}
+                </span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}          
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+  
+  <script type="text/javascript">
+    var main
+    document.addEventListener( 'DOMContentLoaded', function() {
+      main = new Splide( '#shopify-section-{{ section.id }} .splide', {
+        pagination: true,                  
+        arrows: false,                    
+        type: 'loop',        
+        autoHeight: true,    
+        mediaQuery: 'min',
+        breakpoints: {
+          769: {        
+            pagination: {{ desktop_pagination }},      
+            {% if gallery_layout == 'stacked' %}          
+              destroy: true
+            {% endif %}                        
+          }
+        }            
+      });                      
+
+      main.on('pagination:mounted', function( data ){
+        const videos = []
+        document.querySelectorAll('.splide__slide.media-video').forEach(el => {
+          if(!el.classList.contains('splide__slide--clone')){
+            videos.push(el.dataset.mediaPosition)
+          }              
+        })            
+        
+        data.items.forEach( function ( item, index ) {
+          videos.forEach(el => {                
+            if(el == (index + 1)) {
+              item.button.classList.add('video');
+            }                
+          })                            
+        });
+      });                
+
+      {%- if gallery_layout == 'thumbnail_slider' -%}
+        const thumbnails = new Splide( '#thumbnail-carousel', {              
+          perPage     : 3,               
+          gap         : 16,              
+          type        : 'loop',
+          pagination  : false,
+          isNavigation: true,              
+          mediaQuery  : 'min',              
+          breakpoints : {
+            1025: {
+              direction : 'ttb',
+              height    : '408px',    
+              gap       : 24,                  
+              fixedWidth  : 90,
+              fixedHeight : 120, 
+            }
+          }
+        });
+
+        main.sync(thumbnails);            
+        main.mount();
+        thumbnails.mount();
+      {%- else -%}
+        main.mount();                                    
+      {%- endif -%}
+    });                   
+  </script>  
+  
+  <script type="text/javascript">                
+    const mediaObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {            
+          entry.target.removeAttribute('src')                                                                        
+          if(entry.isIntersecting){                             
+            setTimeout(() => {                  
+              if(entry.target.classList.contains('js-youtube')){                  
+                entry.target.src = `https://www.youtube.com/embed/${entry.target.id}?autoplay=1&controls=1&enablejsapi=1&loop=&modestbranding=1&origin=https%3A%2F%2Felevated-theme.myshopify.com&playlist=0naJdo9ue4E&playsinline=1&rel=0`                              
+
+              } else {
+                entry.target.src = `https://player.vimeo.com/video/${entry.target.id}?autoplay=1&byline=0&controls=1&loop=&playsinline=1&title=0`
+              }               
+            }, 100)                   
+          } else {                
+            entry.target.removeAttribute('src')                              
+          }                            
+        });
+      },
+      {
+        threshold: .01
+      }
+    );
+  
+    document.querySelectorAll('.external-video iframe').forEach(video => mediaObserver.observe(video))                                                    
+  </script>        
+{%- else -%}
+  <div class="product__media-item">
+    {%- case product.featured_media.media_type -%}
+      {%- when 'external_video' -%}
+        {%- assign video_class = 'js-' | append: product.featured_media.host -%}
+        {%- if product.featured_media.host == 'youtube' -%}
+          {{ product.featured_media | external_video_url: autoplay: true, loop: loop, playlist: product.featured_media.external_id | external_video_tag: class: video_class, id: product.featured_media.external_id }}
+        {%- else -%}
+          {{ product.featured_media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, id: product.featured_media.external_id }}
+        {%- endif -%}                                        
+      {%- when 'video' -%}
+        {{ product.featured_media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: 'none', title: product.featured_media.alt }}
+      {%- when 'model' -%}
+        {{ product.featured_media | media_tag: image_size: "1440x", toggleable: true }}
+      {%- when 'image' -%}
+        {%- render 'responsive-img', image: product.featured_media, imageWidth: '1440', lazy_load: false -%}                        
+    {%- endcase -%}                
+  </div>
+{%- endif -%}        

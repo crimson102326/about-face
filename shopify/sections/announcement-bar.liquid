@@ -1,35 +1,100 @@
-{%- if section.blocks.size >= 1 -%}
+{%- if section.settings.enable_announcement_bar and section.blocks.size >= 1 -%}
   <div class="announcement-bar {{ section.settings.color_schema }}" role="region">
-    <div class="page-width flex jcc aic{% if section.blocks.size > 1 %} scrolling-animation{% endif %}">
-      {%- for block in section.blocks -%}
-        {%- if block.settings.text != blank -%}        
-          {%- if block.settings.link != blank -%}            
-            <p
-              class="announcement-bar__item text-center"               
-              aria-label="{{ 'sections.header.announcement' | t }}" 
-              {{ block.shopify_attributes }}>
-              <a href="{{ block.settings.link }}" class="link-styled--reverse">                
-                {{ block.settings.text | escape }}
-              </a>
-            </p>
-          {%- else -%}
-            <p class="announcement-bar__item text-center" 
-              aria-label="{{ 'sections.header.announcement' | t }}" 
-              {{ block.shopify_attributes }}>
-              {{ block.settings.text | escape }}
-            </p>                                            
-          {%- endif -%}                  
-        {%- endif -%}
-      {%- endfor -%}
+    <div class="flex jcc splide aic{% if section.blocks.size > 1 %} scrolling-animation__{% endif %}">
+			<div class="splide__track">
+				<ul class="splide__list">
+					{%- for block in section.blocks -%}
+						{%- if block.settings.text != blank -%}        
+							<li class="splide__slide">
+								{%- if block.settings.link != blank -%}            
+									<p
+										class="announcement-bar__item text-center"               
+										aria-label="{{ 'sections.header.announcement' | t }}" 
+										{{ block.shopify_attributes }}>
+										<a href="{{ block.settings.link }}" class="">                
+											{{ block.settings.text | escape }}
+										</a>
+									</p>
+								{%- else -%}
+									<p class="announcement-bar__item text-center" 
+										aria-label="{{ 'sections.header.announcement' | t }}" 
+										{{ block.shopify_attributes }}>
+										{{ block.settings.text | escape }}
+									</p>                                            
+								{%- endif -%}                  
+						{%- endif -%}
+						</li>
+					{%- endfor -%}
+			</ul>
     </div>
   </div>   
+</div>   
+
+  {% comment %} <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>   {% endcomment %}
+  <script src="{{ 'splide-extension-auto-scroll.js' | asset_url }}" defer="defer"></script>  
+  <script type="text/javascript">
+    document.addEventListener( 'DOMContentLoaded', function() {
+      const splideAnnouncementBar = new Splide( '#shopify-section-announcement-bar .splide', {        
+				pagination: false,
+				drag: 'free',
+				focus  : 'center',
+				autoWidth: true,
+				{% if section.settings.enable_marquee == true %}
+				type: 'loop',
+				autoScroll: {
+						speed: 0.5,
+						{% if section.settings.pause_on_hover %}
+						pauseOnHover: true,                   
+						pauseOnFocus: true,
+						{% endif %}
+				},
+				{% else %}
+				type: 'loop',
+				perPage : 1,
+				interval: 5000,                
+				autoplay: true,
+				direction: 'ttb',
+				//autoHeight: true,
+				height: '40px',
+				{% endif %}
+										
+				//padding: {right:'20%', left: '0'},
+				keyboard: true,                                    
+				rewind: true,
+				mediaQuery: 'max',
+      }){% if section.settings.enable_marquee %}//.mount( /*window.splide.Extensions*/ ){% endif %};
+      splideAnnouncementBar.mount({% if section.settings.enable_marquee %}window.splide.Extensions{% endif %});      
+    });
+  </script>
+
 {%- endif -%}
+
+
 
 {% schema %}
 {
   "name": "t:sections.announcement-bar.name",  
   "max_blocks": 3,
   "settings": [
+		{
+			"type": "checkbox",
+			"id": "enable_announcement_bar",
+			"label": "Enable announcement bar",
+			"default": true
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_marquee",
+			"label": "Enable marquee",
+			"default": true
+		},
+		{
+			"type": "checkbox",
+			"id": "pause_on_hover",
+			"label": "Pause on hover",
+			"default": true,
+			"info": "When marquee is enabled, the marquee will pause on hovering over the promobar"
+		},
     {
       "type": "select",
       "id": "color_schema",
@@ -41,11 +106,6 @@
         {"value": "color-schema-inverse","label": "t:settings_schema.colors.settings.color_schema_6.label"}
       ],
       "default": "color-schema-inverse"
-    },
-    {
-      "type": "header",
-      "content": "Slideshow",
-      "info": "t:sections.announcement-bar.slideshow.info"
     }
   ],
   "blocks": [

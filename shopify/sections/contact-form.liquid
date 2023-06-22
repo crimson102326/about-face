@@ -21,9 +21,39 @@
   }
 {%- endstyle -%}
 
+{%- style -%}  
+  .contact-form__discalimer {
+    margin-left: 40px;    
+  }
+
+  .form-success {
+    background: lightgreen;
+    padding: 0.5rem;
+  }
+
+  #ContactForm select {
+    margin-bottom: 1.5rem; 
+    padding: .5rem 0;
+    border: none;
+    border-bottom: 1px solid;  
+  }
+
+  #shopify-section-{{ section.id }} .section-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 769px) {            
+    #shopify-section-{{ section.id }} .section-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }    
+  }
+{%- endstyle -%}
+
 <div class="page-width section-padding" style="--page-width: 860px">  
   {%- if template.suffix == 'contact' -%}
-    <h1 class="visually-hidden">
+    <h1 class="{% unless section.settings.show_labels %}visually-hidden{% endunless %}">
       {%- if section.settings.heading != blank -%}
         {{- section.settings.heading -}}        
       {%- else -%}
@@ -57,12 +87,12 @@
         </li>
       </ul>
     {%- endif -%}    
-    <div class="input-wrapper">
-      <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+    <div class="input-wrapper">          
+      <label class="{% unless section.settings.show_labels %}visually-hidden{% endunless %}" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
       <input class="field__input" autocomplete="name" type="text" id="ContactForm-name" name="contact[{{ 'templates.contact.form.name' | t }}]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="{{ 'templates.contact.form.name' | t }}">        
     </div>
     <div class="input-wrapper">
-      <label class="field__label" for="ContactForm-email">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
+      <label class="{% unless section.settings.show_labels %}visually-hidden{% endunless %}" for="ContactForm-email">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
       <input
         autocomplete="email"
         type="email"
@@ -81,17 +111,39 @@
       >        
       {%- if form.errors contains 'email' -%}
         <small class="text-error" id="ContactForm-email-error">
-          <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+          <span class="{% unless section.settings.show_labels %}visually-hidden{% endunless %}">{{ 'accessibility.error' | t }}</span>
           <span class="form__message">{% render 'icon-error' %}{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</span>
         </small>
       {%- endif -%}
-    </div>    
-    <div class="input-wrapper">
-      <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
-      <input type="tel" id="ContactForm-phone" class="field__input" autocomplete="tel" name="contact[{{ 'templates.contact.form.phone' | t }}]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" placeholder="{{ 'templates.contact.form.phone' | t }}">      
-    </div>
+    </div>  
+    {% for block in section.blocks %}      
+        {%- case block.type -%}
+          {%- when 'text' -%}
+            <div class="input-wrapper">
+              <label class="{% unless section.settings.show_labels %}visually-hidden{% endunless %}" for="ContactForm-{{ block.settings.title }}">{{ block.settings.title }}</label>
+              <input type="text" id="ContactForm-{{ block.settings.title | handleize }}" class="field__input" name="contact[{{ block.settings.title | handleize }}]" placeholder="{{ block.settings.title }}" {% if block.settings.is_required %}required{% endif %}>      
+            </div>        
+          {%- when 'dropdown' -%}
+            {%- assign values = block.settings.values | split: ',' -%}
+
+            {%- if values == empty -%}
+              {%- continue -%}
+            {%- endif -%}
+
+            <select class="content--full-width" name="contact[{{ block.settings.title | escape }}]" title="{{ block.settings.title | escape }}" {% if block.settings.is_required %}required{% endif %}>
+              <option value="" disabled selected>{{ block.settings.title | escape }}</option>
+
+              {%- for value in values -%}
+                {%- assign trim_value = value | strip -%}
+
+                <option value="{{ trim_value | escape }}">{{ trim_value | escape }}</option>
+              {%- endfor -%}
+            </select>
+        {%- endcase -%}
+    {% endfor %}  
+    
     <div>
-      <label class="form__label field__label" for="ContactForm-body">{{ 'templates.contact.form.comment' | t }}</label>
+      <label class="form__label {% unless section.settings.show_labels %}visually-hidden{% endunless %}" for="ContactForm-body">{{ 'templates.contact.form.comment' | t }}</label>
       <textarea
         rows="10"
         id="ContactForm-body"
@@ -164,6 +216,12 @@
       "default": "center"
     },  
     {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show labels",
+      "default": false
+    },
+    {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
     },
@@ -172,7 +230,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Top Padding",
       "default": 40
@@ -182,10 +240,55 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Bottom Padding",
       "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Custom field"
+        },                
+        {
+          "type": "checkbox",
+          "id": "is_required",
+          "label": "Field is required",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "Dropdown",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Custom field"
+        },
+        {
+          "type": "text",
+          "id": "values",
+          "label": "Values",
+          "info": "Separate each value by a comma.",
+          "default": "value 1, value 2, value 3"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_required",
+          "label": "Field is required",
+          "default": false
+        }
+      ]
     }
   ],
   "presets": [

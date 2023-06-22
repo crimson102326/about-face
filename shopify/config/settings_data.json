@@ -1,21 +1,34 @@
 {
   "current": {
+    "primary_text_color": "#000000",
+    "primary_background_color": "#ffffff",
     "gradient": "linear-gradient(0deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.01) 100%)",
-    "border_color": "#a3a3a3",
+    "border_color": "#000000",
+    "focus_color": "#00ff00",
+    "primary_button_text": "#000000",
+    "primary_button_bg": "#ffffff",
+    "secondary_button_bg": "#ffffff",
+    "color_schema1_text_color": "#000000",
+    "color_schema1_background_color": "#ffffff",
     "type_header_font": "americana_n4",
     "type_body_font": "avenir_next_n4",
     "body_scale": 100,
-    "card_image_ratio": "adapt",
+    "card_image_ratio": "portrait",
+    "card_show_vendor": false,
     "card_show_price_varies": false,
     "card_enable_quick_add": "button",
-    "color_swatch_config": "",
+    "color_swatch_config": "This Bliss: #eeefe6\nStay in Bed: #eec7ce\nPlease Indulge Me: #e0c2c3\nSmell Before Rain: #ae9188\nSmoke Signal: #245c4e\nWhite Noise: #f1f1f1\nLost Unfound: #0c2340\nCloned: #864a33\nDionysus: #b8698c\nSlumber: #cc9a8e\nNudist Judas: #9e6950\nSo Long Summer: #894c53\nAsk Nicely: #db9d97\nCautionary Tale: #682145\nTake Aim: #852e2c\nCradled: #d4aaa0\nClockwork: #9e6950\nPaper Romance: #894c53\nPink in the Morning: #db9d97\nMadness: #682145\nLost Time: #852e2c\nChaos Theory: #f4be49\nInferno: #cd7925\nBaroque: #eba6b0\n2002: #c8d8eb\nAcidic: #bad405\nOxide: #f1f1f1\nKill the Lights: #000000\nFight or Flight: #f5dadf\nShaken or Stirred: #f2cfb0\nSunstruck: #c07d59\nReluctance: #c78c67\nGreek Tragedy: #e6b080\nSmother: #e8bcd8\nLightspun: #c78c67\nSuch Great Heights: #eec7ce\nPlease Obey: #e8bcd8\nPayton: #c78c67\nPrelude: #eeefe6\nCreature: #4c9fc8\nLast Goodnight: #b17c81\nSaccharine: #e6437b\nNight Sight: #000000\nHush Tonite: #571a1a\nFireside: #c20430\nLittle Little: #b17c81\nNew Love: #e6437b\n4ever Flame: #c20430\nLockdown: #642340\nMatte Mates - Red: #c20430\nMatte Mates - Mauve: #b17c81\nMatte Mates - Pink: #e6437b\nMatte Mates - Brick: #642340\nFireside + 4ever Flame: #c20430\nLast Goodnight + Little Little: #b17c81\nSaccharine + New Love: #e6437b\nHush Tonite + Lockdown: #642340\nTake Aim + Lost Time: #852e2c\nSo Long Summer + Paper Romance: #894c53\nSlumber + Cradled: #cc9a8e\nAsk Nicely + Pink In The Morning: #db9d97\nCautionary Tale + Madness: #682145\nNudist Judas + Clockwork: #9e6950\nIts Not You Its Me: #f395c7\nUnholy: #59cbe8\nLong Time No See: #a5dfd3\nNo Hard Feelings: #e9e186\nIncoming: #f1e87c\nReplicant: #81c8bd\nFreaked: #af96a6\nEverything Now: #abc380\nIce Dusted: #dbdee6\nPrinced: #b8acd6\nFrenzy: #e5cedb\nFreaked + Replicant + Everything Now: \nFreaked + Replicant + Incoming: \nSummer Reflections: #f1be48\nCitrus Trio: \nButterfly Collective: #d86018\nReady Set Saffron: #f1be48\nAliens R Real: #e1d555\nHot Honey: #ff8da1\nAngel on Fire: #b66c6d\nNot All At Once: #e1e1e1\nBroken Beams: #a47449\nStars on Fire: #d5a286\nPlastic Petal: #dea39c\nAdore Me: #a47f74\nWish You Were Here: #b07c83\nDouble Clutch: #bc8a7e\nBlame Game: #cf6f77\nPlaydate: #b65a65\nBaby Be Good: #dea39c\nAfter Party: #a47f74\nMidnight Seduction: #b07c83\nSmoking Room: #bc8a7e\nRaw Kiss: #cf6f77\nFalse Alarm: #b65a65\nDilemma: #dea39c\nFantasist: #a47f74\nNot Your Baby: #b07c83\nObscure Desire: #bc8a7e\nThrough The Fields: #cf6f77\nMonarchy: #b65a65\nLiberte: #cf7177\nWestward: #b46a55\nMagdalene: #3f2a56\nVisions: #8b84d7\nHummingbird: #7a3e3a\nGospel Fiction: #874b52\nSudden Shift: #bc204b\nExistential Crisis: #d4aaa0\nGold Dusk Woman: #d5bb8d\nEclipsed: #8c3c67\nInterlude: #c5bfb7\nEnvy Baby: #00b097\nTin Pan Alley: #e7ceb5\nRefract: #c7c9c7\nApollo Empire: #d19f74\nSmolder: #bc8a7e\nFracture: #ae886b\nDigital Demise: #83412c\nAll About the Benjamins: #337179\nAbove Santorini: #007096\nHidden Garden: #857874\nWeightless: #5c3d31\nInfinity: #5c4e63\nVintage Granada: #7e4966\nArt of Darkness: #000000\nDionysus + Baroque: #b8698c\nCloned + Kill The Lights: #864a33\nSET 1: GOLD: #84754e\nSET 2: SILVER: #8a8d8f\nSmell Before Rain + Chaos Theory: #a99289\nSET 1: NEUTRAL: #bc8a7e\nSET 2: BOLD: #337179\nSET 3: BIT OF BOTH: #e7ceb5\nIn Dreams: #00b097\nEverything Now + In Dreams: #abbb6c\nIncoming + Inferno: #e9df71\nLIGHT THEORY: #ebd1d6\nSAGE ROOM: #a978a0\nOUT OF BODY: #c4a28a\nSAINT CEREMONY: #a27786\nJUNIPER LEAF: #003a40\nASCENT: #00b199\nCGI: #c7addb\nLOUDISH: #ba785e\nWAY OUT WEST: #995426\nLIGHTWARP: #c7d1e3\nUNBOUND: #6f4f47\nORANGE BLOSSOM: #e98924\nSANDALWOOD: #feeb34\nRED CURRANT: #ed1a3b\nUnrestrained: #d5c2d7\nRoses in the Walls: #cca1a5\nTurkish Breakfast: #906952\nLa Zona Rosa: #fa75b9\nSpectre: #e84713\nVertigo Flowers: #70b355\nBlue Monday: #2787ff\nNew Karma: #a020f0\nScream of Consciousness: #ff0000\nIt's Blitz: #ffde14\nNo Queen Blues: #0432ff\nLight Transcending: #facc9c\nOn Pointe: #f7cae8\nCapulets: #bf8e76\nHappy Endings: #d7a599\nMomentary Bliss: #f09492\nSound the Alarm: #ee2737\nLove like a Sunset: #fd6900\nSad Song: #d7a599\nBaby's Arms: #f09492\nUnforgettable Season: #d25b73\nSaint Sangria: #a50050\nCanyon on Fire: #fd6900\nSerrated Bite: #ee2737\nHappy Endings: #d7a599\nTalking Backwards: #d25b73\nDesire Lines: #a50050\nKeep The Change: #8a8d8f\nHoney & Venom: #84754e\nInto the Void: #000000\nEquestrian: #612c06\nDevils Diary: #682145\nBlue is the New Black: #002060\nHigh Altitude: #f1f1f1\nSo Important: #b73d25\nEternal Sunshine: #ffe609\nElectric Slide: #cbe330\nReptilian: #039859\nCall Me Crazy: #006b68\nSadgrl: #096bff\nLeave Me Breathless: #ff9eda\nBirds of Paradise: #f6b26b\n01 Blonde: #dcbca0\n02 Taupe: #a38870\n03 Auburn: #af795f\n04 Light Brown: #93694c\n05 Ash Brown: #785843\n06 Chocolate Brown: #694328\n07 Black Brown: #432a19\n08 Soft Black: #2f2e2e\nLotus Leaf: #f6eee4\nMiracle Mimosa: #e7c7a0\nActual Ambrosia: #b38570\nDream Syndicate: #624e42\nGreen: #0bdc18\nBlack: #000000\nQuickie: #fe837f\nRaunchy: #f6927c\nCowgirl: #dc624d\nSmash: #dd4b46\nBig O: #b52d31\nLaid: #f891be\nChampagne Room: #fc6989\nGet Some: #c26c8d\nShagged: #be459c\nScore: #cd72df\nNashi Pear: #bd625e\nPink Piña: #e48f93\nPamplemousse: #d25b73\nGuava Crush: #ef6079\nPeach Punisher: #d05a57\nWatermelon Take: #df4661\nBerry Smash: #a5307c\nDragonfruit Fusion: #df1995\nOrange Daze: #e10600\nCherry Good: #a50034\nWicked Apple: #651c32\nKiwi Fuzz: #874f47\nThe Cranberries: #781f1c\nDate Me: #572d2d\nGreen: #00ff00\nBlack: #000000",
     "cart_type": "drawer",
-    "social_twitter_link": "\/",
-    "social_facebook_link": "\/",
-    "social_instagram_link": "\/",
-    "currency_code_enabled": true,
+    "social_twitter_link": "",
+    "share_twitter": false,
+    "social_facebook_link": "",
+    "share_facebook": false,
+    "share_pinterest": false,
+    "social_instagram_link": "",
+    "search_type": "drawer",
+    "currency_code_enabled": false,
+    "favicon": "shopify:\/\/shop_images\/footer_af.png",
     "primary_color": "#3d4e37",
-    "primary_background_color": "#ffffff",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
@@ -23,31 +36,26 @@
           "1636fb42-2a80-4520-84e4-91b87ebc8e69": {
             "type": "announcement",
             "settings": {
-              "text": "1. Welcome to our store",
-              "link": "\/"
+              "text": "US Orders $30+ SHIP FREE",
+              "link": "shopify:\/\/collections\/bestsellers"
             }
           },
           "06fc026a-c2f8-4616-8c28-01fa22ae5569": {
             "type": "announcement",
             "settings": {
-              "text": "2. Welcome to our store",
-              "link": ""
-            }
-          },
-          "310c50a5-b626-4995-b3c6-3d3fbf7cd71b": {
-            "type": "announcement",
-            "settings": {
-              "text": "3. Welcome to our store",
-              "link": ""
+              "text": "shop the drop!",
+              "link": "shopify:\/\/collections\/drop-17-ripe-ready"
             }
           }
         },
         "block_order": [
           "1636fb42-2a80-4520-84e4-91b87ebc8e69",
-          "06fc026a-c2f8-4616-8c28-01fa22ae5569",
-          "310c50a5-b626-4995-b3c6-3d3fbf7cd71b"
+          "06fc026a-c2f8-4616-8c28-01fa22ae5569"
         ],
         "settings": {
+          "enable_announcement_bar": true,
+          "enable_marquee": true,
+          "pause_on_hover": true,
           "color_schema": "color-schema-inverse"
         }
       },
@@ -57,13 +65,12 @@
           "bf32c6ce-43fd-4b7f-9436-5154e6b74a8b": {
             "type": "mega_menu",
             "settings": {
-              "menu_title": "Catalog",
-              "promo_image_1": "shopify:\/\/shop_images\/NSF_August_2022-0978_1.png",
-              "promo_subheading_1": "Subheading",
-              "promo_heading_1": "Heading",
+              "menu_title": "Eye",
+              "promo_image_1": "shopify:\/\/shop_images\/liner.png",
+              "promo_subheading_1": "sub",
+              "promo_heading_1": "Eye",
               "promo_button_1": "Button",
-              "promo_link_1": "\/",
-              "promo_image_2": "shopify:\/\/shop_images\/NSF_August_2022-0978_1.png",
+              "promo_link_1": "shopify:\/\/collections\/eyeliner",
               "promo_subheading_2": "Subheading",
               "promo_heading_2": "Heading",
               "promo_button_2": "Button",
@@ -75,62 +82,62 @@
           "bf32c6ce-43fd-4b7f-9436-5154e6b74a8b"
         ],
         "settings": {
-          "logo": "shopify:\/\/shop_images\/Logo_3e8a9c4b-5635-4c69-b87b-41a6847bdb2d.png",
-          "alt_logo": "shopify:\/\/shop_images\/Logo_3.png",
+          "logo": "shopify:\/\/shop_images\/logo.png",
           "logo_width": 165,
           "menu": "main-menu",
           "mobile_menu": "",
           "header_behavior": "header--reveal_onscroll",
-          "header_layout": "header-layout--logo_center",
-          "header_style": "header-style--floating"
+          "header_layout": "header-layout--logo_left",
+          "header_style": "header-style--default"
         }
       },
       "footer": {
         "type": "footer",
         "blocks": {
-          "a7e243c0-3126-4b7b-947a-9f6de7557e75": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/Column.png",
-              "image_width": 220
-            }
-          },
           "9582020e-954c-490b-8ab2-0a5084ebe9bf": {
             "type": "text",
             "settings": {
-              "heading": "Heading",
-              "subtext": "<p>Share contact information, store details, and brand content with your customers.<\/p>",
-              "button_label_1": "Button label",
+              "heading": "MULTI-DIMENSIONAL MAKEUP",
+              "subtext": "<p>For Every One<\/p><p>For Every Where<\/p><p>For Every Way<\/p>",
+              "button_label_1": "",
               "button_link_1": "",
               "button_style": "btn--primary"
+            }
+          },
+          "da8807ff-b494-4baa-805f-ae71d9b41fd5": {
+            "type": "link_list",
+            "settings": {
+              "heading": "SHOP",
+              "menu": "footer-shop"
+            }
+          },
+          "6da76649-7bbb-49e3-a944-c749bf06e8e2": {
+            "type": "link_list",
+            "settings": {
+              "heading": "ABOUT",
+              "menu": "footer-about"
             }
           },
           "35cc2e71-eabf-4724-a00b-2ebc83716f3f": {
             "type": "link_list",
             "settings": {
-              "heading": "Quick links",
-              "menu": "footer"
+              "heading": "HELP",
+              "menu": "footer-help"
             }
           }
         },
         "block_order": [
-          "a7e243c0-3126-4b7b-947a-9f6de7557e75",
           "9582020e-954c-490b-8ab2-0a5084ebe9bf",
+          "da8807ff-b494-4baa-805f-ae71d9b41fd5",
+          "6da76649-7bbb-49e3-a944-c749bf06e8e2",
           "35cc2e71-eabf-4724-a00b-2ebc83716f3f"
         ],
         "settings": {
-          "color_schema": "color-schema-inverse",
+          "color_schema": "color-schema-1",
           "enable_border": false,
-          "newsletter_enable": true,
-          "newletter_first": false,
-          "newsletter_heading": "Heading",
-          "newsletter_description": "<p>Kitsch +1 gluten-free skateboard id la croix. YOLO vexillologist praxis, freegan neutra hashtag minim cold-pressed street art.<\/p>",
           "show_social": true,
-          "show_social_heading": "Stay connected",
-          "enable_country_selector": true,
-          "enable_language_selector": true,
-          "banner": "shopify:\/\/shop_images\/Logo_0878dd60-e86c-41d7-93e7-ef5546404079.png",
-          "payment_enable": true,
+          "social_menu": "footer-social",
+          "policy_menu": "footer-terms",
           "margin_top": 0,
           "padding_top": 24,
           "padding_bottom": 24
@@ -142,13 +149,30 @@
           "show_free_shipping_calculator": true,
           "show_cart_note": true,
           "show_vendor": true,
-          "show_dynamic_checkout": true
+          "show_dynamic_checkout": true,
+          "show_recommendations": true,
+          "recommedations_heading": "You may also like",
+          "recommedations_to_show": 4
+        }
+      },
+      "search-drawer": {
+        "type": "search-drawer",
+        "settings": {
         }
       }
     },
     "content_for_index": [
 
-    ]
+    ],
+    "blocks": {
+      "733389323033596483": {
+        "type": "shopify:\/\/apps\/okendo-product-reviews-ugc\/blocks\/theme-settings\/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+        "disabled": false,
+        "settings": {
+          "show_preview_data": true
+        }
+      }
+    }
   },
   "presets": {
     "Geometric": {

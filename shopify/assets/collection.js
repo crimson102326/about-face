@@ -1,20 +1,23 @@
-if (!customElements.get('facet-drawer')) {
-  customElements.define('facet-drawer', class FacetDrawer extends MainDrawer {
-    constructor() {
-      super();                  
-      
-      this.setFocus = debounce((event) => {
-        trapFocus(document.querySelector('.drawer--active'), document.querySelector('.drawer--active'))              
-      }, 300);
+class FacetDrawer extends MainDrawer {
+  constructor() {
+    super();
 
-      this.querySelectorAll('.drawer-close').forEach(el => el.addEventListener('click', () => this.closeDrawer()));    
-      this.closest('.facet-container').querySelector('.facet__trigger').addEventListener('click', (e) => {        
-        e.preventDefault()
-        loadScript('facets')
-        loadCss('facets')    
-        this.openDrawer()      
-        this.setFocus()
-      });      
-    }        
-  });
+    this.trigger = this.querySelector('.drawer__trigger')    
+    if(this.trigger){
+      this.trigger.addEventListener('click', () => this.loadAssets())
+    }
+  }        
+
+  loadAssets() {           
+    this.openDrawer()
+    if(!document.getElementById('FACETSCSS') && !document.getElementById('FACETSJS')){
+      this.classList.add('loading')
+    }                
+    loadCss('facets')
+      .then(() => {this.classList.remove('loading')})                                              
+      .catch(error => {console.error(error)})      
+    loadScript('facets')        
+      .catch(error => {console.error(error)})
+  }  
 }
+customElements.define('facet-drawer', FacetDrawer);

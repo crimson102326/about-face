@@ -1,0 +1,51 @@
+<div id="foursixty-hideable-container" style="display:none">
+  <div class="collection-slider">
+    <div class="foursixty_container">
+			<h3 class="h3 collection-slider__title">ABOUT: SELF-EXPRESSION</h3>
+			<p>Create a look and tag @aboutfacebeauty on Instagram for a chance to be featured.</p>
+		</div>
+	</div>
+</div>
+  
+<script defer src="//foursixty.com/media/scripts/fs.slider.v2.5.js" data-has-posts-selector="#foursixty-hideable-container" data-feed-id="about-face" data-theme="slider_v2_5" data-cell-size="25%" data-defer-image-loading="false" data-for-url="true"></script>
+<style>.fs-has-links { display:none } .fs-entry-container { width:25% !important; padding-top:25% !important } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:Helvetica, Arial, sans-serif; font-style:normal; font-weight:bold; font-size:14px } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:Gothic, Arial, sans-serif; font-style:normal; font-weight:normal; font-size:14px } .fs-wrapper div.fs-text-container * { color:#ffffff } .fs-wrapper div.fs-text-container { background-color:rgba(0,0,0,0.365); margin:0px } div.fs-entry-date { display:none } div.fs-entry-title { display:none } .fs-wrapper div.fs-timeline-entry { margin:7px } 
+	@media only screen and (min-width: 769px) {
+		.foursixty_container { padding-left: 60px; }
+		.fs-wrapper { margin:auto; width: calc(100% - 120px) !important; } 
+	}
+	.fs-slider-next-button, .fs-slider-prev-button { opacity: 1 } 
+	.fs-slider-next-button .fs-arrow, .fs-slider-prev-button .fs-arrow { stroke-width: 2px; }   
+	@media only screen and (max-width: 768px) {
+		.fs-wrapper { margin:auto; width: 100%!important; }
+		.fs-slider-next-button, .fs-slider-prev-button { opacity: 1 !important; min-width: 30px; display: flex !important; }
+		.fs-wrapper div.fs-entry-container { height: 0; width: 75% !important; padding-top: 75% !important; }
+		.foursixty_container { text-align: left; margin: 0 30px !important; padding: 0; }
+		.collection-slider__title { text-align: left !important;} 
+	}
+	.collection-slider .collection-slider__title {
+		margin-top: 0;
+		margin-bottom: 0;
+		line-height: 1;
+		font-size: var(--font-size-heading-large);
+		letter-spacing: 0em;
+		font-weight: 400;
+	}
+	.collection-slider {
+		padding-top: 80px;
+		padding-bottom: 80px;
+	}
+
+</style>
+	{% schema %}
+		{
+			"name": "Foursixty",
+			"settings": [
+			
+			],
+			"presets": [
+				{
+					"name": "Foursixty"
+				}
+			]
+		}
+	{% endschema %}

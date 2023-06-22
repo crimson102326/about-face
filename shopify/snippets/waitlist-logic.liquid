@@ -1,0 +1,230 @@
+<style>
+  .klaviyo-bis-trigger,
+  #klaviyo-target .placeholder {
+    min-height: 50px;
+    max-height: 50px;
+    padding-top: 13.5px;
+    padding-bottom: 13.5px;
+  }  
+
+  #klaviyo-target a {
+    width: 100% !important;
+  }
+
+  .waitlist-container {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    justify-content: space-between;
+    gap: 15px;
+    width: 73%;
+    display: none;
+  }
+
+  .waitlist-container.soldout {
+    display: flex;
+  }
+  @media (max-width: 778px) {
+    .waitlist-container {
+      width: 100%;
+      order: 2;
+    }
+    .klaviyo-bis-trigger,
+    #klaviyo-target .placeholder {
+      min-height: fit-content;
+      max-height: fit-content;
+    }  
+
+  }
+  
+  .waitlist-container > div {
+    flex: 1;
+    letter-spacing: 1.33px;
+    font-family: Gothic,sans-serif;
+    font-size: 14px;
+  }
+  
+  #ps__bis_container_root,
+  #ps-bis-widget__button {
+    height: 100%;
+  }
+
+  .placeholder .cssload-container {    
+    transform: scale(0.5) translate(-50%, -50%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+
+  .placeholder {
+    position: relative;
+    height: 100%;
+  }
+
+  .placeholder::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+  }
+
+  
+  .placeholder .cssload-whirlpool,
+  .placeholder .cssload-whirlpool::before,
+  .placeholder .cssload-whirlpool::after {
+    border-color: #fff;
+    border-left-color: rgb(0,0,0);
+  }
+
+  #loading-template-postscript,
+  #loading-template-klaviyo {
+    display: none;
+  }
+
+  .product-page-info__button-add-to-cart #ps__bis_container_root {
+        display: none;
+
+  }
+
+  
+  .klaviyo-bis-trigger {
+    display: block !important;
+  }
+</style>
+<script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+<script>
+    var klaviyo = klaviyo || [];
+    klaviyo.init({
+        account: "XQugJW",
+        platform: "shopify"
+    });
+    klaviyo.enable("backinstock",{ 
+        trigger: {
+            product_page_text: "Email Me When Available",
+            product_page_class: "btn btn--secondary btn--full btn--status",
+            product_page_text_align: "center",
+            product_page_margin: "0px",
+            alternate_anchor: "klaviyo-target",
+            replace_anchor: false
+        },
+        modal: {
+            headline: "{product_name}",
+            body_content: "Register to receive a notification when this item comes back in stock.",
+            email_field_label: "Email",
+            button_label: "Notify me when available",
+            subscription_success_label: "You're in! We'll let you know when it's back.",
+            footer_content: '',
+            additional_styles: "@import url('https://fonts.googleapis.com/css?family=Helvetica+Neue');",
+            drop_background_color: "#000",
+            background_color: "#fff",
+            text_color: "#222",
+            button_text_color: "#fff",
+            button_background_color: "#141414",
+            close_button_color: "#ccc",
+            error_background_color: "#fcd6d7",
+            error_text_color: "#C72E2F",
+            success_background_color: "#d3efcd",
+            success_text_color: "#1B9500"
+        }
+    });
+
+    function waitForElm(selector) {
+        return new Promise(resolve => {
+            if (document.querySelector(selector)) {
+                return resolve(document.querySelector(selector));
+            }
+    
+            const observer = new MutationObserver(mutations => {
+                if (document.querySelector(selector)) {
+                    resolve(document.querySelector(selector));
+                    observer.disconnect();
+                }
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        });
+    }
+
+    let postScriptSelector = '.product-page-info__button-add-to-cart #ps__bis_container_root'
+    let postScriptTarget = document.querySelector("#postscript-target");
+    let waitlistContainer = document.querySelector(".waitlist-container");
+    let updatePostscriptButton = (elm) => {
+        let postScriptTarget = document.querySelector("#postscript-target");
+        let buttonEl = document.querySelector("#ps-bis-widget__button")
+        if (buttonEl) {
+          buttonEl.classList.remove('ps-bis-button');
+          buttonEl.classList.add('btn', 'btn--secondary', 'btn--full', 'btn--status');
+        }
+        let placeholder = postScriptTarget.querySelector(".placeholder");
+        if (!!placeholder) postScriptTarget.removeChild(placeholder);
+        postScriptTarget.appendChild(elm);
+        
+        buttonEl.addEventListener("click", () => {
+            let postScriptTarget = document.querySelector("#postscript-target");
+            let spinner = document.querySelector("#loading-template-postscript .placeholder");
+            let newSpinner = spinner.cloneNode(true);
+            let postScriptTargetPlaceholder = document.querySelector("#postscript-target .placeholder");
+            if (!!postScriptTargetPlaceholder) return;
+            postScriptTarget.appendChild(newSpinner);
+            waitForElm(postScriptSelector).then(updatePostscriptButton);
+        });
+        waitForElm(postScriptSelector).then(updatePostscriptButton);
+    }
+    waitForElm(postScriptSelector).then(updatePostscriptButton);
+
+    waitForElm('#klaviyo-target .klaviyo-bis-trigger').then(() => {
+        let klaviyoTarget = document.querySelector("#klaviyo-target");
+        klaviyoTarget.removeChild(klaviyoTarget.querySelector(".placeholder"));
+    });
+  
+  	document.addEventListener('update:variant', (e) => {
+        let postscriptButton = document.querySelector(postScriptSelector);
+        if (!postscriptButton) {
+          waitForElm(postScriptSelector).then(updatePostscriptButton)
+          let postScriptTarget = document.querySelector("#postscript-target");
+          let postScriptTargetPlaceholder = document.querySelector("#postscript-target .placeholder");
+          if (!postScriptTargetPlaceholder) {
+            let spinner = document.querySelector("#loading-template-postscript .placeholder");
+            let newSpinner = spinner.cloneNode(true);
+          
+            postScriptTarget.appendChild(newSpinner);            
+          }
+        } else updatePostscriptButton(postscriptButton);
+        
+        if (!waitlistContainer) waitlistContainer = document.querySelector(".waitlist-container");
+        if (!waitlistContainer) return;
+        let isAvailable = e.detail.available;
+        if (isAvailable && waitlistContainer.classList.contains('soldout')) waitlistContainer.classList.remove('soldout')
+        else if (!isAvailable && !waitlistContainer.classList.contains('soldout')) waitlistContainer.classList.add('soldout')
+    });
+    waitForElm('.waitlist-container').then(() => {
+        if (!waitlistContainer) waitlistContainer = document.querySelector(".waitlist-container");
+        if (!waitlistContainer) return;
+        let isSoldout = document.querySelector('.product-page-info__button-add-to-cart button[data-button-status="sold-out"]');
+        if (!!isSoldout) waitlistContainer.classList.add('soldout')      
+    });
+  
+</script>
+
+
+<div id="loading-template-klaviyo">
+  <button class="btn btn--secondary btn--full btn--status placeholder">
+    Email Me When Available 
+    <div class="cssload-container">
+        <div class="cssload-whirlpool"></div>
+    </div>
+  </button>
+</div>
+<div id="loading-template-postscript">
+  <button class="btn btn--secondary btn--full btn--status placeholder">
+    Text Me When Available 
+    <div class="cssload-container">
+        <div class="cssload-whirlpool"></div>
+    </div>
+  </button>
+</div>

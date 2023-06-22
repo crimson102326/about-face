@@ -2,64 +2,80 @@
   top: 0;
   left: 0;
   padding: 24px 16px;
-  z-index: 1;    
+  z-index: 1;
 }
 
-.section-shop-the-look details {        
-  transition-delay: .5s;
-}  
+.section-shop-the-look details:not(.color-schema-none) .hamburger span {
+  background-color: currentColor;
+}
+
+.section-shop-the-look details {
+  transition-delay: 0.5s;
+}
 
 .section-shop-the-look details,
-.section-shop-the-look details[open]+.section-cover {    
+.section-shop-the-look details[open] + .section-cover {
   width: 0%;
-  transition: width .3s ease-in-out;    
+  transition: width 0.3s ease-in-out;
 }
 
 .section-shop-the-look details[open] {
-  width: 100%;    
+  width: 100%;
 }
 
 .section-shop-the-look details[open] .shop-the-look__modal,
 .section-shop-the-look details[open] .shop-the-look__modal .splide {
   opacity: 1;
-  transition-delay: .5s;
+  transition-delay: 0.5s;
   transform: none;
-}    
+}
 
-.section-shop-the-look .shop-the-look__modal .splide {        
+.section-shop-the-look .shop-the-look__modal .splide {
   opacity: 0;
-  transition: all .3s ease-in-out;
+  transition: all 0.3s ease-in-out;
   transition-delay: 1s;
-}  
+}
 
-.shop-the-look__modal .placeholder {        
+.section-shop-the-look .product-form__submit,
+.section-shop-the-look .variant-options label {
+  background-color: inherit;
+  color: inherit;
+  border-color: inherit;
+}
+
+.section-shop-the-look .product-form__input:not(.color) input[type='radio']:checked + label {
+  border-color: transparent;
+}
+
+.section-shop-the-look
+  details.color-schema-inverse
+  .product-form__input:not(.color)
+  input[type='radio']:checked
+  + label {
+  background-color: #ffffff;
   color: #000000;
+  border-color: #000000;
 }
 
-.shop-the-look__modal .product-card {        
-  color: #ffffff;
-}
-
-.section-shop-the-look .product-count {    
-  color: #ffffff;
+.section-shop-the-look .product-count {
   font-weight: 600;
-  margin: 1rem 0; 
+  margin: 1rem 0;
 }
 
-.section-shop-the-look .splide__pagination {    
+.section-shop-the-look .splide__pagination--alt:not(.splide--ttb) .splide__pagination {
   right: unset;
-  padding-left: 0;    
+  padding: 0;
 }
 
-.section-shop-the-look .product-form__submit {    
+.section-shop-the-look .product-form__submit {
   border: 1px solid;
 }
 
 @media screen and (max-width: 768px) {
-  .section-shop-the-look .shop-the-look__modal .splide {    
+  .section-shop-the-look .shop-the-look__modal .splide {
     padding-left: 1rem;
-    margin: -6rem 0 1rem;          
-  }    
+    margin: -6rem 0 1rem;
+  }
 
   .section-shop-the-look .product-count {
     position: absolute;
@@ -75,7 +91,7 @@
     bottom: unset;
     top: -25px;
     background: inherit;
-    padding: 0.5rem 1rem 1rem;      
+    padding: 0.5rem 1rem 1rem;
     left: 0;
     width: 100%;
     justify-content: flex-start;
@@ -85,21 +101,26 @@
 @media screen and (min-width: 769px) {
   .section-shop-the-look .shop-the-look__modal > .media {
     flex: 0 0 38%;
-    margin-right: 1rem;    
+    margin-right: 1rem;
   }
 
   .section-shop-the-look .shop-the-look__modal .splide {
-    flex: 0 0 calc(62% - 1rem);     
-    margin-left: 0; 
+    flex: 0 0 calc(62% - 1rem);
+    margin-left: 0;
+  }
+
+  .section-shop-the-look .splide__pagination {
+    position: initial;
+    margin-left: 0;
   }
 
   .section-shop-the-look .shop-the-look__modal {
-    padding: 24px 0 24px 50px;               
+    padding: 24px 0 24px 50px;
   }
 }
 
-@media screen and (min-width: 1024px) {  
+@media screen and (min-width: 1024px) {
   .section-shop-the-look .shop-the-look__modal {
-    padding: 67px 0 67px 110px;               
-  }    
-}  
+    padding: 67px 0 67px 110px;
+  }
+}

@@ -1,0 +1,330 @@
+@font-face {
+  font-family: "Foundry Plek Regular";
+  src: url("FoundryPlek-Regular.ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+@font-face {
+  font-family: "helveticabold";
+  src: url("HelveticaLTPro-Bold.woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+@font-face {
+  font-family: "Gothic";
+  src: url("MS-Gothic.woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+h1, .h1 {
+  font-family: "helveticabold", sans-serif;
+  font-size: 137px; /* updated */
+  line-height: 0.85;
+  letter-spacing: -3.37px;
+  color: #000;
+}
+
+h3, .h3 {
+  font-family: "Gothic", sans-serif;
+  font-size: 32px; /* updated */
+  line-height: 1.66;
+  letter-spacing: 0.34px;
+  text-transform: uppercase;
+  color: #040404;
+}
+
+h4, .h4 {
+  font-family: "Gothic", sans-serif;
+  font-size: 32px; /* updated */
+  line-height: 1.66;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #00FF1C;
+  text-shadow: -1px -1px 0 #000, 0 -1px 0 #000, 2px -1px 0 #000, 2px 0 0 #000, 2px 2px 0 #000, 0 2px 0 #000, -1px 2px 0 #000, -1px 0 0 #000;
+}
+
+.fixed-sidebar {
+  display: none !important;
+}
+
+button,
+input[type=submit] {
+  border: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.swiper-container-custom {
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+  list-style: none;
+  padding: 0;
+  z-index: 1;
+}
+
+.product-page-gallery .product-page-gallery__main-arrow,
+.product-page-gallery .product-page-gallery__preview-arrows {
+  display: none !important;
+}
+
+.homeinsta {
+  margin-top: 60px;
+}
+@media (max-width: 480px) {
+  .homeinsta {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 575px) {
+  .container--max-width-100 {
+    max-width: 100%;
+  }
+}
+.tippy-tooltip.shella-theme {
+  font-family: "Gothic", sans-serif !important;
+  font-style: normal !important;
+}
+
+.popup-quick-view .howitworks {
+  display: none;
+}
+.popup-quick-view input[name=quantity] {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.product-page input[name=quantity] {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.breadcrumbs {
+  display: none !important;
+}
+
+.newslettercon .btn:hover {
+  opacity: 0.7;
+}
+.newslettercon .rg a:hover {
+  text-decoration: none;
+}
+
+[data-js-collection-pagination][data-pagination-type=infinite_scroll] {
+  display: none;
+}
+
+.product-options .product-options__value.disabled::before, .product-options .product-options__value.disabled::after {
+  width: 29px !important;
+}
+.product-options .product-options__value.disabled::before {
+  content: none;
+}
+
+@media (max-width: 767px) {
+  .product-options .product-options__value.disabled::before, .product-options .product-options__value.disabled::after {
+    width: 24px !important;
+  }
+}
+/*================ Layout ================*/
+.checkout {
+  font-family: "Gothic", sans-serif;
+}
+.checkout h1, .checkout h2, .checkout h3, .checkout h4, .checkout h5 {
+  font-family: "helveticabold", sans-serif !important;
+}
+.checkout .logo__image {
+  max-height: 30px !important;
+}
+.checkout .section__title {
+  font-family: "helveticabold", sans-serif;
+}
+.checkout .field__input {
+  border-radius: 0 !important;
+}
+.checkout .breadcrumb .breadcrumb__item a {
+  color: #000;
+  transition: opacity 0.3s;
+}
+.checkout .breadcrumb .breadcrumb__item a:hover {
+  opacity: 0.7;
+}
+.checkout .policy-list .policy-list__item a {
+  color: #000;
+  transition: opacity 0.3s;
+}
+.checkout .policy-list .policy-list__item a:hover {
+  opacity: 0.7;
+}
+.checkout .btn {
+  border-radius: 0 !important;
+  border: 1px solid #000;
+  background-color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1.33px;
+  color: #fff;
+  transition-property: opacity, border-color, background-color, color;
+  transition-duration: 0.3s;
+}
+.checkout .btn.btn--disabled {
+  opacity: 0.2;
+  background-color: #000;
+  pointer-events: none;
+}
+.checkout .btn[data-trekkie-id=apply_discount_button] {
+  border-color: #00ff00;
+  background-color: #00ff00;
+  color: #000;
+}
+.checkout .btn[data-trekkie-id=apply_discount_button].btn--disabled {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+  pointer-events: none;
+}
+.checkout .btn[data-trekkie-id=apply_discount_button]:hover {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+}
+.checkout .btn:hover {
+  background-color: #fff;
+  color: #000;
+}
+.checkout .main .dynamic-checkout .dynamic-checkout__title {
+  font-family: "Gothic", sans-serif;
+}
+.checkout .main .dynamic-checkout .dynamic-checkout__title::before, .checkout .main .dynamic-checkout .dynamic-checkout__title::after {
+  border-radius: 0 !important;
+}
+.checkout .main .dynamic-checkout .dynamic-checkout__content {
+  border-radius: 0;
+}
+
+/* START Orderbump.io App Styling */
+#orderbump .tvgorderbump-app {
+  border-radius: 0 !important;
+  font-family: "Gothic", sans-serif;
+}
+#orderbump .tvgorderbump-action {
+  border: 1px solid #00ff00;
+  background-color: #00ff00;
+  text-transform: uppercase;
+  letter-spacing: 1.33px;
+  color: #000;
+  transition-property: border-color, background-color, color;
+  transition-duration: 0.3s;
+}
+#orderbump .tvgorderbump-action:hover {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+}
+
+/* END Orderbump.io App Styling */
+/* START Adress Validator Styling */
+#myModal #myModal-container {
+  border-radius: 0;
+}
+#myModal #addressValidatorBox {
+  border: 0;
+}
+#myModal #addressValidatorBox h2 {
+  font-family: "Gothic", sans-serif;
+}
+#myModal .av_button {
+  border-radius: 0 !important;
+  border: 1px solid #000 !important;
+  transition-property: background-color, color;
+  transition-duration: 0.3s;
+}
+#myModal .av_button:hover {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* END Adress Validator Styling */
+/* START Reconvert Post Purchase Upsell App Styling */
+.RCT {
+  font-family: "Gothic", sans-serif;
+}
+.RCT .style1_timer_box {
+  border-radius: 0 !important;
+}
+.RCT .front-above-timer {
+  font-family: "Gothic", sans-serif;
+}
+.RCT .btn {
+  border-radius: 0 !important;
+  border: 0 !important;
+  font-family: "Gothic", sans-serif;
+}
+.RCT .product-recommendations-section .feature-collection h4.product-title {
+  height: 20px;
+  font-weight: 400;
+  font-family: "Gothic", sans-serif !important;
+  font-size: var(--font-size-body-large);
+  letter-spacing: 0.22px;
+  text-shadow: none;
+  text-overflow: ellipsis;
+  color: #000;
+  white-space: nowrap;
+}
+.RCT .product-recommendations-section .feature-collection .btn-group .btn {
+  border-radius: 0 !important;
+}
+.RCT .product-recommendations-section .feature-collection .custom-dropdown::before {
+  border-left: 0;
+}
+.RCT .product-recommendations-section .feature-collection .custom-dropdown::after {
+  color: #000;
+}
+.RCT .product-recommendations-section .feature-collection .custom-dropdown select {
+  border-radius: 0 !important;
+  cursor: pointer;
+  font-family: "Gothic", sans-serif;
+  letter-spacing: 1.33px;
+  text-transform: uppercase;
+}
+.RCT .features-product-widget .field__input {
+  border-radius: 0 !important;
+}
+.RCT .features-collection-title {
+  font-family: "Gothic", sans-serif;
+}
+.RCT .section-element {
+  font-family: "Gothic", sans-serif !important;
+}
+.RCT .section-element h2 {
+  font-family: "Gothic", sans-serif !important;
+}
+
+.RCT-left-bar-custom,
+.RCT-right-bar-custom {
+  font-family: "Gothic", sans-serif;
+}
+
+.RCT-right-bar-custom .product__description .field__input,
+.RCT-right-bar-custom .product__description .btn {
+  border-radius: 0 !important;
+}
+.RCT-right-bar-custom .title-belove-image {
+  font-family: "Gothic", sans-serif;
+}
+
+/* END Reconvert Post Purchase Upsell App Styling */
+[data-sms-marketing] {
+  display: none;
+}

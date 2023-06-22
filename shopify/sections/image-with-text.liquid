@@ -21,7 +21,7 @@
 
 
 {%- if section.blocks.size > 0 and section.blocks.size < 3 -%}  
-  <div class="{% if section.settings.bg_image != blank %}section__background{% endif %} section-padding scroll-animation fade-grid">    
+  <div class="{% if section.settings.bg_image != blank %}section__background{% endif %} section-padding scroll-animation">    
     <div class="flex flex--mobile{% unless section.settings.full_width %} page-width{% endunless %}">
       {%- for block in section.blocks -%}
         {%- case block.type -%}

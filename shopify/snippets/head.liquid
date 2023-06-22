@@ -4,9 +4,11 @@
 <meta name="theme-color" content="">
 <link rel="canonical" href="{{ canonical_url }}">
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="preconnect" href="https://fonts.shopify.com" crossorigin>
 
-{%- if settings.favicon != blank -%}
-  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{%- if settings.favicon != blank -%}  
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">  
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ settings.favicon | image_url: width: 16, height: 16 }}">    
 {%- endif -%}
 
 {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
@@ -71,6 +73,8 @@
   }
 </script>
 
+{{ 'custom-fonts.css' | asset_url | stylesheet_tag }}
+
 {% render 'variables' %}
 
 {%- if js_enabled -%}
@@ -78,8 +82,11 @@
 {%- endif -%}
 
 <link id="MainCssPath" rel="stylesheet" href="{{ 'main.css' | asset_url }}" type="text/css" media="all">
-
 <script id="MainJsPath" src="{{ 'main.js' | asset_url }}" defer="defer"></script>
+
+{% comment %} Vendors {% endcomment %}
+<script src="{{ 'vendors.js' | asset_url }}" defer="defer"></script>
+{{ 'vendors.css' | asset_url | stylesheet_tag }}
 
 {%- if request.page_type == 'collection' or request.page_type == 'search' -%}    
   {{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
@@ -122,6 +129,4 @@
   {{ 'password.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'password.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
-
-    
 

@@ -78,7 +78,7 @@
 }
 
 .customer thead th {
-  font-size: 1.2rem;
+  font-size: var(--font-size-heading-small);
   letter-spacing: 0.07rem;
   text-transform: uppercase;
 }
@@ -390,7 +390,7 @@
 
 .order tfoot tr:last-of-type td,
 .order tfoot tr:last-of-type th {
-  font-size: 2.2rem;
+  font-size: 2.375rem; /* updated */
   padding-top: 1.5rem;
   padding-bottom: 4rem;
 }
@@ -403,7 +403,7 @@
 }
 
 .order tfoot tr:last-of-type td:before {
-  font-size: 2.2rem;
+  font-size: 2.375rem; /* updated */
 }
 
 .order table p,
@@ -414,7 +414,7 @@
 
 .order > div:nth-of-type(2) > div:first-of-type h2 ~ p {
   margin-bottom: 0;
-  font-size: 1.4rem;
+  font-size: var(--font-size-heading) ;
 }
 
 .order > div:nth-of-type(2) > div:first-of-type h2 ~ p:last-of-type {
@@ -422,7 +422,7 @@
 }
 
 .order .item-props {
-  font-size: 1.4rem;
+  font-size: var(--font-size-heading) ;
   margin-top: 0.05px;
   display: flex;
   flex-direction: column;
@@ -438,7 +438,7 @@
   border: 0.01rem solid rgba(var(--color-border), 0.2);
   padding: 1rem;
   margin-top: 1rem;
-  font-size: 1.4rem;
+  font-size: var(--font-size-heading) ;
   text-align: left;
 }
 
@@ -454,7 +454,7 @@
   display: block;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  font-size: var(--font-size-heading-small);
 }
 
 @media screen and (min-width: 769px) {
@@ -465,7 +465,7 @@
 
 .order tbody ul {
   list-style: none;
-  font-size: 1.2rem;
+  font-size: var(--font-size-heading-small);
   text-align: right;
   padding-left: 0;
   margin-top: 1rem;
@@ -495,7 +495,7 @@
 }
 
 .order .properties {
-  font-size: 1.4rem;
+  font-size: var(--font-size-heading) ;
   margin-top: 1rem;
 }
 
@@ -524,7 +524,7 @@
 }
 
 .order .unit-price {
-  font-size: 1.1rem;
+  font-size: var(--font-size-body-large);
   letter-spacing: 0.07rem;
   line-height: calc(1 + 0.2 / var(--font-body-scale));
   margin-top: 0.2rem;
@@ -533,7 +533,7 @@
 }
 
 .order .regular-price {
-  font-size: 1.3rem;
+  font-size: var(--font-size-heading);
 }
 
 /* Addresses */
@@ -560,7 +560,7 @@
 label[for='AddressCountryNew'],
 label[for='AddressProvinceNew'] {
   display: block;
-  font-size: 1.4rem;
+  font-size: var(--font-size-heading) ;
   margin-bottom: 0.6rem;
 }
 

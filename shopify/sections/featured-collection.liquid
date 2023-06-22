@@ -1,3 +1,4 @@
+{{ 'collection.css' | asset_url | stylesheet_tag }}
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'variants.css' | asset_url | stylesheet_tag }}
 
@@ -5,41 +6,29 @@
   #shopify-section-{{ section.id }} {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }    
+  }            
 
-  .section-featured-collection .splide__pagination {
-    bottom: -2rem;
+  .splide.is-initialized:not(.is-active) .splide__list.collection__grid {
+    display: grid;    
   }
 
-  .section-featured-collection .cta-container--block {
-   margin-top: 1rem;    
-  }  
+  .splide.is-initialized.is-active .collection__grid {
+    display: flex;
+    grid-gap: 0;
+  }
 
   @media screen and (max-width: 768px) {        
-    {%- if section.settings.enable_mobile_slider -%}
+    {%- if section.settings.layout == 'slider' -%}
       .section-featured-collection .page-width {
         padding-right: 0;      
       }        
       .section-featured-collection .splide__pagination {
         padding-left: 0;        
-      }      
-    {%- else -%}
-      .section-featured-collection .collection__grid {           
-        display: grid;   
-        gap: 2rem 1rem;         
-        grid-template-columns: 1fr;
-      }
+      }          
     {%- endif -%}
   }
 
-  @media screen and (min-width: 769px) {    
-    .section-featured-collection .splide.is-initialized:not(.is-active) .splide__list,
-      .section-featured-collection .collection__grid {           
-        display: grid;   
-        gap: 2rem 20px;         
-        grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
-      }
-    
+  @media screen and (min-width: 769px) {                
     #shopify-section-{{ section.id }} .banner {
       grid-column: 1/span var(--banner-width);
     }
@@ -50,22 +39,49 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }    
   }
+	.section-featured-collection .h6 {
+		font-weight: bold;
+	}
+
+  @media screen and (max-width: 768px) {                
+		.section-featured-collection .heading-container {
+			flex-direction: column;
+			align-items: center;
+		}
+		.section-featured-collection .heading-container a {
+			font-weight: 400;
+		}
+	}
 {%- endstyle -%}
 
-{%- for block in section.blocks -%}
-  {%- if block.type == 'heading' -%}
-    {%- if block.settings.heading != blank -%}
-      <h2 class="page-width section-heading {{ block.settings.heading_size }} text-{{ block.settings.heading_alignment }}" {{ block.shopify_attributes }}>
-        {{- block.settings.heading -}}                    
-      </h2>            
-    {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
+<div class="page-width heading-container{% if section.settings.button_position %} flex jcb ais mobile-center{% endif %}">  
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}        
+      {%- when 'subheading' -%}
+        {%- if block.settings.subheading != blank -%}
+          <div class="{{ block.settings.subheading_size }} text-center" {{ block.shopify_attributes }}>{{ block.settings.subheading }}</div>
+        {%- endif -%}  
+
+      {%- when 'heading' -%}
+        {%- if block.settings.heading != blank -%}
+          <h2 class="section-heading {{ block.settings.heading_size }} text-{{ block.settings.heading_alignment }}" {{ block.shopify_attributes }}>
+            {{- block.settings.heading -}}                    
+          </h2>            
+        {%- endif -%}      
+      {%- when 'buttons' -%}
+        {%- if section.settings.collection and section.settings.button_position -%}
+          <a href="{{ section.settings.collection.url }}" class="btn {{ block.settings.button_style }}" {{ block.shopify_attributes }}>
+            {{ block.settings.button_label_1 }}
+          </a>
+        {%- endif -%}    
+    {%- endcase -%}        
+  {%- endfor -%}
+</div>
   
 <div class="page-width">  
-  <div class="{% if section.settings.enable_mobile_slider %}splide{% endif %}" aria-label="{{ 'sections.featured_collection.slider' | t }}">
-    <div class="{% if section.settings.enable_mobile_slider %}splide__track{% endif %}">
-      <ul class="{% if section.settings.enable_mobile_slider %}splide__list{% endif %} collection__grid list-unstyled">
+  <div class="{% if section.settings.layout == 'slider' %}splide{% endif %}" aria-label="{{ 'sections.featured_collection.slider' | t }}">
+    <div class="{% if section.settings.layout == 'slider' %}splide__track{% endif %}">
+      <ul data-view="{{ section.settings.columns_desktop }}" class="{% if section.settings.layout == 'slider' %}splide__list {% endif %} collection__grid list-unstyled">              
         {%- for block in section.blocks -%}    
           {%- if block.type == 'banner' -%}
             <li class="splide__slide banner container flex scroll-animation animation-scale {{ block.settings.content_position }}" style="--banner-width: {{ block.settings.layout }}" {{ block.shopify_attributes }}>  
@@ -127,7 +143,7 @@
           {%- endif -%}
         {%- endfor -%}
         {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
-          <li class="{% if section.settings.enable_mobile_slider %}splide__slide{% endif %} grid__item">
+          <li class="{% if section.settings.layout == 'slider' %}splide__slide{% endif %} grid__item">
             {%- assign card_layout_floating = false -%}
             {%- if section.settings.card_layout == 'floating' -%}
               {%- assign card_layout_floating = true -%}  
@@ -136,7 +152,7 @@
           </li>
         {%- else -%}
           {%- for i in (1.. section.settings.columns_desktop) -%}
-            <li class="{% if section.settings.enable_mobile_slider %}splide__slide{% endif %} grid__item">
+            <li class="{% if section.settings.layout == 'slider' %}splide__slide{% endif %} grid__item">
               {% render 'product-card', product: product %}
             </li>
           {%- endfor -%}
@@ -146,37 +162,26 @@
   </div>  
 </div>
 
-{%- for block in section.blocks -%}
-  {%- if block.type == 'buttons' -%}
-    {%- if block.settings.button_link_1 -%}
-      <div class="cta-container cta-container--block text-center" {{ block.shopify_attributes }}>                          
-        {%- if block.settings.button_link_1 != blank -%}                
-          <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
-            {{ block.settings.button_label_1 }}
-          </a>
-        {%- endif -%}        
-      </div>                
-    {%- endif -%}        
-  {%- endif -%}
-{%- endfor -%}
-
-{%- if section.settings.enable_mobile_slider -%}
-  <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+{%- if section.settings.layout == 'slider' -%}  
   <script type="text/javascript">
     document.addEventListener( 'DOMContentLoaded', function() {
       const splide = new Splide( '#shopify-section-{{ section.id }} .splide', {        
-        pagination: true,
-        arrows: false,
+        pagination: {{ section.settings.slider_pagination }},
+        arrows: {{ section.settings.slider_navigation }},
         keyboard: true,        
         perPage: 1,                        
-        gap: '1rem',
-        padding: { right: '2rem' },                  
+        padding: { right: '2rem' },                                
+        gap: '1rem', 
         mediaQuery: 'min',        
         breakpoints: {          
           769: {
-            destroy: true
+            perPage: {{ section.settings.columns_desktop }},
+            padding: 0,
+            {%- if section.settings.slider_option == 'slider_mobile' -%}
+              destroy: true
+            {%- endif -%}            
           }
-        }        
+        }                                           
       });
       
       splide.mount();      
@@ -214,6 +219,49 @@
       "label": "t:sections.featured-collection.settings.columns_desktop.label"
     },        
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout options",
+      "options": [
+        {"value": "grid","label": "Enable grid view"},
+        {"value": "slider","label": "Enable slider"}
+      ],
+      "default": "slider"
+    },    
+		{
+      "type": "checkbox",
+      "id": "button_position",
+      "label": "Inline button position",
+      "default": false,
+      "info": "Feature enabled only when Heading is left aligned"
+    },  
+    {
+      "type": "header",
+      "content": "Slider controls"
+    },        
+    {
+      "type": "select",
+      "id": "slider_option",
+      "label": "Slider options",
+      "options": [
+        {"value": "slider_mobile","label": "Mobile only"},
+        {"value": "slider_all","label": "Mobile and desktop"}
+      ],
+      "default": "slider_all"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_navigation",
+      "label": "t:sections.slideshow.settings.slider_navigation.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_pagination",
+      "label": "t:sections.slideshow.settings.slider_pagination.label",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Card content layout"
     },    
@@ -226,17 +274,7 @@
         {"value": "stacked","label": "t:sections.shop-the-look.settings.layout.options__2.label"}
       ],
       "default": "floating"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.featured-collection.settings.header_mobile.content"
     },    
-    {
-      "type": "checkbox",
-      "id": "enable_mobile_slider",
-      "default": false,
-      "label": "t:sections.featured-collection.settings.swipe_on_mobile.label"
-    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
@@ -246,7 +284,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Top Padding",
       "default": 40
@@ -256,13 +294,42 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Bottom Padding",
       "default": 40
     }
   ],
   "blocks": [
+    {
+      "type": "subheading",
+      "name": "t:sections.image-banner.blocks.subheading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "subheading",
+          "label": "t:sections.image-banner.blocks.subheading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "subheading_size",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.heading_size.options__2.label"
+            }
+          ],
+          "default": "h6",
+          "label": "t:sections.all.subheading_size.label"
+        }
+      ]
+    },
     {
       "type": "heading",
       "name": "t:sections.image-banner.blocks.heading.name",
@@ -533,12 +600,7 @@
           "default": "Button label",
           "label": "t:sections.all.buttons.settings.button_label_1.label",
           "info": "t:sections.all.buttons.settings.button_label_1.info"
-        },
-        {
-          "type": "url",
-          "id": "button_link_1",
-          "label": "t:sections.all.buttons.settings.button_link_1.label"
-        },
+        },        
         {
           "type": "select",
           "id": "button_style",

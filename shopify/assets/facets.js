@@ -8,7 +8,11 @@ class FacetFiltersForm extends HTMLElement {
     }, 500);
 
     const facetForm = this.querySelector('form');
-    facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));        
+    facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
+
+    this.querySelectorAll('details').forEach((el) => {
+      new Accordion(el);
+    });
   }
 
   static setListeners() {
@@ -16,7 +20,7 @@ class FacetFiltersForm extends HTMLElement {
       const searchParams = event.state ? event.state.searchParams : FacetFiltersForm.searchParamsInitial;
       if (searchParams === FacetFiltersForm.searchParamsPrev) return;
       FacetFiltersForm.renderPage(searchParams, null, false);
-    }
+    };
     window.addEventListener('popstate', onHistoryChange);
   }
 
@@ -29,27 +33,27 @@ class FacetFiltersForm extends HTMLElement {
   static renderPage(searchParams, event, updateURLHash = true) {
     FacetFiltersForm.searchParamsPrev = searchParams;
     const sections = FacetFiltersForm.getSections();
-    const countContainer = document.getElementById('ProductCount');        
+    const countContainer = document.getElementById('ProductCount');
     document.getElementById('ProductGridContainer').querySelector('.collection').classList.add('loading');
-    if (countContainer){
+    if (countContainer) {
       countContainer.classList.add('loading');
-    }    
+    }
 
     sections.forEach((section) => {
       const url = `${window.location.pathname}?section_id=${section.section}&${searchParams}`;
-      const filterDataUrl = element => element.url === url;
+      const filterDataUrl = (element) => element.url === url;
 
-      FacetFiltersForm.filterData.some(filterDataUrl) ?
-        FacetFiltersForm.renderSectionFromCache(filterDataUrl, event) :
-        FacetFiltersForm.renderSectionFromFetch(url, event);
+      FacetFiltersForm.filterData.some(filterDataUrl)
+        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event)
+        : FacetFiltersForm.renderSectionFromFetch(url, event);
     });
 
-    if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);     
+    if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);
   }
 
   static renderSectionFromFetch(url, event) {
     fetch(url)
-      .then(response => response.text())
+      .then((response) => response.text())
       .then((responseText) => {
         const html = responseText;
         FacetFiltersForm.filterData = [...FacetFiltersForm.filterData, { html, url }];
@@ -67,33 +71,34 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderProductGridContainer(html) {
-    document.getElementById('ProductGridContainer').innerHTML = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').innerHTML;
+    document.getElementById('ProductGridContainer').innerHTML = new DOMParser()
+      .parseFromString(html, 'text/html')
+      .getElementById('ProductGridContainer').innerHTML;
   }
 
   static renderProductCount(html) {
-    const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML
-    const container = document.getElementById('ProductCount');    
+    const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML;
+    const container = document.getElementById('ProductCount');
     container.innerHTML = count;
-    container.classList.remove('loading');    
+    container.classList.remove('loading');
   }
 
   static renderFilters(html, event) {
     const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
 
-    const facetDetailsElements =
-      parsedHTML.querySelectorAll('#FacetFiltersForm .js-filter');
+    const facetDetailsElements = parsedHTML.querySelectorAll('#FacetFiltersForm .js-filter');
     const matchesIndex = (element) => {
       const jsFilter = event ? event.target.closest('.js-filter') : undefined;
       return jsFilter ? element.dataset.index === jsFilter.dataset.index : false;
-    }
-    const facetsToRender = Array.from(facetDetailsElements).filter(element => !matchesIndex(element));
+    };
+    const facetsToRender = Array.from(facetDetailsElements).filter((element) => !matchesIndex(element));
     const countsToRender = Array.from(facetDetailsElements).find(matchesIndex);
 
     facetsToRender.forEach((element) => {
       document.querySelector(`.js-filter[data-index="${element.dataset.index}"]`).innerHTML = element.innerHTML;
     });
 
-    FacetFiltersForm.renderActiveFacets(parsedHTML);   
+    FacetFiltersForm.renderActiveFacets(parsedHTML);
     FacetFiltersForm.renderAdditionalElements(parsedHTML);
 
     if (countsToRender) FacetFiltersForm.renderCounts(countsToRender, event.target.closest('.js-filter'));
@@ -106,20 +111,24 @@ class FacetFiltersForm extends HTMLElement {
       const activeFacetsElement = html.querySelector(selector);
       if (!activeFacetsElement) return;
       document.querySelector(selector).innerHTML = activeFacetsElement.innerHTML;
-    })
+    });
 
     FacetFiltersForm.toggleActiveFacets(false);
-  }  
+  }
 
   static renderAdditionalElements(html) {
     setTimeout(() => {
-      const promoBanners = document.querySelectorAll('.promo-banner')
+      const promoBanners = document.querySelectorAll('.promo-banner');
       if (promoBanners[0] != null) {
         promoBanners.forEach((el) => {
-          el.classList.add('scroll-animation--active')
-        })
+          el.classList.add('scroll-animation--active');
+        });
       }
-    }, 1000)    
+    }, 1000);
+
+    document.querySelectorAll('facet-filters-form details').forEach((el) => {
+      new Accordion(el);
+    });
   }
 
   static renderCounts(source, target) {
@@ -146,8 +155,8 @@ class FacetFiltersForm extends HTMLElement {
     return [
       {
         section: document.getElementById('product-grid').dataset.id,
-      }
-    ]
+      },
+    ];
   }
 
   createSearchParams(form) {
@@ -163,24 +172,27 @@ class FacetFiltersForm extends HTMLElement {
     event.preventDefault();
     const sortFilterForms = document.querySelectorAll('facet-filters-form form');
     if (event.srcElement.className == 'facets__checkbox') {
-      const searchParams = this.createSearchParams(event.target.closest('form'))
-      this.onSubmitForm(searchParams, event)
+      const searchParams = this.createSearchParams(event.target.closest('form'));
+      this.onSubmitForm(searchParams, event);
     } else {
-      const forms = [];      
+      const forms = [];
 
       sortFilterForms.forEach((form) => {
-        if (form.id === 'FacetSortForm' || form.id === 'FacetFiltersForm') {          
+        if (form.id === 'FacetSortForm' || form.id === 'FacetFiltersForm') {
           forms.push(this.createSearchParams(form));
         }
       });
-      this.onSubmitForm(forms.join('&'), event)
+      this.onSubmitForm(forms.join('&'), event);
     }
   }
 
   onActiveFilterClick(event) {
     event.preventDefault();
     FacetFiltersForm.toggleActiveFacets();
-    const url = event.currentTarget.href.indexOf('?') == -1 ? '' : event.currentTarget.href.slice(event.currentTarget.href.indexOf('?') + 1);
+    const url =
+      event.currentTarget.href.indexOf('?') == -1
+        ? ''
+        : event.currentTarget.href.slice(event.currentTarget.href.indexOf('?') + 1);
     FacetFiltersForm.renderPage(url);
   }
 }
@@ -194,14 +206,16 @@ FacetFiltersForm.setListeners();
 class PriceRange extends HTMLElement {
   constructor() {
     super();
-    this.querySelectorAll('.field__input')
-      .forEach(element => element.addEventListener('change', this.onRangeChange.bind(this)));
-    this.setMinAndMaxValues();    
-    this.querySelectorAll('.price-range__slider input')
-      .forEach(element => element.addEventListener('change', this.setSliderValues.bind(this)));        
+    this.querySelectorAll('.field__input').forEach((element) =>
+      element.addEventListener('change', this.onRangeChange.bind(this))
+    );
+    this.setMinAndMaxValues();
+    this.querySelectorAll('.price-range__slider input').forEach((element) =>
+      element.addEventListener('change', this.setSliderValues.bind(this))
+    );
   }
 
-  onRangeChange(event) {    
+  onRangeChange(event) {
     this.adjustToValidValues(event.currentTarget);
     this.setMinAndMaxValues();
   }
@@ -209,13 +223,13 @@ class PriceRange extends HTMLElement {
   setMinAndMaxValues() {
     const inputs = this.querySelectorAll('.field__input');
     const minInput = inputs[0];
-    const maxInput = inputs[1];    
+    const maxInput = inputs[1];
     const ranges = this.querySelectorAll('.price-range__slider input');
 
     if (maxInput.value) minInput.setAttribute('max', maxInput.value);
     if (minInput.value) maxInput.setAttribute('min', minInput.value);
     if (minInput.value === '') maxInput.setAttribute('min', 0);
-    if (maxInput.value === '') minInput.setAttribute('max', maxInput.getAttribute('max'));    
+    if (maxInput.value === '') minInput.setAttribute('max', maxInput.getAttribute('max'));
 
     ranges[0].value = minInput.value;
     ranges[1].value = maxInput.value;
@@ -224,10 +238,10 @@ class PriceRange extends HTMLElement {
   adjustToValidValues(input) {
     const value = Number(input.value);
     const min = Number(input.getAttribute('min'));
-    const max = Number(input.getAttribute('max'));    
+    const max = Number(input.getAttribute('max'));
 
     if (value < min) input.value = min;
-    if (value > max) input.value = max;    
+    if (value > max) input.value = max;
   }
 
   setSliderValues() {
@@ -236,15 +250,15 @@ class PriceRange extends HTMLElement {
     let range2 = Number(ranges[1].value);
     const inputs = this.querySelectorAll('.field__input');
 
-    if(range1 > range2) {
-      let tmp = range2; 
-      range2 = range1; 
-      range1 = tmp; 
+    if (range1 > range2) {
+      let tmp = range2;
+      range2 = range1;
+      range1 = tmp;
     }
 
     inputs[0].value = range1;
-    inputs[1].value = range2;    
-  }  
+    inputs[1].value = range2;
+  }
 }
 
 customElements.define('price-range', PriceRange);
@@ -253,14 +267,14 @@ class FacetRemove extends HTMLElement {
   constructor() {
     super();
     const facetLink = this.querySelector('a');
-    const modalBtn = this.querySelector('.filter-modal__close')
+    const modalBtn = this.querySelector('.filter-modal__close');
 
-    if(modalBtn) {
-      modalBtn.addEventListener('click', (el) => {        
-        el.target.closest('details').querySelector('summary').click()
-      })
+    if (modalBtn) {
+      modalBtn.addEventListener('click', (el) => {
+        el.target.closest('details').querySelector('summary').click();
+      });
     }
-    
+
     facetLink.setAttribute('role', 'button');
     facetLink.addEventListener('click', this.closeFilter.bind(this));
     facetLink.addEventListener('keyup', (event) => {
@@ -272,8 +286,8 @@ class FacetRemove extends HTMLElement {
   closeFilter(event) {
     event.preventDefault();
     const form = this.closest('facet-filters-form') || document.querySelector('facet-filters-form');
-    form.onActiveFilterClick(event);        
-  }  
+    form.onActiveFilterClick(event);
+  }
 }
 
 customElements.define('facet-remove', FacetRemove);

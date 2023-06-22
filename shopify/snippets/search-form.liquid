@@ -1,0 +1,99 @@
+{%- if settings.predictive_search_enabled -%}          
+  <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+{%- endif -%}
+<form action="{{ routes.search_url }}" method="get" role="search" class="search">
+  <div class="flex aic jcb">
+    <div class="form__input flex aic">
+      <label class="visually-hidden" for="SearchInput">{{ 'general.search.search' | t }}</label>
+      {% render 'icon' with 'search' %}
+      <input
+        id="SearchInput"
+        type="search"
+        name="q"
+        value=""
+        placeholder="{{ 'general.search.search' | t }}"                  
+        {%- if settings.predictive_search_enabled -%}
+          role="combobox"
+          aria-expanded="false"
+          aria-owns="predictive-search-results-list"
+          aria-controls="predictive-search-results-list"
+          aria-haspopup="listbox"
+          aria-autocomplete="list"
+          autocorrect="off"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        {%- endif -%}
+      >
+    </div>              
+
+    {%- unless settings.predictive_search_enabled -%}
+      <button class="btn btn--primary" aria-label="{{ 'general.search.search' | t }}">
+        {{ 'general.search.search' | t }}
+      </button>
+    {%- endunless -%}              
+  </div>
+              
+  <input type="hidden" name="options[prefix]" value="last">
+  
+  
+
+  {%- if settings.predictive_search_enabled -%}
+    <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>                
+    </div>
+
+    <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+  {%- endif -%}
+</form>     
+
+{%- if settings.search_defaults_enabled -%}
+  <div class="search-defaults">
+    {%- if settings.suggested_products != blank -%}
+      {%- if settings.suggested_products_heading != blank -%}
+        <h3 class="search__heading">{{ settings.suggested_products_heading | escape }}</h3>  
+      {%- endif -%}
+      
+      <ul class="search__products-list search__list flex list-unstyled{% unless settings.search_show_vendor %} hide-vendor{% endunless %}{% unless settings.search_show_price %} hide-price{% endunless %}" role="list">          
+        {% for product in settings.suggested_products.products limit: settings.suggested_products_limit %}
+          <li>              
+            {% render 'product-card', product: product, card_layout_floating: false, variant_picker: 'dropdowns', section_id: section.id %}
+          </li>
+        {% endfor %}                    
+      </ul>
+    {%- endif -%}
+
+    {%- if settings.popular_searches_heading != blank and settings.popular_searches_1_url != blank -%}
+      <h3 class="search__heading">{{ settings.popular_searches_heading | escape }}</h3>  
+    {%- endif -%}
+      
+    {%- if settings.popular_searches_1_url != blank or settings.popular_searches_2_url != blank or settings.popular_searches_3_url != blank -%}
+      <ul class="search__list list-unstyled">
+        {%- if settings.popular_searches_1_url != blank -%}
+          <li class="popular-searches">
+            <a href="{{ settings.popular_searches_1_url }}" class="link-styled">
+              {{ settings.popular_searches_1 }}
+            </a>  
+          </li>                      
+        {%- endif -%}                  
+        {%- if settings.popular_searches_2_url != blank -%}
+          <li class="popular-searches">
+            <a href="{{ settings.popular_searches_2_url }}" class="link-styled">
+              {{ settings.popular_searches_2 }}
+            </a>  
+          </li>                      
+        {%- endif -%}                  
+        {%- if settings.popular_searches_3_url != blank -%}
+          <li class="popular-searches">
+            <a href="{{ settings.popular_searches_3_url }}" class="link-styled">
+              {{ settings.popular_searches_3 }}
+            </a>  
+          </li>                      
+        {%- endif -%}                                      
+      </ul>                                                                    
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{%- if settings.predictive_search_enabled -%}
+  </predictive-search>
+{%- endif -%}

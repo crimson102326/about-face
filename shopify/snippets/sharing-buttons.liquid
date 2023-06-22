@@ -1,57 +1,72 @@
-<p>{{ share_label | escape }}</p>
+<style>
+  .share-buttons a,
+  .share-buttons details {
+    padding: 0.5rem 0.6875rem;
+    border: 1px solid var(--color-border);
+    border-right: 0;    
+  }
 
-<div class="share-buttons flex container">
-  <details id="Share-{{ section.id }}" class="share-button">
-    <summary class="btn btn--unstyled">
-      {% render 'icon' icon: 'share' %}    
-    </summary>
-    <div class="details__content content--floating content--full-width">
-      <div class="details__content-inner flex container">
-        <span id="ShareSuccessMessage" class="share-success-message content--floating flex aic" role="status" hidden>
-          {% render 'icon', icon: 'tick' %}
-          {{ 'general.share.success_message' | t }}                  
-        </span>
-        <div class="input-field">                  
-          <label class="visually-hidden" for="url">{{ 'general.share.share_url' | t }}</label>
-          <input type="text"
-                class="field__input"
-                id="url"
-                value="{{ product.selected_variant.url | default: product.url | prepend: request.origin }}"
-                placeholder="{{ 'general.share.share_url' | t }}"
-                onclick="this.select();"
-                readonly
-          >                  
+  .share-buttons a:last-child {
+    border-right: 1px solid var(--color-border);
+  }
+</style>
+
+<div class="share-buttons">
+  <span class="visually-hidden">Share</span>
+  {%- if share_label != blank -%}
+    <p class="heading text-uppercase">{{ share_label | escape }}</p>
+  {%- endif -%}  
+  <div class="flex ais container">
+    <details id="Details-Share-{{ section.id }}" class="share-button">
+      <summary class="flex aic">
+        {% render 'icon' icon: 'share' %}    
+      </summary>
+      <div class="details__content content--floating content--full-width">
+        <div class="details__content-inner flex container">
+          <span id="ShareSuccessMessage" class="share-success-message content--floating flex aic" role="status" hidden>
+            {% render 'icon', icon: 'tick' %}
+            {{ 'general.share.success_message' | t }}                  
+          </span>
+          <div class="input-field">                  
+            <label class="visually-hidden" for="url">{{ 'general.share.share_url' | t }}</label>
+            <input type="text"
+                  class="field__input"
+                  id="url"
+                  value="{{ product.selected_variant.url | default: product.url | prepend: request.origin }}"
+                  placeholder="{{ 'general.share.share_url' | t }}"
+                  onclick="this.select();"
+                  readonly
+            >                  
+          </div>              
+          <button class="btn btn--unstyled btn--copy no-js-hidden" onclick="copyToClipboard()">
+            {% render 'icon', icon: 'clipboard' %}
+            <span class="visually-hidden">{{ 'general.share.copy_to_clipboard' | t }}</span>
+          </button>
         </div>              
-        <button class="btn btn--unstyled btn--copy no-js-hidden" onclick="copyToClipboard()">
-          {% render 'icon', icon: 'clipboard' %}
-          <span class="visually-hidden">{{ 'general.share.copy_to_clipboard' | t }}</span>
-        </button>
-      </div>              
-    </div>
-  </details> 
-  
-  <div class="social-sharing flex ">
+      </div>
+    </details> 
+    
     {% if settings.share_facebook %}
-      <a target="_blank" href="//www.facebook.com/sharer.php?u={{ shop.url | append: share_permalink }}">
+      <a target="_blank" href="//www.facebook.com/sharer.php?u={{ shop.url | append: share_permalink }}" class="flex aic">
         {% render 'icon', icon: 'facebook' %}
         <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.share_on_facebook' | t }}</span>        
       </a>
     {% endif %}
   
     {% if settings.share_twitter %}
-      <a target="_blank" href="//twitter.com/share?text={{ share_title | url_param_escape }}&amp;url={{ shop.url | append: share_permalink }}">
+      <a target="_blank" href="//twitter.com/share?text={{ share_title | url_param_escape }}&amp;url={{ shop.url | append: share_permalink }}" class="flex aic">
         {% render 'icon', icon: 'twitter' %}        
         <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.alt_text.share_on_twitter' | t }}</span>
       </a>
     {% endif %}
   
     {% if settings.share_pinterest %}
-      <a target="_blank" href="//pinterest.com/pin/create/button/?url={{ shop.url | append: share_permalink }}&amp;media={{ share_image | img_url: '1024x1024' }}&amp;description={{ share_title | url_param_escape }}">
+      <a target="_blank" href="//pinterest.com/pin/create/button/?url={{ shop.url | append: share_permalink }}&amp;media={{ share_image | img_url: '1024x1024' }}&amp;description={{ share_title | url_param_escape }}" class="flex aic">
         {% render 'icon', icon: 'pinterest' %}        
         <span class="visually-hidden" aria-hidden="true">{{ 'general.social.alt_text.share_on_pinterest' | t }}</span>
       </a>
     {% endif %}            
-  </div>          
+  </div>  
 </div>
 
 

@@ -5,7 +5,7 @@
 
       <li class="{% if link.levels > 0 %}has-submenu {% endif %}transition-delay" style="--transition-delay: {{ forloop.index | times: 0.15 }}s;">
         {%- if link.links != blank -%}                  
-        <details class="dropdown--level-0 mobile--only" open>
+        <details id="Details-Submenu" class="dropdown--level-0 mobile--only" open>
           <summary>
             <span class="link-styled--reverse menu-item{% if link.child_active %} link-styled--active{% endif %}">{{ link.title | escape }}</span>
             <span class="details__icon"></span>            
@@ -20,7 +20,7 @@
                       {{ childlink.title | escape }}
                     </a>
                   {%- else -%}
-                    <details class="dropdown--level-1 mobile--only" open>
+                    <details id="Details-Nested-Submenu" class="dropdown--level-1 mobile--only" open>
                       <summary>
                         <span class="menu-item{% if link.child_active %} link-styled--active{% endif %}">{{ childlink.title | escape }}</span>                      
                         <span class="details__icon"></span>
@@ -45,50 +45,62 @@
                   {%- if block.settings.menu_title == link.title -%}
                     {%- if block.settings.promo_image_1 != blank -%}        
                       <li class="mega-menu__promo">
-                        {% render 'responsive-img', image: block.settings.promo_image_1 %}
-                        {%- if block.settings.promo_subheading_1 != blank or block.settings.promo_heading_1 != blank -%}
-                          <div class="mega-menu__promo-content">
-                            {%- if block.settings.promo_subheading_1 != blank -%}
-                              <div class="mega-menu__promo-subheading">
-                                {{ block.settings.promo_subheading_1 | escape }}
-                              </div>
-                            {%- endif -%}
-                            {%- if block.settings.promo_heading_1 != blank -%}
-                              <div class="mega-menu__promo-heading h6">
-                                {{ block.settings.promo_heading_1 | escape }}
-                              </div>
-                            {%- endif -%}
-                            {%- if block.settings.promo_link_1 != blank -%}
-                              <a href="{{ block.settings.promo_link_1 }}" class="btn btn--link link-styled">
-                                {{ block.settings.promo_button_1 }}
-                              </a>
-                            {%- endif -%}        
-                          </div>
-                        {%- endif -%}          
+                        {%- if block.settings.promo_link_1 != blank and block.settings.promo_button_1 == blank -%}
+                          <a href="{{ block.settings.promo_link_1 }}">
+                        {%- endif -%}    
+                          {% render 'responsive-img', image: block.settings.promo_image_1 %}
+                          {%- if block.settings.promo_subheading_1 != blank or block.settings.promo_heading_1 != blank -%}
+                            <div class="mega-menu__promo-content">
+                              {%- if block.settings.promo_subheading_1 != blank -%}
+                                <div class="mega-menu__promo-subheading">
+                                  {{ block.settings.promo_subheading_1 | escape }}
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.promo_heading_1 != blank -%}
+                                <div class="mega-menu__promo-heading h6">
+                                  {{ block.settings.promo_heading_1 | escape }}
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.promo_link_1 != blank and block.settings.promo_button_1 != blank -%}
+                                <a href="{{ block.settings.promo_link_1 }}" class="btn btn--link link-styled">
+                                  {{ block.settings.promo_button_1 }}
+                                </a>
+                              {%- endif -%}        
+                            </div>
+                          {%- endif -%}          
+                        {%- if block.settings.promo_link_1 != blank and block.settings.promo_button_1 == blank -%}
+                          </a>
+                        {%- endif -%}      
                       </li>
                     {%- endif -%}
                     {%- if block.settings.promo_image_2 != blank -%}
                       <li class="mega-menu__promo">
-                        {% render 'responsive-img', image: block.settings.promo_image_2 %}
-                        {%- if block.settings.promo_subheading_2 != blank or block.settings.promo_heading_2 != blank -%}
-                          <div class="mega-menu__promo-content">
-                            {%- if block.settings.promo_subheading_2 != blank -%}
-                              <div class="mega-menu__promo-subheading">
-                                {{ block.settings.promo_subheading_2 | escape }}
-                              </div>
-                            {%- endif -%}
-                            {%- if block.settings.promo_heading_2 != blank -%}
-                              <div class="mega-menu__promo-heading h6">
-                                {{ block.settings.promo_heading_2 | escape }}
-                              </div>
-                            {%- endif -%}
-                            {%- if block.settings.promo_link_2 != blank -%}
-                              <a href="{{ block.settings.promo_link_2 }}" class="btn btn--link link-styled">
-                                {{ block.settings.promo_button_2 }}
-                              </a>
-                            {%- endif -%}        
-                          </div>
-                        {%- endif -%}          
+                        {%- if block.settings.promo_link_2 != blank and block.settings.promo_button_2 == blank -%}
+                          <a href="{{ block.settings.promo_link_2 }}">
+                        {%- endif -%}    
+                          {% render 'responsive-img', image: block.settings.promo_image_2 %}
+                          {%- if block.settings.promo_subheading_2 != blank or block.settings.promo_heading_2 != blank -%}
+                            <div class="mega-menu__promo-content">
+                              {%- if block.settings.promo_subheading_2 != blank -%}
+                                <div class="mega-menu__promo-subheading">
+                                  {{ block.settings.promo_subheading_2 | escape }}
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.promo_heading_2 != blank -%}
+                                <div class="mega-menu__promo-heading h6">
+                                  {{ block.settings.promo_heading_2 | escape }}
+                                </div>
+                              {%- endif -%}
+                              {%- if block.settings.promo_link_2 != blank and block.settings.promo_button_2 != blank -%}
+                                <a href="{{ block.settings.promo_link_2 }}" class="btn btn--link link-styled">
+                                  {{ block.settings.promo_button_2 }}
+                                </a>
+                              {%- endif -%}        
+                            </div>
+                          {%- endif -%}          
+                        {%- if block.settings.promo_link_2 != blank and block.settings.promo_button_2 == blank -%}
+                          </a>
+                        {%- endif -%}    
                       </li>
                     {%- endif -%}
                   {%- endif -%}                
@@ -125,24 +137,12 @@
         </a>
       </li>      
     {%- endif -%}
-    <li class="mmenu__social-icons transition-delay" style="--transition-delay: {{ menu.size | plus: 1 | times: 0.15 }}s;">
-      {%- assign social_accounts = 'Facebook, Twitter, Instagram, Pinterest, YouTube, Vimeo, Snapchat, Tik Tok' | split: ', ' -%}        
-      <ul class="flex flex--gap aic list-unstyled" role="list" style="--flex-gap: .5rem">
-        {% for social in social_accounts %}
-          {%- assign social_handle = social | handleize -%}
-          {% capture social_link %}social_{{ social_handle }}_link{% endcapture %}
-          {% capture social_icon %}{{ social_handle }}{% endcapture %}
-      
-          {% if settings[social_link] != blank %}
-            <li>
-              <a href="{{ settings[social_link] }}" target="_blank" title="{{ 'layout.footer.social_platform' | t: name: shop.name, platform: social }}">
-                {% render 'icon' with social_icon %}
-                <span class="visually-hidden">{{ social }}</span>
-              </a>
-            </li>
-          {% endif %}        
-        {% endfor %}          
-      </ul>
+    <li class="mmenu__social-icons transition-delay" style="--transition-delay: {{ menu.size | plus: 1 | times: 0.15 }}s;">      
+      {%- if header_style == 'header-style--floating' -%}
+        {% render 'social-links', color_schema: 'color-schema-inverse' %}  
+      {%- else -%}
+        {% render 'social-links' %}
+      {%- endif -%}      
     </li>
   </ul>
 </nav>

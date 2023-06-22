@@ -1,4 +1,8 @@
 {%- style -%}
+  .section--testimonials .media {
+    max-width: 160px;
+    margin: 0 auto 2rem;     
+  }
   .section--testimonials .splide__arrow--prev {
     left: -1em;
   }
@@ -36,6 +40,12 @@
 {%- capture testimonials -%}
   {%- for block in section.blocks -%}              
     <li class="content {% if section.settings.layout == 'slider' %}splide__slide {% endif %} text-{{ section.settings.text_alignment }}" {{ block.shopify_attributes }}>          
+      {%- if block.settings.image != blank -%}
+        <div class="media">
+          {%- render 'responsive-img', image: block.settings.image, imageWidth: '320' -%}
+        </div>                  
+      {%- endif -%}
+
       {%- if block.settings.heading != blank -%}
         <h2 class="{{ block.settings.heading_size }}">{{ block.settings.heading }}</h2>
       {%- endif -%}
@@ -64,7 +74,7 @@
 <div class="section-padding {{ section.settings.color_schema }} scroll-animation">
   <div class="page-width jcc" {% if section.settings.layout == 'slider' %}style="--page-width: 672px"{% endif %}>  
     {%- if section.settings.layout == 'slider' and section.blocks.size > 0 -%}
-      {{ 'slider.css' | asset_url | stylesheet_tag }}
+      
       
       <div class="splide" aria-label="{{ section.settings.accessibility_info }}">
         <div class="splide__track">
@@ -74,7 +84,7 @@
         </div>
       </div>
 
-      <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+        
       <script type="text/javascript">
         document.addEventListener( 'DOMContentLoaded', function() {
           const splide = new Splide( '#shopify-section-{{ section.id }} .splide', {            
@@ -96,7 +106,7 @@
         });
       </script>  
     {%- elsif section.settings.layout == 'grid' -%}
-      <ul class="list-unstyled flex flex--mobile jcb flex--gap" style="--flex-gap: 20px">
+      <ul class="list-unstyled flex flex--mobile jcb flex--gap" style="--flex-gap: 2rem">
         {{ testimonials }}
       </ul>            
     {%- endif -%}
@@ -108,7 +118,7 @@
   "name": "t:sections.testimonials.name",
   "tag": "section",
   "class": "section section--testimonials",
-  "settings": [    
+  "settings": [     
     {
       "type": "select",
       "id": "layout",
@@ -231,27 +241,10 @@
       "name": "t:sections.testimonials.blocks.testimonial.name",      
       "settings": [
         {
-          "type": "text",
-          "id": "subheading",
-          "default": "subheading",
-          "label": "t:sections.testimonials.blocks.testimonial.settings.subheading.label"
-        },
-        {
-          "type": "select",
-          "id": "subheading_size",
-          "options": [
-            {
-              "value": "h6",
-              "label": "t:sections.all.heading_size.options__1.label"
-            },
-            {
-              "value": "h3",
-              "label": "t:sections.all.heading_size.options__3.label"
-            }
-          ],
-          "default": "h6",
-          "label": "t:sections.all.subheading_size.label"
-        },
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.all.image.label"
+        },           
         {
           "type": "text",
           "id": "heading",
@@ -287,6 +280,28 @@
           "id": "text",
           "default": "<p>Give customers details about the banner image(s) or content on the template.</p>",
           "label": "t:sections.testimonials.blocks.testimonial.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "subheading",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.subheading.label"
+        },
+        {
+          "type": "select",
+          "id": "subheading_size",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.heading_size.options__3.label"
+            }
+          ],
+          "default": "h6",
+          "label": "t:sections.all.subheading_size.label"
         },
         {
           "type": "text",

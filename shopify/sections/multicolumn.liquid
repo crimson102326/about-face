@@ -31,7 +31,7 @@
 
 
 {%- if section.blocks.size > 1 -%}  
-  <div class="section-padding section__background scroll-animation fade-grid" style="--bg-color: {{ section.settings.bg_color }}">    
+  <div class="section-padding section__background scroll-animation" style="--bg-color: {{ section.settings.bg_color }}">    
     {%- if section.settings.heading != blank -%}
       <h2 class="page-width section-heading {{ section.settings.heading_size }} text-{{ section.settings.heading_alignment }}">
         {{- section.settings.heading -}}                            
@@ -43,7 +43,7 @@
         {%- if section.blocks.size == 3 and forloop.index == 2 -%}
         <div class="col--two-thirds" {{ block.shopify_attributes }}>
         {%- endif -%}
-          <div class="container flex flex--gap flex--mobile fade-in-up transition-delay{% if section.settings.alt_layout %} aie{% elsif section.blocks.size != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">
+          <div class="container flex flex--gap flex--mobile fade-in-up{% if section.settings.alt_layout %} aie{% elsif section.blocks.size != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">
             {%- if block.settings.image != blank -%}                
               <div class="media{% if section.blocks.size < 3 %} media--cover{% endif %}">      
                 {%- render 'responsive-img', image: block.settings.image, imageWidth: '640' -%}                            
@@ -56,7 +56,7 @@
 
             <div class="content{% if section.settings.alt_layout %} content--floating {{ block.settings.color_schema }}{% endif %}" style="--content-width: 100%">            
               {%- if block.settings.heading != blank -%}
-                <h3 class="h1">
+                <h3 class="h4">
                   {{ block.settings.heading }}
                   {%- if block.settings.collection != blank -%}
                     <sup class="content--floating">{{ block.settings.collection.all_products_count }}</sup>
@@ -71,7 +71,7 @@
               {%- if block.settings.button_link_1 != blank -%}
                 <div class="cta-container">
                   {%- if block.settings.button_link_1 != blank -%}
-                    <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }} link-styled">
+                    <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
                       {{ block.settings.button_label_1 }}
                     </a>
                   {%- endif -%}        
@@ -86,7 +86,7 @@
     </div>  
   
     {%- if section.settings.button_link_1 != blank -%}                
-      <div class="section-cta cta-container cta-container--block text-center">                          
+      <div class="section-cta cta-container section-cta text-center">                          
         <a href="{{ section.settings.button_link_1 }}" class="btn {{ section.settings.button_style }}">
           {{ section.settings.button_label_1 }}
         </a>
@@ -100,6 +100,7 @@
 {% schema %}
 {
   "name": "t:sections.multicolumn.name",
+  "tag": "section",
   "class": "section section-multicolumn multicolumn-styles",
   "settings": [
     {
@@ -187,7 +188,7 @@
           "label": "t:sections.all.buttons.settings.button_style_3.label"
         },
         {
-          "value": "btn--link",
+          "value": "btn--link link-styled",
           "label": "t:sections.all.buttons.settings.button_style_4.label"
         }
       ],

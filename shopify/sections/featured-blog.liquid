@@ -29,7 +29,7 @@
   }  
 {%- endstyle -%}
 
-<div class="section-padding section__background scroll-animation fade-grid">    
+<div class="section-padding section__background scroll-animation">    
   {%- if section.settings.heading != blank -%}
     <h2 class="page-width section-heading {{ section.settings.heading_size }} text-{{ section.settings.heading_alignment }}">
       {{- section.settings.heading -}}                    
@@ -43,7 +43,7 @@
           <div class="col--two-thirds">
         {%- endif -%}
           {%- if article and article != empty -%}
-            <article class="container flex flex--gap flex--mobile fade-in-up transition-delay{% if section.settings.alt_layout %} aie{% elsif section.settings.post_limit != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">                            
+            <article class="container flex flex--gap flex--mobile fade-in-up{% if section.settings.alt_layout %} aie{% elsif section.settings.post_limit != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">                            
               {%- if section.settings.show_image == true and article.image -%}
                 <div class="media{% if section.settings.post_limit < 3 %} media--cover{% endif %}">      
                   {%- assign image_width = article.image.width | times: 4 -%}
@@ -56,7 +56,7 @@
               {%- endif -%}
 
               <div class="content{% if section.settings.alt_layout %} content--floating {{ section.settings.color_schema }}{% endif %}" style="--content-width: 100%">                              
-                <h3 class="h1">
+                <h3 class="h4">
                   {{ article.title | truncate: 50 | escape }}                  
                 </h3>
                 <div class="rte">
@@ -98,7 +98,7 @@
           {%- if section.settings.post_limit == 3 and forloop.index == 2 -%}
             <div class="col--two-thirds">
           {%- endif -%}            
-            <article class="container flex flex--gap flex--mobile fade-in-up transition-delay{% if section.settings.alt_layout %} aie{% elsif section.settings.post_limit != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">                            
+            <article class="container flex flex--gap flex--mobile fade-in-up{% if section.settings.alt_layout %} aie{% elsif section.settings.post_limit != 3 %} flex--column{% endif %}" {{ block.shopify_attributes }} style="--flex-gap: 20px;--transition-delay: {{ forloop.index | times: 0.15 }}s;">                            
               <div class="media media--cover">
                 <div class="placeholder container">
                   {{ 'image' | placeholder_svg_tag: 'placeholder-svg content--floating' }}
@@ -121,7 +121,7 @@
   </div>  
   
   {%- if section.settings.blog != blank and section.settings.show_view_all -%}
-    <div class="section-cta cta-container cta-container--block text-center">                          
+    <div class="section-cta cta-container section-cta text-center">                          
       <a href="{{ section.settings.blog.url }}" class="btn {{ section.settings.button_style }}">
         {{ 'sections.featured_blog.view_all' | t }}
       </a>

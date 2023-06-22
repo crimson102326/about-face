@@ -2,19 +2,19 @@
 .pagination {
   padding: 1rem;
   width: -moz-fit-content;
-  width: fit-content;  
+  width: fit-content;
   margin: 2rem auto 0;
 }
 
 .pagination ul {
-  gap: .5rem;
+  gap: 0.5rem;
 }
 
 .pagination a {
   text-decoration: none;
 }
 
-.pagination span {  
+.pagination span {
   line-height: 12px;
   margin: 0 0.5rem;
 }
@@ -28,11 +28,10 @@
 }
 
 .pagination__item {
-  padding: .5rem 1rem;
-  color: var(--color-border);  
+  padding: 0.5rem 1rem;
+  color: var(--color-border);
 }
 
-.pagination__item--current { 
-  color: #000000;
-  border-bottom: 1px solid;  
+.pagination__item--current {
+  border-bottom: 1px solid;
 }

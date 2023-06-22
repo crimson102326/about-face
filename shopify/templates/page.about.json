@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "page": "about",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "color_schema": "color-schema-1",
+        "text_alignment": "center",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "3f25e11a-99a1-46ed-902a-11c41174537a": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-0",
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-1",
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/AF_About-Us-Desktop_Hero.gif",
+        "image_mobile": "shopify:\/\/shop_images\/AF_About-Us-Mobile_Hero.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": false
+      }
+    },
+    "38c8d30c-1c07-4941-a70c-3a31f5de9269": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0",
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-1",
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/About-Face_About-Us-Desktop_04.gif",
+        "image_mobile": "shopify:\/\/shop_images\/About-Face_About-Us-Desktop_04.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": true
+      }
+    },
+    "eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf": {
+      "type": "video",
+      "blocks": {
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Play Video",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-0",
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-1",
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "video_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0370\/6064\/0908\/files\/launch_video.mp4?v=1637621244",
+        "image_height": "auto",
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "video_description": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "3f25e11a-99a1-46ed-902a-11c41174537a",
+    "38c8d30c-1c07-4941-a70c-3a31f5de9269",
+    "eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf"
+  ]
+}

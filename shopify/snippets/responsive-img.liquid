@@ -39,10 +39,12 @@
 		src="{{ imageMobile | image_url: width: imageWidth }}" 
 		{% if slideshow %}data-splide-lazy="{{ imageMobile | image_url: width: imageWidth }}"{% endif %}			
 		alt="{% if image.alt != blank %}{{ image.alt }}{% else %}{{ imageAlt }}{% endif %}"
-		width="{{ image.width }}"
-    height="{{ image.width | divided_by: image.aspect_ratio }}"
+		width="{{ imageWidth }}"
+    height="{{ imageWidth | divided_by: image.aspect_ratio }}"
 		{% if imageFocal %}
 			style="--image-focal: {{ imageFocal }}"
+		{% else %}
+			style="--image-focal: middle"
 		{% endif %}		
 	>
 </picture>

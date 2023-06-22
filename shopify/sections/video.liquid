@@ -1,5 +1,36 @@
 <script src="{{ 'video.js' | asset_url }}" defer="defer"></script>
-     
+<style>
+  .video-controls {
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.2));
+    z-index: 5;    
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    transition: opacity .4s cubic-bezier(.25,.46,.45,.94);
+  }
+
+  .btn.video-controls {    
+    color: #ffffff;    
+  }
+
+  .section-video:not(:hover) .video-controls[data-status="playing"] {
+    opacity: 0;
+    z-index: -2
+  }  
+
+  .video-controls[data-status="paused"] .pause,
+  .video-controls[data-status="start"] .pause,
+  .video-controls[data-status="playing"] .play {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .video__background {
+    background-image: url('{{ section.settings.bg_image | image_url: width: '1440' }}');
+    background-repeat: no-repeat;
+    background-size: cover;    
+  }
+</style>
+
 {%- if section.settings.color_schema == 'color-schema-gradient' -%} 
   {% style %}
     #shopify-section-{{ section.id }} .container {                              
@@ -10,8 +41,8 @@
     }  
   {% endstyle %}
 {%- endif -%}      
-
-<div class="container flex scroll-animation {{ section.settings.content_position }}{% if section.settings.image_height == '100vh' %} image-height--hero{% else %} image-height{% endif %}{% if section.settings.narrow_width %} page-width--narrow{% endif %}" style="--image-height: {{ section.settings.image_height }}">  
+  
+<div class="container flex {% if section.settings.video_option == 'video_background' and section.settings.bg_image != nil %}video__background {% endif %}{{ section.settings.content_position }}{% if section.settings.image_height == '100vh' %} image-height--hero{% else %} image-height{% endif %}{% if section.settings.narrow_width %} page-width--narrow{% endif %}" style="--image-height: {{ section.settings.image_height }}">  
 {%- if section.settings.video_url != blank -%}
   <div class="media--cover media-video media-video--cover">
     {%- assign video_url_downcase = section.settings.video_url | downcase -%}    
@@ -23,7 +54,7 @@
         {% if section.settings.video_description != blank %}
           aria-label="{{ section.settings.video_description }}"
         {% endif %}    
-        data-type="youtube"        
+        data-type="youtube"                
         data-video-id="{{ video_id }}"></video-section>
 
     {%- elsif video_url_downcase contains 'youtu.be/' -%}
@@ -65,6 +96,10 @@
   </div>
 {%- endif -%}
 
+<button class="btn btn--unstyled video-controls content--floating" data-status="{% if section.settings.autoplay %}playing{% else %}start{% endif %}">
+  <span class="play">{% render 'icon' with 'play' %}</span>
+  <span class="pause">{% render 'icon' with 'pause' %}</span>
+</button>
 
 {%- if section.blocks.size > 0 -%}
   <div class="content--wrapper content--floating {{ section.settings.color_schema }} text-{{ section.settings.text_alignment }}">                    
@@ -92,22 +127,17 @@
             {%- endif -%}
   
           {%- when 'buttons' -%}
-            <div class="cta-container" {{ block.shopify_attributes }}>
-              <button id="videoPreview" 
-                class="btn {{ block.settings.button_style }}"
-                aria-label="Load video: {{ section.settings.video_description }}">
-                {{ block.settings.button_label_1 }}
-              </button>
-              {%- if block.settings.button_link_2 != blank -%}                                                            
-                <a href="{{ block.settings.button_link_2 }}" 
+            <div class="cta-container" {{ block.shopify_attributes }}>              
+              {%- if block.settings.button_link_1 != blank -%}                                                            
+                <a href="{{ block.settings.button_link_1 }}" 
                   class="btn {{ block.settings.button_style }}">
-                  {{ block.settings.button_label_2 }}
+                  {{ block.settings.button_label_1 }}
                 </a>                                                          
               {%- endif -%}                     
             </div>                                   
         {%- endcase -%}      
       {%- endfor -%}
-    </div>    
+    </div>          
   </div>
 {%- endif -%}  
 </div>
@@ -154,7 +184,22 @@
       ],
       "default": "auto",
       "label": "t:sections.video.settings.video_height.label"
-    },     
+    }, 
+    {
+      "type": "select",
+      "id": "video_option",
+      "label": "Video options",
+      "options": [
+        {"value": "preview","label": "Preview mode"},
+        {"value": "video_background","label": "Background image"}
+      ],
+      "default": "video_background"
+    },    
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
     {
       "type": "header",
       "content": "t:sections.image-banner.settings.content_header.content"
@@ -340,24 +385,18 @@
       "type": "buttons",
       "name": "t:sections.all.buttons.name",
       "limit": 1,
-      "settings": [
+      "settings": [                
         {
           "type": "text",
           "id": "button_label_1",
-          "default": "Play Video",
-          "label": "Play button"        
-        },        
-        {
-          "type": "text",
-          "id": "button_label_2",
           "default": "Button label",
-          "label": "t:sections.all.buttons.settings.button_label_2.label",
-          "info": "t:sections.all.buttons.settings.button_label_2.info"
+          "label": "t:sections.all.buttons.settings.button_label_1.label",
+          "info": "t:sections.all.buttons.settings.button_label_1.info"
         },
         {
           "type": "url",
-          "id": "button_link_2",
-          "label": "t:sections.all.buttons.settings.button_link_2.label"
+          "id": "button_link_1",
+          "label": "t:sections.all.buttons.settings.button_link_1.label"
         },
         {
           "type": "select",

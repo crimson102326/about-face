@@ -14,18 +14,35 @@
   :root {
     {%- comment -%}Global Variables{%- endcomment -%}
     --page-width-default: 1440px;    
-    --section-padding: 4.375rem;    
+    --section-padding: 4.375rem;   
+    --z-index-overwrite: 9; 
 
     {%- comment -%}Font Variables{%- endcomment -%}
-    --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    {% comment %} /*--font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};*/ {% endcomment %}
+		--font-body: Gothic, sans-serif;
     --font-body-style: {{ settings.type_body_font.style }};
     --font-body-weight: {{ settings.type_body_font.weight }};
     --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         
-    --font-heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    {% comment %} /*--font-heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};*/ {% endcomment %}
+		--font-heading: Gothic, sans-serif;
     --font-heading-style: {{ settings.type_header_font.style }};
     --font-heading-weight: {{ settings.type_header_font.weight }};
     --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
+
+
+		--font-size-body: 1.125rem; {% comment %}18px prevously 16px{% endcomment %}
+		--font-size-body-large: 1.25rem; {% comment %}20px prevously 18px{% endcomment %}
+		--font-size-body-small: 1rem; {% comment %}16px prevously 14px{% endcomment %}		
+
+		--font-size-heading-small: 1.375rem; {% comment %}22px prevously 20px{% endcomment %}
+		--font-size-heading: 1.5rem; {% comment %}24px prevously 22px{% endcomment %}
+		--font-size-heading-large: 1.625rem; {%- comment -%}26px prevously 24px{%- endcomment -%}
+
+		--font-size-small: 0.875rem; {% comment %}14px prevously 12.8px{% endcomment %}
+		--font-size-small-alt: 0.875rem; {% comment %}14px prevously 12px{% endcomment %}
+		--font-size-extra-small: 0.75rem; {% comment %}12px prevously 10px{% endcomment %}
+		
 
     {%- comment -%}Color Variables{%- endcomment -%}
     --color-primary-text: {{ settings.primary_text_color }};
@@ -33,7 +50,6 @@
     --color-gradient: {{ settings.gradient }};
     --color-border: {{ settings.border_color }};
     --color-placeholder: #171717;
-    --color-outline: {{ settings.outline_color }};
     --color-focus: {{ settings.focus_color }};
     --color-primary-btn-text: {{ settings.primary_button_text }};
     --color-primary-btn-bg: {{ settings.primary_button_bg }};

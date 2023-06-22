@@ -1,5 +1,8 @@
-{%- if section.settings.enable_filtering and section.settings.filter_type == 'vertical' -%}
-  {{ 'facets.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.enable_filtering -%}
+  {%- if section.settings.filter_type == 'horizontal' or section.settings.filter_type == 'vertical' -%}
+    {{ 'facets.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
 {%- endif -%}
 
 {%- if section.settings.enable_filtering or section.settings.enable_sorting or section.settings.enable_size_guide or section.settings.grid_layout -%}
@@ -34,6 +37,14 @@
       }
     {%- endif -%}            
   }
+
+  {%- if section.settings.columns_mobile == '1' -%}
+    @media screen and (max-width: 768px) {
+      .collection__grid {
+        grid-template-columns: 1fr;
+      }   
+    }
+  {%- endif -%}  
 {%- endstyle -%}
 
 <aside class="toolbar flex jcb{% unless section.settings.filter_type == 'vertical' %} toolbar--sticky{% endunless %}{% unless section.settings.grid_layout and section.settings.enable_size_guide %} toolbar-layout--alt{% endunless %}" data-id="{{ section.id }}">
@@ -57,11 +68,11 @@
         <a href="{{ _page.url }}" class="size-guide__trigger toolbar__item btn btn--unstyled">{{ 'products.product.size_guide_button' | t }}</a>
       {%- else -%}
         <modal-dialog class="size-guide__modal">
-          <button id="ModalTrigger" class="size-guide__trigger toolbar__item btn btn--unstyled">{{ 'products.product.size_guide_button' | t }}</button>
+          <button class="size-guide__trigger modal-trigger toolbar__item btn btn--unstyled">{{ 'products.product.size_guide_button' | t }}</button>
           <div class="modal flex aic jcc">
-            <div class="overlay"></div>
+            <div class="overlay  modal__close"></div>
             <dialog class="modal__container">
-              <button id="ModalClose" class="modal__close btn btn--unstyled content--floating">
+              <button class="modal__close btn btn--unstyled content--floating">
                 {% render 'icon', icon: 'close' %}
               </button>
                             
@@ -78,10 +89,10 @@
     <div class="toolbar__item grid-view flex aic">    
       <label aria-label="{{ 'products.grid_view_label' | t }}" class="grid-view__label">{{ 'products.grid_view_label' | t }}</label>
 
-      <span aria-label="View 1 product" role="button" data-grid-view="1" class="flex{% if section.settings.columns_desktop == 1 %} active{% endif %}">
+      <span aria-label="View 1 product" role="button" data-grid-view="1" class="flex{% if section.settings.columns_desktop == 1 %} active{% endif %}{% if section.settings.columns_mobile == '1' %} active--mobile{% endif %}">
         {% render 'icon' with 'grid-1' %}
       </span>
-      <span aria-label="View 2 products" role="button" data-grid-view="2" class="flex{% if section.settings.columns_desktop == 2 %} active{% endif %}">
+      <span aria-label="View 2 products" role="button" data-grid-view="2" class="flex{% if section.settings.columns_desktop == 2 %} active{% endif %}{% if section.settings.columns_mobile == '2' %} active--mobile{% endif %}">
         {% render 'icon' with 'grid-2' %}
       </span>
       <span aria-label="View 3 products" role="button" data-grid-view="3" class="flex{% if section.settings.columns_desktop == 3 %} active{% endif %}">
@@ -106,8 +117,7 @@
     <div class="filter-vertical-placeholder"></div>
   {%- endif -%}  
 
-  <div 
-    data-view="{{ section.settings.columns_desktop }}" 
+  <div     
     id="ProductGridContainer" 
     {% if section.settings.enable_filtering and section.settings.filter_type == 'vertical' %}class="product-grid__filter-vertical"{% endif %}>
     {%- paginate collection.products by section.settings.products_per_page -%}
@@ -123,7 +133,7 @@
           <div class="loading-overlay content--floating"></div>        
           
           <infinite-pagination data-next-page="{{ paginate.next.url }}" data-pagination-event="{{ section.settings.pagination_options }}">
-            <ul id="product-grid" data-id="{{ section.id }}" class="collection__grid list-unstyled">          
+            <ul id="product-grid" data-view="{{ section.settings.columns_desktop }}" data-id="{{ section.id }}" class="collection__grid list-unstyled">          
               {%- for product in collection.products -%}
                 {% assign lazy_load = false %}
                 {%- if forloop.index > 8 -%}
@@ -247,6 +257,16 @@
       "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
     },
     {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.main-collection-product-grid.settings.columns_mobile.label",
+      "options": [
+        {"value": "1","label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"},
+        {"value": "2","label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"}
+      ],
+      "default": "1"
+    },
+    {
       "type": "header",
       "content": "t:sections.main-collection-product-grid.settings.header__3.content"
     },
@@ -356,7 +376,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
       "default": 36
@@ -366,7 +386,7 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36

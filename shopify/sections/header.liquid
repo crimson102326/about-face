@@ -18,7 +18,7 @@
     <div class="header__menu--placeholder"></div>    
   {%- endif -%}
   <div class="header__menu">    
-    <details id="menuTrigger" class="mobile-menu">    
+  <details id="Details-Menu-Trigger" class="mobile-menu">
       <summary 
         aria-label="Toggle mobile menu"      
         role="button"
@@ -28,12 +28,12 @@
         <span></span>      
         <span></span>
       </summary>
-      <div class="mmenu-drawer drawer">
+      <div class="mmenu-drawer drawer drawer--left mmenu-drawer drawer">
         <div class="drawer__container">
           {%- if section.settings.mobile_menu != blank -%}
-            {% render 'navigation', menu: section.settings.mobile_menu.links %}            
+            {% render 'navigation', menu: section.settings.mobile_menu.links, header_style: section.settings.header_style %}            
           {%- else -%}
-            {% render 'navigation', menu: section.settings.menu.links %}          
+            {% render 'navigation', menu: section.settings.menu.links, header_style: section.settings.header_style %}          
           {%- endif -%}
         </div>      
       </div>      
@@ -92,195 +92,35 @@
   {%- endif -%}
 
   <div class="header__util-link flex aic jce">    
-    <div class="global-search">
-      {%- if settings.search_type == 'drawer' -%}
-        {{ 'predictive-search.css' | asset_url | stylesheet_tag }}
-        <button id="searchDrawerTrigger" class="search-trigger btn btn--unstyled">
-          {% render 'icon' with 'search' %}
-          <span>{{ 'general.search.search' | t }}</span>          
-        </button>
-        <search-drawer class="search-drawer drawer" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="PickupAvailabilityHeading">
-          <div class="overlay"></div>
-          <div class="drawer__container flex flex--column">
-            <div class="drawer__header text-center">
-              <button id="DrawerClose" 
-                class="btn btn--unstyled content--floating"
-                type="button" 
-                aria-label="{{ 'accessibility.close' | t }}">
-                {% render 'icon' with 'close' %}
-              </button>      
-      
-              <h2 class="drawer__heading visually-hidden">
-                {{ 'general.search.search' | t }}
-              </h2>        
-            </div>    
-            
-            <div class="drawer__body">
-              {%- if settings.predictive_search_enabled -%}
-                <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
-              {%- endif -%}
-              <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-                <div class="flex aic jcb">
-                  <div class="form__input flex aic">
-                    <label class="visually-hidden" for="SearchInput">{{ 'general.search.search' | t }}</label>
-                    {% render 'icon' with 'search' %}
-                    <input
-                      id="SearchInput"
-                      type="search"
-                      name="q"
-                      value=""
-                      placeholder="{{ 'general.search.search' | t }}"                  
-                      {%- if settings.predictive_search_enabled -%}
-                        role="combobox"
-                        aria-expanded="false"
-                        aria-owns="predictive-search-results-list"
-                        aria-controls="predictive-search-results-list"
-                        aria-haspopup="listbox"
-                        aria-autocomplete="list"
-                        autocorrect="off"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        spellcheck="false"
-                      {%- endif -%}
-                    >
-                  </div>              
-    
-                  {%- unless settings.predictive_search_enabled -%}
-                    <button class="btn btn--primary" aria-label="{{ 'general.search.search' | t }}">
-                      {{ 'general.search.search' | t }}
-                    </button>
-                  {%- endunless -%}              
-                </div>
-                            
-                <input type="hidden" name="options[prefix]" value="last">
-                
-                
-    
-                {%- if settings.predictive_search_enabled -%}
-                  <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>                
-                  </div>
-    
-                  <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-                {%- endif -%}
-              </form>  
-
-              {%- if settings.search_defaults_enabled -%}
-                <div class="search-defaults">
-                  {%- if settings.popular_searches_heading != blank and settings.popular_searches_1_url != blank -%}
-                    <h3 class="predictive-search__heading">{{ settings.popular_searches_heading | escape }}</h3>  
-                  {%- endif -%}
-
-                  <ul class="list-unstyled">
-                    {%- if settings.popular_searches_1_url != blank -%}
-                      <li class="popular-searches">
-                        <a href="{{ settings.popular_searches_1_url }}" class="link-styled--reverse">
-                          {{ settings.popular_searches_1 }}
-                        </a>  
-                      </li>                      
-                    {%- endif -%}                  
-                    {%- if settings.popular_searches_2_url != blank -%}
-                      <li class="popular-searches">
-                        <a href="{{ settings.popular_searches_2_url }}" class="link-styled--reverse">
-                          {{ settings.popular_searches_2 }}
-                        </a>  
-                      </li>                      
-                    {%- endif -%}                  
-                    {%- if settings.popular_searches_3_url != blank -%}
-                      <li class="popular-searches">
-                        <a href="{{ settings.popular_searches_3_url }}" class="link-styled--reverse">
-                          {{ settings.popular_searches_3 }}
-                        </a>  
-                      </li>                      
-                    {%- endif -%}                                      
-                  </ul>                                                    
-
-                  {%- if settings.suggested_products != blank -%}
-                    {%- if settings.suggested_products_heading != blank -%}
-                      <h3 class="predictive-search__heading">{{ settings.suggested_products_heading | escape }}</h3>  
-                    {%- endif -%}
-                    <ul class="collection__grid flex flex--wrap jcb list-unstyled" role="list">          
-                      {% for product in settings.suggested_products.products limit: settings.suggested_products_limit %}
-                        <li class="grid__item">              
-                          {% render 'product-card', product: product, card_layout_floating: false, variant_picker: 'dropdowns', section_id: section.id %}
-                        </li>
-                      {% endfor %}                    
-                    </ul>
-                  {%- endif -%}
-
-                </div>
-              {%- endif -%}
-              
-              {%- if settings.predictive_search_enabled -%}
-                </predictive-search>
-              {%- endif -%}
-            </div>
-          </div>    
-        </search-drawer>
-  
-        <script src="{{ 'search-drawer.js' | asset_url }}" defer="defer"></script>
-        <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
-      {%- else -%}
-        <details>
-          <summary class="search-modal__trigger search-trigger btn btn--unstyled">
-            {% render 'icon' with 'search' %}
-            <span>{{ 'general.search.search' | t }}</span>          
-          </summary>
-
-          <div class="search-form details__content content--floating content--full-width">
-            {%- if settings.predictive_search_enabled -%}
-              <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
-            {%- endif -%}
-            <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-              <div class="flex aic jcb">
-                <div class="form__input flex aic">
-                  <label class="visually-hidden" for="SearchInput">{{ 'general.search.search' | t }}</label>
-                  {% render 'icon' with 'search' %}
-                  <input
-                    id="SearchInput"
-                    type="search"
-                    name="q"
-                    value=""
-                    placeholder="{{ 'general.search.search' | t }}"                  
-                    {%- if settings.predictive_search_enabled -%}
-                      role="combobox"
-                      aria-expanded="false"
-                      aria-owns="predictive-search-results-list"
-                      aria-controls="predictive-search-results-list"
-                      aria-haspopup="listbox"
-                      aria-autocomplete="list"
-                      autocorrect="off"
-                      autocomplete="off"
-                      autocapitalize="off"
-                      spellcheck="false"
-                    {%- endif -%}
-                  >
-                </div>              
-
-                {%- unless settings.predictive_search_enabled -%}
-                  <button class="btn btn--primary" aria-label="{{ 'general.search.search' | t }}">
-                    {{ 'general.search.search' | t }}
-                  </button>
-                {%- endunless -%}              
-              </div>
-                          
-              <input type="hidden" name="options[prefix]" value="last">
-              
-              
-
-              {%- if settings.predictive_search_enabled -%}
-                <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>                
-                </div>
-
-                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-              {%- endif -%}
-            </form>          
-            {%- if settings.predictive_search_enabled -%}
-              </predictive-search>
-            {%- endif -%}
+  {%- if settings.search_type == 'drawer' -%}  
+    <button id="SearchDrawerTrigger" class="search-trigger btn btn--unstyled">
+      {% render 'icon' with 'search' %}
+      <span>{{ 'general.search.search' | t }}</span>
+    </button>      
+  {%- else -%}
+    <search-dialog class="global-search">
+      <button class="search-trigger modal-trigger btn btn--unstyled">
+        {% render 'icon' with 'search' %}
+        <span>{{ 'general.search.search' | t }}</span>
+      </button>
+      <div class="modal flex aic jcc">
+        <div class="overlay modal__close"></div>
+        <dialog class="modal__container">                                  
+          <button class="modal__close btn btn--unstyled content--floating">
+            {% render 'icon', icon: 'close' %}
+          </button>
+          <div class="loading-overlay__spinner loading-assets">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </div>          
+          <div class="search-form content--full-width">
+            {% render 'search-form' %}            
           </div>
-        </details>      
-      {%- endif -%}            
-    </div>      
+        </dialog>        
+      </div>        
+    </search-dialog>    
+  {%- endif -%}            
     
     {%- if shop.customer_accounts_enabled -%}
       <a 
@@ -344,20 +184,21 @@
     document.getElementById('shopify-section-header').classList.add('header--sticky');            
   </script>
 {% endif %}
-{% if section.settings.header_style == 'header-style--floating' %}
-  <script type="text/javascript">
-    setTimeout(() => {
+
+<script type="text/javascript">
+  setTimeout(() => {
+    {% if section.settings.header_style == 'header-style--floating' %}
       if(document.querySelector('section:first-child') != null && document.querySelector('section:first-child').classList.contains('has-image')) {        
-        document.getElementById('MainContent').classList.add('header-style--floating');
-      }      
-      document.documentElement.style.setProperty('--header-height', `${document.getElementById('shopify-section-header').clientHeight}px`);            
-    }, 10)  
-    
-    window.addEventListener('resize', () => {
-      document.documentElement.style.setProperty('--header-height', `${document.getElementById('shopify-section-header').clientHeight}px`);            
-    });
-  </script>
-{% endif %}
+        document.querySelector('.content-for-layout').classList.add('header-style--floating');
+      }  
+    {% endif %}    
+    document.documentElement.style.setProperty('--header-height', `${document.getElementById('shopify-section-header').clientHeight}px`);            
+  }, 10)  
+  
+  window.addEventListener('resize', () => {
+    document.documentElement.style.setProperty('--header-height', `${document.getElementById('shopify-section-header').clientHeight}px`);            
+  });
+</script>
 
 <script type="application/ld+json">
   {

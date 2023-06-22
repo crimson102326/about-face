@@ -33,10 +33,12 @@
 
   <div class="content--wrapper text-{{ section.settings.text_alignment }}{% if image %} content--floating {{ section.settings.color_schema }} {% if section.settings.color_schema == 'color-schema-gradient' %} content--full-width{% endif %}{% endif %}" {% unless section.settings.color_schema == 'color-schema-gradient' %}style="--content-max-width:882px"{% endunless %}>          
     <div class="content">
-      <h1 class="h0">
+      <h1 class="h0{% unless section.settings.show_collection_title %} visually-hidden{% endunless %}">              
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
         {{- collection.title | escape -}}
-        <sup class="content--floating">{{ collection.all_products_count }}</sup>        
+        {%- if section.settings.show_product_count -%}
+          <sup class="content--floating">{{ collection.all_products_count }}</sup>
+        {%- endif -%}                
       </h1>
 
       {%- if section.settings.show_collection_description and collection.description != blank -%}
@@ -56,6 +58,18 @@
     {
       "type": "paragraph",
       "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_title",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_title.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_product_count.label"
     },
     {
       "type": "checkbox",

@@ -54,7 +54,7 @@
     flex: 0 0 calc(50% - 8px);
   }
   .multicolumn-styles .mobile-grid:not(.block-layout--3) h3 {
-    font-size: 24px;
+    font-size: var(--font-size-heading-large);
     line-height: 32px;
   }
 }

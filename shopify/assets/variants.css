@@ -1,9 +1,9 @@
 fieldset {
   border: none;
-  padding: 0;  
+  padding: 0;
   gap: 8px;
 }
-.variant-options {  
+.variant-options {
   gap: 8px;
   margin: 8px 0;
 }
@@ -14,68 +14,56 @@ fieldset {
 }
 
 .variant-options input {
-  clip: rect(0,0,0,0);
   overflow: hidden;
   position: absolute;
-  height: 1px;
-  width: 1px;
+  height: 0;
+  width: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.variant-options input+label {
-  border: 1px solid var(--color-primary-text);    
-  padding: 4px 8px;  
-  text-transform: uppercase;   
-  line-height: normal;   
+.variant-options input + label {
+  border: 1px solid var(--color-primary-text);
+  padding: 4px 8px;
+  text-transform: uppercase;
+  line-height: normal;
 }
 
-.product-form__input:not(.color) input[type=radio]:checked+label {
+.product-form__input:not(.color) input[type='radio']:checked + label,
+.product-form__input:not(.color) input[type='radio'].sold-out:checked + label {
   background-color: var(--color-primary-text);
   color: #ffffff;
 }
 
-.variant-options input+label.swatch-wrapper {
+.product-form__input:not(.color) input[type='radio'].sold-out + label {
+  border-color: var(--color-border);
+  color: var(--color-border);
+}
+
+/* Sold out */
+.product-form__input:not(.color) input[type='radio'].sold-out + label {
+  text-decoration: line-through;
+}
+
+/* Color variant */
+.variant-options input + label.swatch-wrapper {
   border-radius: 50%;
   padding: 2px;
   background: #ffffff;
-  border-color: var(--color-border);
+  border: 0.5px solid var(--color-border);
 }
 
 .variant-options .swatch {
   display: block;
   background: var(--color-border);
   border-radius: 50%;
-  border: 1px solid var(--color-border);
+  border: 0.5px solid var(--color-border);
   padding: 6px;
 }
 
-.product-form__input:not(.color) input[type=radio].sold-out+label {
-  border-color: var(--color-border);
-  color: var(--color-border);
-  background-color: transparent;
-  pointer-events: none;
-  overflow: hidden;
-  position: relative;
-}
-
-.product-form__input:not(.color) input[type=radio].sold-out+label:before,
-.product-form__input:not(.color) input[type=radio].sold-out+label:after {
-  content: '';
-  width: 200%;
-  border-top: 1px solid;    
-  position: absolute;
-  bottom: 4px;
-  left: -6px;
-  transform: rotate(37deg);
-}
-
-.product-form__input:not(.color) input[type=radio].sold-out+label:after {  
-  top: 4px;  
-  bottom: unset;
-  transform: rotate(-37deg);
-}
-
-.variant-options input:checked+label.swatch-wrapper {  
-  border-color: var(--color-primary-text);
+.variant-options input:checked + label.swatch-wrapper {
+  border: 1px solid #0f0;
 }
 
 variant-selects select {
@@ -83,11 +71,49 @@ variant-selects select {
   border: none;
   border-bottom: 1px solid;
   width: min(100%, 200px);
-  margin-bottom: 1rem;   
+  margin-bottom: 1rem;
 }
 
 @media screen and (max-width: 767px) {
-  .variant-options input+label {
-    font-size: 10px;
+  .variant-options input + label {
+    font-size: var(--font-size-extra-small);
   }
+}
+
+/* about face custom */
+.variant-options .color {
+  gap: 2px;
+}
+
+.variant-options input+label {
+  border: 1px solid transparent;    
+}
+
+.variant-options input+label.swatch-wrapper {
+  border-color: transparent;
+}
+
+.variant-options .swatch {
+  border: 1px solid transparent;
+  padding: 16px;
+}
+
+.product-form__input:not(.color) input[type=radio].sold-out+label {
+  border-color: transparent;
+}
+
+.variant-options input:checked+label.swatch-wrapper {  
+	border-color: #0f0;
+}
+
+.swatch-wrapper {
+	position: relative;
+}
+
+.finish-label {
+	font-size: 13px;
+	line-height: 17px;
+	width: 100%;
+	padding: 4px 2px;
+	color: #858585;
 }

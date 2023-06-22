@@ -26,9 +26,9 @@
     {%- endunless -%}
   
     <ul class="collection-list list-unstyled" role="list">                  
-      {%- for block in section.blocks -%}
-        <li {{ block.shopify_attributes }}>
-          {% render 'collection-card', collection: block.settings.collection, aspect_ratio: section.settings.image_ratio %}
+      {%- for block in section.blocks -%}        
+        <li {{ block.shopify_attributes }}>          
+          {% render 'collection-card', collection: block.settings.collection, aspect_ratio: section.settings.image_ratio, custom_image: block.settings.custom_image, custom_title: block.settings.custom_heading, custom_url: block.settings.custom_url %}
         </li>
       {%- endfor -%}
     </ul>
@@ -213,9 +213,29 @@
           "type": "collection",
           "id": "collection",
           "label": "t:sections.collection-list.blocks.featured_collection.settings.collection.label"
+        },
+        {
+          "type": "header",
+          "content": "Custom content",
+          "info": "This content will display only if the collection above is not selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Heading"      
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "URL"
         }
       ]
-    }
+    }    
   ],
   "presets": [
     {

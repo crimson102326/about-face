@@ -1,0 +1,393 @@
+{
+  "sections": {
+    "3f25e11a-99a1-46ed-902a-11c41174537a": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-2": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "SHOP NOW",
+            "button_link_1": "shopify:\/\/collections\/bestsellers",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-0",
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-1",
+        "template--15930423574668__3f25e11a-99a1-46ed-902a-11c41174537a-1680796600b7a3909c-2"
+      ],
+      "custom_css": [
+        ".content--wrapper.content--floating {margin: 2%;}",
+        "@media screen and (min-width: 768px) {.content--wrapper.content--floating {margin: 8% 2.1%; }}"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/AF_About-Us-Desktop_Hero.gif",
+        "image_mobile": "shopify:\/\/shop_images\/AF_About-Us-Mobile_Hero.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aie jcs",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": false
+      }
+    },
+    "48743b4e-5bb7-489e-bcfa-6630070437da": {
+      "type": "multicolumn",
+      "blocks": {
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-0": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_11_4007acaa-719d-4735-a095-b4d38850cd01.png",
+            "heading": "HIGH-PERFORMANCEMAKEUP",
+            "collection": "",
+            "text": "<p>Pigment-saturated,<br\/>longwearing, buildable<br\/>versatile formulas<\/p>",
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary",
+            "color_schema": "color-schema-gradient"
+          }
+        },
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_12.png",
+            "heading": "VEGAN, CLEAN +CRUELTY-FREE",
+            "collection": "",
+            "text": "<p>Formulated without gluten,phthalates,parabens or synthetic fragrances<\/p>",
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary",
+            "color_schema": "color-schema-gradient"
+          }
+        },
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_13.png",
+            "heading": "EMPOWERS SELF-EXPRESSION",
+            "collection": "",
+            "text": "<p>Make(u)p without rules-made for the many of you<\/p>",
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary",
+            "color_schema": "color-schema-gradient"
+          }
+        },
+        "fdba8bee-3e7d-41e4-bafe-5deb6181c969": {
+          "type": "column",
+          "settings": {
+            "heading": "Leave blank",
+            "collection": "",
+            "text": "<p>leave this column blank<\/p>",
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary",
+            "color_schema": "color-schema-gradient"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-0",
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-1",
+        "template--15930433044620__48743b4e-5bb7-489e-bcfa-6630070437da-168088074781bffd80-2",
+        "fdba8bee-3e7d-41e4-bafe-5deb6181c969"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 769px) {.block-layout--4 {justify-content: center; gap: 50px; }}",
+        ".container:last-child {display: none;}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "bg_color": "",
+        "button_label_1": "Button label",
+        "button_link_1": "",
+        "button_style": "btn--primary",
+        "padded_layout": false,
+        "alt_layout": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "mobile_layout": "scroll"
+      }
+    },
+    "3bc05718-a932-42a6-a7e6-55dea992d3a9": {
+      "type": "collection-list",
+      "blocks": {
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "eye",
+            "custom_title": "",
+            "custom_url": ""
+          }
+        },
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "lip",
+            "custom_title": "",
+            "custom_url": ""
+          }
+        },
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "face",
+            "custom_title": "",
+            "custom_url": ""
+          }
+        },
+        "972aa0f8-77c6-4646-b88b-fa333805fc78": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bestsellers",
+            "custom_title": "",
+            "custom_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-0",
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-2",
+        "template--15930433044620__3bc05718-a932-42a6-a7e6-55dea992d3a9-168087941737898a7b-1",
+        "972aa0f8-77c6-4646-b88b-fa333805fc78"
+      ],
+      "settings": {
+        "title": "SHOP BY",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "show_view_all": false,
+        "button_style": "btn--primary",
+        "columns_mobile": "free_scroll",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "38c8d30c-1c07-4941-a70c-3a31f5de9269": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0",
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-1",
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/About-Face_About-Us-Desktop_04.gif",
+        "image_mobile": "shopify:\/\/shop_images\/About-Face_About-Us-Desktop_04.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": true
+      }
+    },
+    "b0592c8a-a44d-44d9-95a6-de8fe3c11255": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-0",
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-1",
+        "template--15930433044620__b0592c8a-a44d-44d9-95a6-de8fe3c11255-16808822102b3ebd4f-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/Rectangle_3_copy_1.png",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": true
+      }
+    },
+    "dfaf2cf0-322f-4714-b9a8-c42422f26611": {
+      "type": "rich-text",
+      "blocks": {
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "MEET OUR FOUNDER,CHIEF CREATIVE OFFICER AND HEAD MAKEUP ARTIST A.K.A. HALSEY",
+            "heading_size": "h1"
+          }
+        },
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Inspired by and for our diverse and artistic community, we create makeup made with integrity and intention, for all stages of life.<br\/><br\/>We are built on the truth that no one is just one thing -- humans are <br\/> weird, complex, and entirely beautiful because of it. Everyone has their <br\/> own messy, mad, and personal method to becoming our greater selves.<br\/><br\/>Make u(p) without rules.<br\/><br\/>Made for the many of you.<\/p>"
+          }
+        },
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-2": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-0",
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-1",
+        "template--15930433044620__dfaf2cf0-322f-4714-b9a8-c42422f26611-1680882302605df7f3-2"
+      ],
+      "settings": {
+        "color_schema": "color-schema-1",
+        "text_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "max_width": 45,
+        "full_width": true
+      }
+    },
+    "eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf": {
+      "type": "video",
+      "blocks": {
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Play Video",
+            "button_link_1": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-0",
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-1",
+        "template--15930423574668__eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf-168079687492b95181-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "video_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0370\/6064\/0908\/files\/launch_video.mp4?v=1637621244",
+        "image_height": "auto",
+        "video_option": "video_background",
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "video_description": ""
+      }
+    }
+  },
+  "order": [
+    "3f25e11a-99a1-46ed-902a-11c41174537a",
+    "48743b4e-5bb7-489e-bcfa-6630070437da",
+    "3bc05718-a932-42a6-a7e6-55dea992d3a9",
+    "38c8d30c-1c07-4941-a70c-3a31f5de9269",
+    "b0592c8a-a44d-44d9-95a6-de8fe3c11255",
+    "dfaf2cf0-322f-4714-b9a8-c42422f26611",
+    "eb2ff52a-ed7f-4599-a7e7-5c9640c94fdf"
+  ]
+}

@@ -45,7 +45,7 @@
     "cart": {
       "view": "View my cart ({{ count }})",
       "item_added": "Item added to your cart",
-      "til_free_shipping": "You’re ${{ amount }} away from free standard shipping!",
+      "til_free_shipping": "You're ${{ amount }} away from free standard shipping!",
       "free_shipping": "Your order qualifies for Free Shipping"
     },
     "share": {
@@ -223,7 +223,7 @@
         "phone": "Phone number",
         "comment": "Message",
         "send": "Submit",
-        "disclaimer": "By pressing the submit button, I agree to {{ shop_name }} contacting me by email and/or phone. I also understand that any information shared in this form is subject to {{ shop_name }}’s Privacy Policy.",
+        "disclaimer": "By pressing the submit button, I agree to {{ shop_name }} contacting me by email and\/or phone. I also understand that any information shared in this form is subject to {{ shop_name }}’s Privacy Policy.",
         "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "error_heading": "Please adjust the following:"
       }

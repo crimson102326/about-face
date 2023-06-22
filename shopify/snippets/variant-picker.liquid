@@ -1,4 +1,17 @@
 {%- unless product.has_only_default_variant -%}
+	{%- 
+		liquid          
+			assign shade_count = 0
+			for option in product.options_with_values
+				assign option_name_downcase = option.name | downcase
+				if option_name_downcase == 'color' or option_name_downcase == 'colour'
+					assign shade_count = option.values.size
+				endif
+			endfor 
+	-%}
+	{% if shade_count > 1 %}
+		<div class="shade-count">{{ shade_count }} shades available</div>
+	{% endif %}
   {%- if variant_picker == 'radios' -%}
     <variant-radios 
       class="variant-options flex flex--column no-js-hidden" 
@@ -17,31 +30,39 @@
             assign option_color = true        
           endif
         -%}
-        <fieldset class="{{ option.name | downcase }} js product-form__input product-form__input--radios flex flex--wrap">                                
-          <legend class="form__label{% unless single_product %} visually-hidden{% endunless %}">
+        <fieldset class="{{ option.name | downcase }} js product-form__input product-form__input--radios flex flex--wrap{% if option_color %} aic{% endif %}">                                
+          <legend class="{% unless single_product %}visually-hidden{% endunless %}">
             <span>Select {{ option.name }}: </span>
             <span id="selectedOption">{{ option.selected_value }}</span>          
           </legend>
-          {%- for value in option.values -%}
-            <input type="radio" id="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}"                            
-              {%- if option.values.size > 1 and option.position == product.options_with_values.size and settings.card_enable_quick_add == 'swatch' and option_color == false -%}
-                {%- unless single_product -%}
-                  data-quick-add="true"
-                {%- endunless -%}                
-              {%- endif -%}                  
-              class="variant-option"
-              name="{{ section.id }}-{{ product.title | handleize }}--{{ option.name }}"                      
-              value="{{ value | escape }}"                               
-              {% if option.selected_value == value %}checked{% endif %}>
-            <label title="{{ value }}" for="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_color %}swatch-wrapper{% endif %}">                                
-              {% if option_color %}
-                {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
-                <span class="swatch" style="{% render 'color-swatches', color_swatch_config: color_swatch_config, value: value %}"></span>
-              {% endif %}
-              <span class="{% if option_color %}visually-hidden{% endif %}">
-                {{ value }}
-              </span>                  
-            </label>
+          
+          {%- for value in option.values -%}                        
+            {%- if product_page != true and option_color and forloop.index == 4 -%}
+              <span class="text--small flex aic jcc{% if single_product %} visually-hidden{% endif %}">+ {{ forloop.length | minus: 3 }}</span>
+              {% break %}
+            {%- else -%}
+              <div class="container flex flex--column jcc aic">
+                <input type="radio" id="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}"                            
+                  {%- if option.values.size > 1 and option.position == product.options_with_values.size and settings.card_enable_quick_add == 'swatch' and option_color == false -%}
+                    {%- unless single_product -%}
+                      data-quick-add="true"
+                    {%- endunless -%}                
+                  {%- endif -%}                  
+                  class="variant-option"
+                  name="{{ section.id }}-{{ product.title | handleize }}--{{ option.name }}"                      
+                  value="{{ value | escape }}"                               
+                  {% if option.selected_value == value %}checked{% endif %}>
+                <label title="{{ value }}" for="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_color %}swatch-wrapper{% endif %}">                                
+                  {% if option_color %}
+                    {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+                    <span class="swatch" data-value="{{ value | escape }}" style="{% render 'color-swatches', color_swatch_config: color_swatch_config, value: value %}"></span>
+                  {% endif %}
+                  <span class="{% if option_color %}visually-hidden{% endif %}">
+                    {{ value }}
+                  </span>                  
+                </label>
+              </div>            
+            {%- endif -%}
           {%- endfor -%}
         </fieldset>            
       {%- endfor -%}  
@@ -61,7 +82,7 @@
       data-update-url="false">
       {%- for option in product.options_with_values -%}
         <div class="product-form__input product-form__input--dropdown">          
-          <label class="form__label" for="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">
+          <label for="{{ section.id }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">
             <span>{{ option.name }}</span>            
             <span id="selectedOption" {% unless single_product %}class="visually-hidden"{% endunless %}>{{ option.selected_value }}</span>
           </label>
@@ -89,7 +110,7 @@
 
 <noscript class="product-form__noscript-wrapper-{{ section.id }}">
   <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
-    <label class="form__label" for="Variants-{{ section.id }}">{{ 'products.product.product_variants' | t }}</label>
+    <label for="Variants-{{ section.id }}">{{ 'products.product.product_variants' | t }}</label>
     <div class="select">
       <select name="id" id="Variants-{{ section.id }}" class="select__select" form="{{ product_form_id }}">
         {%- for variant in product.variants -%}

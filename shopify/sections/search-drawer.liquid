@@ -1,0 +1,38 @@
+<search-drawer class="global-search">    
+  <div class="search-drawer drawer" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="SearchDrawerHeading">
+    <div class="overlay drawer-close"></div>
+    <div class="drawer__container flex flex--column">
+      <div class="loading-overlay__spinner loading-assets">
+        <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+        </svg>
+      </div>
+      <div class="drawer__header text-center">
+        <button
+          class="btn btn--unstyled content--floating drawer-close"
+          type="button" 
+          aria-label="{{ 'accessibility.close' | t }}"
+          onclick="this.closest('search-drawer').closeDrawer()">
+          {% render 'icon' with 'close' %}
+        </button>      
+
+        <h2 class="drawer__heading visually-hidden">
+          {{ 'general.search.search' | t }}
+        </h2>        
+      </div>    
+      
+      <div class="drawer__body">
+        {% render 'search-form' %}
+      </div>
+    </div>    
+  </div>          
+</search-drawer>
+
+{% schema %}
+  {
+    "name": "Search",    
+    "settings": [
+      
+    ]
+  }
+{% endschema %}

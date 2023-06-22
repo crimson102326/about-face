@@ -1,14 +1,14 @@
 /* Arrows TTB */
 .section-slider .splide__arrows--ttb .splide__arrow {
-  left: 98%;    
+  left: 98%;
 }
 
-.section-slider .splide__arrows--ttb .splide__arrow--prev {  
-  top: 42%; 
+.section-slider .splide__arrows--ttb .splide__arrow--prev {
+  top: 42%;
 }
 
-.section-slider .splide__arrows--ttb .splide__arrow--next { 
-  bottom: 42%; 
+.section-slider .splide__arrows--ttb .splide__arrow--next {
+  bottom: 42%;
 }
 
 /* Pagination */
@@ -17,31 +17,37 @@
 }
 
 .section-slider .splide__pagination--counter .splide__pagination--ltr .splide__pagination__page,
-.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr li {  
-  width: 40px;        
-  border-radius: 0;  
-  height: 2px;    
+.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr li {
+  width: 40px;
+  border-radius: 0;
+  height: 2px;
 }
 
 .section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr li {
   position: relative;
-  background-color: rgba(255,255,255,.5);
+  background-color: rgba(255, 255, 255, 0.5);
   margin: 20px 12px;
 }
 
-.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr .splide__pagination__page {  
+.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr .splide__pagination__page {
   margin: 0;
   position: absolute;
   z-index: 1;
   background-color: #ffffff;
 }
 
-.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr .splide__pagination__page:not(.is-active) {  
+.section-slider
+  .splide__pagination--counter.splide--auto-rotate
+  .splide__pagination--ltr
+  .splide__pagination__page:not(.is-active) {
   width: 100% !important;
 }
 
-.section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr .splide__pagination__page.is-active {  
-  width: 0;  
+.section-slider
+  .splide__pagination--counter.splide--auto-rotate
+  .splide__pagination--ltr
+  .splide__pagination__page.is-active {
+  width: 0;
 }
 
 .section-slider .splide--ltr .content--bottom .content--wrapper {
@@ -49,13 +55,13 @@
 }
 
 /* Animation on slide change */
-.splide__slide.is-active .media--cover img {  
+.splide__slide.is-active .media--cover img {
   transform: scale(1.05);
   transition: transform 4s cubic-bezier(0.45, 0.05, 0.5, 0.95) 0.2s;
 }
 .splide__slide.is-active .fade-in-up {
   animation: fadeInUp 1s ease-in-out;
-  transition-delay: .5s;
+  transition-delay: 0.5s;
   opacity: 1;
 }
 .splide__slide .fade-in-up {
@@ -63,21 +69,17 @@
   opacity: 0;
 }
 
-@media screen and (min-width: 769px) {        
+@media screen and (min-width: 769px) {
   .section-slider .splide--ltr .content--bottom .content--wrapper {
     padding-bottom: 121px;
-  }  
+  }
 
   .section-slider .splide__pagination--counter.splide--ltr .splide__pagination__page,
-  .splide__pagination--counter.splide--auto-rotate.splide--ltr .splide__pagination--ltr li {  
-    width: 80px;        
-  }  
+  .splide__pagination--counter.splide--auto-rotate.splide--ltr .splide__pagination--ltr li {
+    width: 80px;
+  }
 
   .section-slider .splide__pagination--counter.splide--auto-rotate .splide__pagination--ltr li {
     margin: 40px 12px;
-  }
-  
-  .section-slider .splide__pagination--ltr li {      
-    margin: 40px 0;  
   }
 }

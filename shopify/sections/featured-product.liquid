@@ -1,10 +1,12 @@
 {{ 'featured-product.css' | asset_url | stylesheet_tag }}
 {{ 'variants.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- unless settings.card_enable_quick_add == 'none' -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}  
 
 {%- assign product = section.settings.product -%}
 
-{%- style -%}  
+{%- style -%}      
   @media screen and (max-width: 768px) {
     {%- if section.settings.padding_top == 0 or section.settings.padding_top == 0 -%}
       #shopify-section-{{ section.id }} .section-padding {
@@ -16,37 +18,28 @@
         padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
       }
     {%- endif -%}  
-    
-  }
-  @media screen and (min-width: 769px) {        
-    {%- if section.settings.alt_layout -%}
-      .section-featured-product .featured-product__media {
-        width: 100%;        
-      }
 
-      .featured-product__media img {        
-        position: absolute;
-        top: 0;
-        left: 0;        
-      }
-      .section-featured-product .content {
-        padding: 24px;
-        position: absolute;
-        margin-right: 46px;
-        background: rgba(255, 255, 255, 0.3);
-      }
-    {%- elsif section.settings.bg_image != blank and section.settings.alt_layout == false -%}
+    {%- if section.settings.bg_image != blank and section.settings.gallery_options == 'background'-%}
       #shopify-section-{{ section.id }} .section__background {
         background-image: url('{{ section.settings.bg_image | image_url: width: '1440' }}');
         background-repeat: no-repeat;
         background-size: cover;
       }  
     {%- endif -%}
-
+  }
+  @media screen and (min-width: 769px) {            
     #shopify-section-{{ section.id }} .section-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }    
+
+    {%- if section.settings.bg_image != blank -%}
+      #shopify-section-{{ section.id }} .section__background {
+        background-image: url('{{ section.settings.bg_image | image_url: width: '1440' }}');
+        background-repeat: no-repeat;
+        background-size: cover;
+      }  
+    {%- endif -%}
   }
 {%- endstyle -%}
 
@@ -56,24 +49,32 @@
   <link id="ModelViewerOverride" rel="stylesheet" href="{{ 'model-viewer-ui.css' | asset_url }}" media="print" onload="this.media='all'"> {% endcomment %}
 {%- endif -%}
 
-<section class="scroll-animation section__background section-padding">
+<section class="scroll-animation section__background section-padding gallery-options--{{ section.settings.gallery_options }}">
   {%- if section.settings.heading != blank -%}
     <h2 class="page-width section-heading {{ section.settings.heading_size }} text-{{ section.settings.heading_alignment }}">
       {{- section.settings.heading -}}                    
     </h2>            
   {%- endif -%}
-  <div class="flex flex--mobile{% if section.settings.alt_layout %} jce aic{% else %} page-width flex--gap jcb{% endif %}" style="--flex-gap: 16px 0">
-    <div id="Media-{{ section.id }}" class="featured-product__media media--cover">
-      {%- if section.settings.featured_image != blank -%}        
-        {%- render 'responsive-img', image: section.settings.featured_image, imageWidth: '1440' -%}                
-      {%- else -%}
-        <div class="placeholder">
-          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-        </div>              
-      {%- endif -%}       
-    </div>
+  <div class="flex flex--mobile {% if section.settings.gallery_options == 'background' %} jce aic{% else %} page-width flex--gap jcb{% endif %}" style="--flex-gap: 16px 0">
+    {%- case section.settings.gallery_options -%}
+      {%- when 'slider' -%}
+        {% render 'gallery', product: product, gallery_layout: 'slider', desktop_pagination: true %}
+      {%- when 'featured' -%}  
+        <div id="Media-{{ section.id }}" class="featured-product__media media--cover">
+          {%- if section.settings.featured_image != blank -%}        
+            {%- render 'responsive-img', image: section.settings.featured_image, imageWidth: '1440' -%}                
+          {%- else -%}
+            <div class="placeholder">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>              
+          {%- endif -%}       
+        </div>                  
+      {% else %}
+        <div class="background-placeholder"></div>
+    {%- endcase -%}
+    
     <div class="content" style="--content-width: 420px">
-      <div class="featured-product__info">
+      <div class="product__info">
         {%- assign product_form_id = 'product-form-' | append: section.id -%}
     
         {%- for block in section.blocks -%}
@@ -149,7 +150,7 @@
                     <span class="product-form__error-message"></span>
                   </div>
     
-                  {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  {%- form 'product', product, id: product_form_id, class: 'form single-product--form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
                     <div class="product-form__buttons">
                       <button
@@ -190,7 +191,13 @@
                   </div>
                 </div>
               {%- endif -%}
-            </div>        
+            </div> 
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="product__description">
+                {{ product.description }}
+              </div>
+            {%- endif -%}       
           {%- when 'custom_liquid' -%}
             {{ block.settings.custom_liquid }}
           {%- when 'rating' -%}
@@ -198,9 +205,13 @@
               {% render 'rating', product: product %}
             {%- endif -%}                    
           {%- when 'tabs' -%}
+            {%- assign tab1_content = block.settings.tab1_content -%}
+            {%- if block.settings.description -%}
+              {%- assign tab1_content = product.description -%}
+            {%- endif -%}
             {%- render 'tabs', 
               tab1: block.settings.tab1,
-              tab1_content: block.settings.tab1_content,
+              tab1_content: tab1_content,
               tab2: block.settings.tab2,
               tab2_content: block.settings.tab2_content,
               tab3: block.settings.tab3,
@@ -352,7 +363,7 @@
           "label": "t:sections.all.heading_size.label"
         }
       ]
-    },
+    },    
     {
       "type": "price",
       "name": "t:sections.featured-product.blocks.price.name",
@@ -385,6 +396,11 @@
           "label": "t:sections.featured-product.blocks.variant_picker.settings.picker_type.label"
         }
       ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1
     },
     {
       "type": "buy_buttons",
@@ -543,6 +559,17 @@
       "default": "center"
     },
     {
+      "type": "select",
+      "id": "gallery_options",
+      "label": "Gallery options",
+      "options": [
+        {"value": "slider","label": "Slider"},
+        {"value": "featured","label": "Featured image"},
+        {"value": "background","label": "Background"}
+      ],
+      "default": "slider"
+    },
+    {
       "type": "image_picker",
       "id": "featured_image",
       "label": "Featured image"
@@ -551,12 +578,6 @@
       "type": "image_picker",
       "id": "bg_image",
       "label": "Background image"
-    },        
-    {
-      "type": "checkbox",
-      "id": "alt_layout",
-      "default": false,
-      "label": "Alt layout"
     },            
     {
       "type": "select",
@@ -596,7 +617,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Top Padding",
       "default": 40
@@ -606,7 +627,7 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 2,
       "unit": "px",
       "label": "Bottom Padding",
       "default": 40

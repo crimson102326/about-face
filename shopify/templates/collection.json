@@ -3,92 +3,38 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": true,
-        "image_height": "auto",
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "image_height": "512px",
         "image_focal": "center",
-        "content_position": "aie jcs",
+        "content_position": "aic jcs",
         "text_alignment": "left",
-        "color_schema": "color-schema-gradient",
-        "mobile_image_height": 400
+        "color_schema": "color-schema-1",
+        "mobile_image_height": 250
       }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
         "enable_breadcrumbs": true,
-        "products_per_page": 16,
+        "products_per_page": 24,
         "columns_desktop": 4,
-        "card_layout": "floating",
-        "enable_filtering": true,
+        "card_layout": "stacked",
+        "enable_filtering": false,
         "filter_type": "drawer",
-        "enable_sorting": true,
+        "enable_sorting": false,
+        "grid_layout": false,
         "size_guide_option": "modal",
         "enable_size_guide": true,
         "size_guide": "size-guide",
+        "pagination_options": "default",
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "586e8f35-2d49-4066-a89e-39f476bf26f9": {
-      "type": "multicolumn",
-      "blocks": {
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-0": {
-          "type": "column",
-          "settings": {
-            "heading": "Image banner",
-            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary",
-            "gradient": false
-          }
-        },
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-1": {
-          "type": "column",
-          "settings": {
-            "heading": "Image banner",
-            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary",
-            "gradient": false
-          }
-        },
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-2": {
-          "type": "column",
-          "settings": {
-            "heading": "Image banner",
-            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary",
-            "gradient": false
-          }
-        }
-      },
-      "block_order": [
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-0",
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-1",
-        "template--16069805998279__586e8f35-2d49-4066-a89e-39f476bf26f9-16675168660834f824-2"
-      ],
-      "settings": {
-        "heading": "Heading",
-        "heading_size": "h2",
-        "button_label_1": "Button label",
-        "button_link_1": "",
-        "button_style": "btn--primary",
-        "padded_layout": false,
-        "alt_layout": false,
-        "padding_top": 50,
-        "padding_bottom": 50,
-        "mobile_layout": "scroll"
       }
     }
   },
   "order": [
     "banner",
-    "product-grid",
-    "586e8f35-2d49-4066-a89e-39f476bf26f9"
+    "product-grid"
   ]
 }

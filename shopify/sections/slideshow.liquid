@@ -1,12 +1,41 @@
 {%- if section.blocks.size > 0 -%}    
-  {{ 'slider.css' | asset_url | stylesheet_tag }}
-  {{ 'slideshow.css' | asset_url | stylesheet_tag }}
+  {{ 'slideshow.css' | asset_url | stylesheet_tag }}  
 
-  <div class="splide splide__pagination--alt splide__pagination--{{ section.settings.slider_pagination }} {% if section.settings.auto_rotate %} splide--auto-rotate{% endif %}{% if section.settings.narrow_width %} page-width--narrow{% endif %}" aria-label="{{ section.settings.accessibility_info }}">
+  {%- capture slider_options -%}
+    { 
+      {% if section.settings.direction == 'ttb' %}                    
+        "mediaQuery": "min",
+        "breakpoints": {
+          "1025": {              
+            "direction": "ttb",
+            "paginationDirection": "{{ section.settings.direction }}",          
+            "height": "{{ section.settings.slide_height }}",                              
+            "autoHeight": true,
+            "wheel": true,
+            "releaseWheel": true
+          }
+        },          
+      {% endif %}               
+      {%- if section.settings.slider_pagination != 'none' and section.blocks.size > 1 -%}
+        "pagination": true,                  
+      {%- else -%}
+        "pagination": false,                          
+      {%- endif %}                
+      "arrows": {{ section.settings.slider_navigation }},
+      "autoplay": {{ section.settings.auto_rotate }},                
+      "interval": {{ section.settings.change_slides_speed | times: 1000 }},                
+      "keyboard": true,                        
+      "focus": "center",
+      "pauseOnHover": true,
+      "pauseOnFocus": true,                                        
+      "type": "{{ section.settings.slider_animation }}"      
+    }
+  {%- endcapture -%}
+  <div data-splide='{{ slider_options }}' class="splide splide__pagination--alt splide__pagination--{{ section.settings.slider_pagination }} {% if section.settings.auto_rotate %} splide--auto-rotate{% endif %}{% if section.settings.narrow_width %} page-width--narrow{% endif %}" aria-label="{{ section.settings.accessibility_info }}">
     <div class="splide__track">
       <ul class="splide__list list-unstyled">                        
         {%- for block in section.blocks -%}                                            
-          <li class="splide__slide container flex {% if section.settings.slide_height == '100vh' %} image-height--hero{% else %} image-height{% endif %}{% if section.settings.slider_pagination == 'counter' and section.settings.direction == 'ltr' %} is-counter-pagination{% endif %}{% if block.settings.color_schema == 'color-schema-gradient' %} content--bottom{% endif %} {{ block.settings.content_position }}" style="--image-height: {% if block.settings.image == blank and section.settings.slide_height == 'auto' %}768px{% else %}{{ section.settings.slide_height }}{% endif %}" {{ block.shopify_attributes }}>  
+          <li class="splide__slide container flex {% if section.settings.slide_height == '100vh' %} image-height--hero{% else %} image-height{% endif %}{% if block.settings.color_schema == 'color-schema-gradient' %} content--bottom{% endif %} {{ block.settings.content_position }}" style="--image-height: {% if block.settings.image == blank and section.settings.slide_height == 'auto' %}768px{% else %}{{ section.settings.slide_height }}{% endif %}" {{ block.shopify_attributes }}>  
             {%- if block.settings.image != blank -%}    
               {%- if block.settings.image_banner_url != blank -%}
                 <a href="{{ block.settings.image_banner_url }}" 
@@ -27,90 +56,61 @@
               </div>            
             {%- endif -%}  
                     
-            <div class="content--wrapper content--floating fade-in-up {{ block.settings.color_schema }} text-{{ block.settings.text_alignment }}{% if block.settings.full_width %} content--full-width{% endif %}" {% unless block.settings.full_width %}style="--content-max-width:{{ block.settings.max_width }}rem"{% endunless %}>          
-              <div class="content">                
-                {%- if block.settings.subheading != blank -%}
-                  <div class="{{ block.settings.subheading_size }}">{{ block.settings.subheading }}</div>
-                {%- endif -%}  
-    
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="{{ block.settings.heading_size }}">
-                    {{- block.settings.heading -}}            
-                    {%- if block.settings.collection != blank -%}
-                      <sup class="content--floating">{{ block.settings.collection.all_products_count }}</sup>
-                    {%- endif -%}              
-                  </h2>            
-                {%- endif -%}
-    
-                {%- if block.settings.text != blank -%}
-                  <div class="rte">{{ block.settings.text }}</div>
-                {%- endif -%}
-              
-                {%- if block.settings.button_link_1 != blank or block.settings.button_link_2 != blank -%}
-                  <div class="cta-container">                          
-                    {%- if block.settings.button_link_1 != blank -%}                
-                      <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
-                        {{ block.settings.button_label_1 }}
-                      </a>
-                    {%- endif -%}
-          
-                    {%- if block.settings.button_link_2 != blank -%}
-                      <a href="{{ block.settings.button_link_2 }}" class="btn {{ block.settings.button_style }}">
-                        {{ block.settings.button_label_2 }}
-                      </a>
-                    {%- endif -%}
-                  </div>                
-                {%- endif -%}
-              </div>                    
-            </div>    
+            {%- if block.settings.subheading != blank or block.settings.heading != blank or block.settings.text != blank -%}
+              <div class="content--wrapper content--floating fade-in-up {{ block.settings.color_schema }} text-{{ block.settings.text_alignment }}{% if block.settings.full_width %} content--full-width{% endif %}" {% unless block.settings.full_width %}style="--content-max-width:{{ block.settings.max_width }}rem"{% endunless %}>          
+                <div class="content">                
+                  {%- if block.settings.subheading != blank -%}
+                    <div class="{{ block.settings.subheading_size }}">{{ block.settings.subheading }}</div>
+                  {%- endif -%}  
+      
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="{{ block.settings.heading_size }}">
+                      {{- block.settings.heading -}}            
+                      {%- if block.settings.collection != blank -%}
+                        <sup class="content--floating">{{ block.settings.collection.all_products_count }}</sup>
+                      {%- endif -%}              
+                    </h2>            
+                  {%- endif -%}
+      
+                  {%- if block.settings.text != blank -%}
+                    <div class="rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+                
+                  {%- if block.settings.button_link_1 != blank or block.settings.button_link_2 != blank -%}
+                    <div class="cta-container">                          
+                      {%- if block.settings.button_link_1 != blank -%}                
+                        <a href="{{ block.settings.button_link_1 }}" class="btn {{ block.settings.button_style }}">
+                          {{ block.settings.button_label_1 }}
+                        </a>
+                      {%- endif -%}
+            
+                      {%- if block.settings.button_link_2 != blank -%}
+                        <a href="{{ block.settings.button_link_2 }}" class="btn {{ block.settings.button_style }}">
+                          {{ block.settings.button_label_2 }}
+                        </a>
+                      {%- endif -%}
+                    </div>                
+                  {%- endif -%}
+                </div>                    
+              </div>    
+            {%- endif -%}   
           </li>      
         {%- endfor -%}
       </ul>
     </div>    
   </div>  
-
-  <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
-  <script type="text/javascript">
-    let heroHeight = '{{ section.settings.slide_height }}'
-    if(document.querySelector('.announcement-bar') != null) {        
-      heroHeight = '{{ section.settings.slide_height }} - 40px'
-    }
-    document.addEventListener( 'DOMContentLoaded', function() {
-      const splide = new Splide( '#shopify-section-{{ section.id }} .splide', {                
-        {%- if section.settings.slider_pagination == 'none' -%}
-          pagination: false,                  
-        {%- else -%}
-          pagination: true,                          
-        {%- endif -%}                
-        arrows: {{ section.settings.slider_navigation }},
-        autoplay: {{ section.settings.auto_rotate }},                
-        interval: {{ section.settings.change_slides_speed | times: 1000 }},                
-        keyboard: true,                        
-        focus: 'center',
-        pauseOnHover: true,
-        pauseOnFocus: true,                                        
-        type: 'loop',
-        {% if section.settings.direction == 'ttb' %}                    
-          mediaQuery: 'min',
-          breakpoints: {
-            1025: {              
-              direction: 'ttb',
-              paginationDirection: '{{ section.settings.direction }}',          
-              height: heroHeight,                              
-              autoHeight: true,
-              wheel: true,
-              releaseWheel: true,
-              type: 'slide',
-            }
-          }          
-        {% endif %}
-      });
-      {%- if section.settings.slider_pagination == 'counter' and section.settings.direction == 'ltr' -%}
+    
+  <script type="text/javascript">    
+    document.addEventListener( 'DOMContentLoaded', function() {      
+      const target = document.querySelector('#shopify-section-{{ section.id }} .splide');
+      const splide = new Splide(target);
+      splide.mount();
+      if(target.classList.contains('splide__pagination--counter') && target.classList.contains('splide--ltr')) {
         splide.on( 'autoplay:playing', function ( rate ) {
-          document.querySelector('.section-slider .splide__pagination--counter .splide__pagination--ltr .splide__pagination__page.is-active').style.width = `${rate * 100}%`;
+          const activePagination = document.querySelector('.section-slider .splide__pagination--counter .splide__pagination--ltr .splide__pagination__page.is-active')
+          if(activePagination) activePagination.style.width = `${rate * 100}%`;
         });
-      {%- endif -%}
-      splide.mount();      
+      }
     });
   </script>  
 {%- endif -%}
@@ -213,7 +213,17 @@
       "unit": "s",
       "label": "t:sections.slideshow.settings.change_slides_speed.label",
       "default": 5
-    },    
+    },   
+    {
+      "type": "select",
+      "id": "slider_animation",
+      "label": "Slider animation",
+      "options": [
+        {"value": "loop","label": "Slide"},
+        {"value": "fade","label": "Fade"}
+      ],
+      "default": "fade"
+    }, 
     {
       "type": "header",
       "content": "t:sections.slideshow.settings.accessibility.content"

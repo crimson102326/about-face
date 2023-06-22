@@ -279,7 +279,7 @@
     },
     "search": {
       "name": "Search behavior",
-      "settings": {        
+      "settings": {
         "predictive_search_enabled": {
           "label": "Enable predictive search"
         },
@@ -296,7 +296,7 @@
           "label": "Show price",
           "info": "Visible when product suggestions enabled."
         },
-        "search_defaults": {          
+        "search_defaults": {
           "label": "Default options",
           "search_defaults_enabled": {
             "label": "Enable search defaults"
@@ -309,7 +309,7 @@
             "option__3": "Popular search 3"
           },
           "products": {
-            "label": "Products",            
+            "label": "Products",
             "heading": "Heading",
             "collection": "Collection",
             "collection_limit": "Products to show"
@@ -435,6 +435,9 @@
     "all": {
       "max_width": {
         "section_max_width": "Section max-width"
+      },
+      "full_width": {
+        "label": "Full width"
       },
       "narrow_width": {
         "section_narrow_width": "Enable narrow width"
@@ -828,7 +831,7 @@
           "options__2": {
             "label": "Column"
           }
-        }        
+        }
       },
       "blocks": {
         "featured_collection": {
@@ -1197,7 +1200,7 @@
           "label": "Logo image"
         },
         "alt_logo": {
-          "label": "Secondary Logo image"          
+          "label": "Secondary Logo image"
         },
         "logo_width": {
           "unit": "px",
@@ -1333,7 +1336,7 @@
             "label": "Bottom Right"
           },
           "label": "Desktop content position"
-        },        
+        },
         "text_box_color": {
           "label": "Box color"
         },
@@ -2302,7 +2305,7 @@
       "presets": {
         "name": "Email signup"
       }
-    },    
+    },
     "page": {
       "name": "Page",
       "settings": {
@@ -2463,7 +2466,7 @@
           "label": "Cover image"
         },
         "video_url": {
-          "label": "URL",          
+          "label": "URL",
           "info": "Accepts mp4, Youtube, Vimeo"
         },
         "video_height": {
@@ -2622,7 +2625,7 @@
               "options__9": {
                 "label": "Bottom right"
               }
-            },            
+            },
             "text_alignment": {
               "label": "Desktop content alignment",
               "option_1": {
@@ -2678,6 +2681,6 @@
       "presets": {
         "name": "Utilities"
       }
-    }    
+    }
   }
 }

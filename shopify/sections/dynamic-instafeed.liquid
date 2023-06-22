@@ -1,0 +1,198 @@
+{% assign title 			= section.settings.title %}
+{% assign instafeed_code 	= section.settings.instafeed_code %}
+{% assign bg_image 			= section.settings.bg_image %}
+{% assign blocks 			= section.blocks %}
+
+{% if title != blank or instafeed_code != blank or blocks.size > 0 %}
+	<section class="instafeed">
+		{% if bg_image != blank %}
+			<picture>
+				<img src="{{ bg_image | img_url: '1920x' }}"
+					 srcset="{{ bg_image | img_url: '1920x' }} 1x, {{ bg_image | img_url: '3840x' }} 2x"
+					 alt="{{ bg_image.title | default: shop.name }}"
+					 class="instafeed__bg-image"
+				>
+			</picture>
+		{% endif %}
+		
+		<div class="instafeed__container">
+			{% if title != blank or blocks.size > 0 %}
+				<div class="instafeed__header">
+					{% if title != blank %}
+						<h3 class="h3 instafeed__title">
+							{{- title -}}
+						</h3>
+					{% endif %}
+
+					{% if blocks.size > 0 %}
+						<div class="instafeed__links">
+							{% for block in blocks %}
+								{% assign title = block.settings.title %}
+								{% assign link 	= block.settings.link %}
+
+								{% if title != blank %}
+									{% if link != blank %}
+										<a href="{{ link }}" class="link instafeed__links-item">
+											{{- title -}}
+										</a>
+									{% else %}
+										<p class="link instafeed__links-item">
+											{{- title -}}
+										</p>
+									{% endif %}
+								{% endif %}
+							{% endfor %}
+						</div>
+					{% endif %}
+				</div>
+			{% endif %}
+		</div>
+
+		{% if instafeed_code != blank %}
+			<div class="instafeed__container instafeed__container--gallery">
+				<div class="instafeed__gallery">
+					{{- instafeed_code -}}
+				</div>
+			</div>
+		{% endif %}
+	</section>
+{% endif %}
+
+<style>
+	.instafeed {
+    position: relative;
+    padding: 65px 0 95px;
+	}
+
+	@media screen and (max-width: 768px) {
+		.instafeed {
+			padding-top: 30px;
+			padding-bottom: 30px;
+		}
+	}
+
+	.instafeed .instafeed__bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-position: center right;
+	}
+
+	.instafeed .instafeed__header {
+    margin-bottom: 50px;
+    text-align: center;
+	}
+
+	@media screen and (max-width: 768px) {
+		.instafeed .instafeed__header {
+			margin-bottom: 20px;
+		}
+	}
+
+	.instafeed .instafeed__title {
+		margin-bottom: 0;
+	}
+
+	.instafeed .instafeed__links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-left: -7.5px;
+		margin-right: -7.5px;
+	}
+	
+	.instafeed .instafeed__links-item {
+    margin-top: 10px;
+    padding-left: 7.5px;
+    padding-right: 7.5px;
+	}
+
+	.instafeed .link {
+		position: relative;
+		padding-bottom: 5px;
+		font-size: var(--font-size-body-large);
+		line-height: 1;
+		letter-spacing: .22px;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.instafeed .link:after {
+		content: "";
+		display: block;
+		width: 100%;
+		height: 1px;
+		margin-top: 5px;
+		background-color: #000;
+	}
+
+	.instafeed .instafeed__container.instafeed__container--gallery {
+    max-width: 1386px;
+	}
+
+	.instafeed .instafeed__container {
+    max-width: 1370px;
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+	}
+	@media screen and (max-width: 768px){
+		.fs-wrapper {
+			width: 100%;
+		}
+	}
+</style>
+
+{% schema %}
+{
+	"name": "Instafeed",
+	"settings": [
+		{
+			"type": "text",
+			"id": "title",
+			"label": "Heading",
+			"default": "Shop The Look"
+		},
+		{
+			"type": "textarea",
+			"id": "instafeed_code",
+			"label": "Instafeed code",
+			"info": "Paste the generated code from the app"
+		},
+		{
+			"type": "image_picker",
+			"id": "bg_image",
+			"label": "Background image"
+		}
+	],
+	"blocks": [
+		{
+			"type": "link",
+			"name": "Link",
+			"settings": [
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Title"
+				},
+				{
+					"type": "url",
+					"id": "link",
+					"label": "Link"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Instafeed",
+			"category": "Instafeed"
+		}
+	]
+}
+{% endschema %}

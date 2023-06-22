@@ -1,0 +1,168 @@
+{%- assign isCheckout = true -%}
+
+<!DOCTYPE html><html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}"><head>
+    <script>(function () { function asyncLoad() { var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = 'https://s3.eu-west-1.amazonaws.com/production-klarna-il-shopify-osm/44241829bcc56116e10834fcdc3b3f3426feef24/hasaboutface.myshopify.com-1678772718233.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x); }; if (window.attachEvent) { window.attachEvent('onload', asyncLoad); } else { window.addEventListener('load', asyncLoad, false); } })(); </script>
+	{% render 'elevar-head' %}
+	<script type="application/javascript" async="" src="https://sdk.postscript.io/integrations/sdk-min.js"></script>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+	<meta name="referrer" content="origin">
+
+	<title>{{ page_title }}</title>
+
+	
+  {% include 'friendbuy' %}
+</head><body class="checkout">
+		{% render 'elevar-checkout-end' %}
+		{{ content_for_header }}
+
+	<!-- START OF shoppinggives -->
+
+	<script>
+		async function sgAddCheckoutWidgetScript() {
+			var script = document.createElement('script');
+			script.src = "https://cdn.shoppinggives.com/cc-utilities/shopify-cart.js?store-id=36ae82a6-3f99-4a7f-9ba0-00417478a4ef&template-type=0&target-element=.order-summary__section.order-summary__section--discount";
+			script.async = true;
+			script.dataset.type = 'sg-checkout-widget';
+			document.querySelector('head').appendChild( script );
+		};
+		function sgHandlePageLoadOrChange() {
+			var widget = document.querySelector('.sg-widget');
+			var widgetScript = document.querySelector('script[data-type="sg-checkout-widget"]');
+			if(widget !== null && widget !== undefined) {
+				widget.remove();
+			}
+			if(widgetScript !== null && widgetScript !== undefined) {
+				widgetScript.remove();
+			}
+			setTimeout( function() { sgAddCheckoutWidgetScript(); }, 300);
+		};
+		document.addEventListener('page:load', sgHandlePageLoadOrChange, false);
+		document.addEventListener('page:change', sgHandlePageLoadOrChange, false);
+	</script>
+	<style>
+		.sg-widget {
+			margin-top: 1.0rem;
+			border-top: 1px solid rgba(175,175,175,0.34);
+			padding-top: 1.0rem;
+			float: left;
+		}
+		.sg-widget .shoppinggives-tag {
+			margin-bottom: 0 !important;
+		}
+		.sg-widget .main-element.sg-excluded {
+			display: none !important;
+		}
+	</style>
+
+	<!-- END OF shoppinggives -->
+
+	<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+
+		gtag('js', new Date());
+
+		gtag('config', 'UA-180921781-1');
+	</script>
+
+	<!-- anti-flicker snippet (recommended)  -->
+	<style>.async-hide { opacity: 0 !important} </style>
+	<script>(function(a,s,y,n,c,h,i,d,e){s.className+=' '+y;h.start=1*new Date;
+			h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
+			(a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
+		})(window,document.documentElement,'async-hide','dataLayer',4000,
+				{'OPT-P8Z2B9Z':true});
+	</script>
+
+	{{ checkout_stylesheets }}
+	{{ checkout_scripts }}
+
+	{{ 'checkout.css' | asset_url | stylesheet_tag }}
+
+	<!-- ADDRESS VALIDATOR -->
+	<script async="" src="https://d3ox8tdk614ykk.cloudfront.net/pobox_checker.js"></script>
+	<!-- EcoCart Carbon Offset -->
+    <script async="" src="https://d2v82nkpsxzrcr.cloudfront.net/ecocart.js?shop_name=hasaboutface.myshopify.com"></script>
+    <!-- End EcoCart -->
+    
+
+
+{{ skip_to_content_link }}
+
+<script>
+	var intervalForSlider = setInterval(waitElem, 200);
+
+	function waitElem() {
+		var containers = document.querySelectorAll('.swiper-container-custom.swiper-container-initialized');
+		if (containers.length) {
+			setTimeout(() => {
+				containers.forEach(container => {
+					container.style.opacity = '1';
+					container.style.visibility = 'visible';
+					container.style.maxHeight = 'none';
+				})
+			}, 500);
+			clearInterval(intervalForSlider);
+		}
+	}
+</script>
+
+<header class="banner" data-header="" role="banner">
+	<div class="wrap">
+		{{ content_for_logo }}
+	</div>
+</header>
+
+{{ order_summary_toggle }}
+<div class="content" data-content="">
+	<div class="wrap">
+		<div class="main">
+			<header class="main__header" role="banner">
+				{{ content_for_logo }}
+				{{ breadcrumb }}
+				<div id="orderbump"></div>
+				{{ alternative_payment_methods }}
+			</header>
+			<main class="main__content" role="main">
+				{{ content_for_layout }}
+			</main>
+			<footer class="main__footer" role="contentinfo">
+				{{ content_for_footer }}
+			</footer>
+		</div>
+		<aside class="sidebar" role="complementary">
+			<div class="sidebar__header">
+				{{ content_for_logo }}
+			</div>
+			<div class="sidebar__content">
+				{{ content_for_order_summary }}
+			</div>
+			<div>
+				<script src="https://cdn.shoppinggives.com/cc-utilities/shopify-cart.js?store-id=36ae82a6-3f99-4a7f-9ba0-00417478a4ef&amp;template-type=0"></script>
+			</div>
+		</aside>
+	</div>
+</div>
+
+{{ tracking_code }}
+<script src="https://tvg-order-bump.herokuapp.com/storefront/assets/order-bump.js"></script>
+
+<!-- PASSPORT SCRIPT -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://api.passportshipping.com/external/shopify/themes/utils/utils.js?ts=1609438664398" type="text/javascript"></script>
+<script src="https://api.passportshipping.com/external/shopify/themes/taxesAndDuties/taxesAndDuties.js?ts=1609438664398" type="text/javascript"></script>
+<!-- /PASSPORT SCRIPT -->
+
+
+
+
+
+
+<div data-rebuy-id="62300"></div>
+<script async src="https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop=hasaboutface.myshopify.com"></script>
+</body></html>

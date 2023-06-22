@@ -1,0 +1,975 @@
+{%- style -%}
+  {% if section.settings.narrow_width and section.settings.gallery_layout != 'stacked' %}
+    .content-for-layout {
+      margin-top: 0 !important;
+    }
+  {% endif %}
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  {%- if section.settings.enable_background -%}
+    @media screen and (min-width: 769px) {
+      .is-background .product__info-container {
+        {%- if section.settings.bg_image_custom != nil -%}
+          background-image: url('{{ section.settings.bg_image_custom | image_url: width: '720' }}');
+        {%- elsif product.media.size > 1 -%}
+          {%- assign bg_image_index = section.settings.bg_image_position | times: 1 -%}
+          background-image: url('{{ product.images[bg_image_index] | image_url: width: '720' }}');
+        {%- endif -%}        
+      }    
+    }
+  {%- endif -%}  
+
+  @media screen and (min-width: 1024px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }    
+  }  
+{%- endstyle -%}
+
+<section id="MainProduct-{{ section.id }}" class="product-wrapper container flex flex--mobile{% if section.settings.narrow_width and section.settings.gallery_layout != 'stacked' %} layout-contained page-width{% endif %}{% if section.settings.gallery_layout == 'thumbnail_slider' %} is-gallery ais{% endif %}{% if section.settings.enable_background and section.settings.gallery_layout == 'stacked' %} is-background{% endif %}" data-section="{{ section.id }}">
+  <div class="product__media flex--one-half{% if section.settings.enable_sticky_info and section.settings.gallery_layout != 'stacked' %} product-item--sticky{% endif %}">
+    {%- if section.settings.enable_breadcrumbs -%}
+      {% render 'breadcrumbs' %}
+    {%- endif -%}    
+
+		{% if product.metafields.global.badgeImage != blank or product.variants[0].metafields.tags.tag != blank %}
+			<div class="product-media__badge-wrapper">
+				<div class="{% if product.metafields.global.badgeImage != blank %}badge__img{% else %}product-media__badge{% endif %}">
+					{% if product.metafields.global.badgeImage != blank %}
+						<img src="{{ product.metafields.global.badgeImage }}" alt="product-badge-image">
+					{% else %}
+						<span>{{ product.variants[0].metafields.tags.tag }}</span>
+					{% endif %}
+				</div>
+			</div>
+		{% endif %}
+
+    {%- if product.media.size > 1 -%}          
+      {{ 'slider.css' | asset_url | stylesheet_tag }}
+      <div id="main-carousel" class="splide">
+        <div class="splide__track">
+          <ul class="splide__list list-unstyled">        
+            {%- for media in product.media -%}
+              {%- liquid                              
+                assign media_position = media_position | default: 0 | plus: 1
+                assign preload_video = 'none'
+                assign lazy_load = false
+                if media_position > 1
+                  assign lazy_load = true
+                  assign preload_video = 'auto'
+                endif
+              -%}
+                    
+              <li data-media-position="{{ media.position }}---" class="splide__slide product__media-item media-ratio{% if media.media_type == 'video' %} media-video{% elsif media.media_type == 'external_video' %} media-video external-video external-video--{{ media.host }} external-video__cover{% endif %}" style="--media-ratio:{{ 1 | divided_by: product.featured_media.aspect_ratio | times: 100 }}%; {% if product.selected_variant.title != media.alt %} display: none;{% endif %}" data-alt="{{media.alt}}" >
+                {%- case media.media_type -%}
+                  {%- when 'external_video' -%}
+                    {%- assign video_class = 'js-' | append: media.host -%}
+                    {%- if media.host == 'youtube' -%}
+                      {{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+                    {%- else -%}
+                      {{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+                    {%- endif -%}                                        
+                  {%- when 'video' -%}
+                    {{ media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: preload_video, title: media.alt }}
+                  {%- when 'model' -%}
+                    {{ media | media_tag: image_size: "1440x", toggleable: true }}
+                  {%- when 'image' -%}
+                    {%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
+                {%- endcase -%}                
+              </li>
+            {%- endfor -%}          
+          </ul>
+        </div>
+      </div>
+
+      {%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
+        <div
+          id="thumbnail-carousel"
+          class="splide"
+          aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
+        >
+          <div class="splide__track">
+            <ul class="splide__list">
+              {%- for media in product.media -%}                        
+                <li class="splide__slide">                      
+                  {%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
+                  {%- if media.media_type == 'external_video' or media.media_type == 'video' -%}
+                    <span class="video-icon">
+                      {% render 'icon', icon: 'play' %}
+                    </span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}          
+            </ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>  
+      <script type="text/javascript">
+        var main
+        document.addEventListener( 'DOMContentLoaded', function() {
+          main = new Splide( '#shopify-section-{{ section.id }} .splide', {
+            pagination: true,                  
+            arrows: false,                    
+            type: 'loop',        
+            autoHeight: true,    
+            mediaQuery: 'min',
+            breakpoints: {
+              769: {        
+                pagination: false,      
+                {% if section.settings.gallery_layout == 'stacked' %}          
+                  destroy: true
+                {% endif %}                        
+              }
+            }            
+          });                      
+
+          main.on('pagination:mounted', function( data ){
+            const videos = []
+            document.querySelectorAll('.splide__slide.media-video').forEach(el => {
+              if(!el.classList.contains('splide__slide--clone')){
+                videos.push(el.dataset.mediaPosition)
+              }              
+            })            
+            
+            data.items.forEach( function ( item, index ) {
+              videos.forEach(el => {                
+                if(el == (index + 1)) {
+                  item.button.classList.add('video');
+                }                
+              })                            
+            });
+          });          
+
+          {%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
+            const thumbnails = new Splide( '#thumbnail-carousel', {              
+              perPage     : 3,               
+              gap         : 16,              
+              type        : 'loop',
+              pagination  : false,
+              isNavigation: true,              
+              mediaQuery  : 'min',              
+              breakpoints : {
+                1025: {
+                  direction : 'ttb',
+                  height    : '408px',    
+                  gap       : 24,                  
+                  fixedWidth  : 90,
+                  fixedHeight : 120, 
+                }
+              }
+            });
+
+            main.sync(thumbnails);            
+            main.mount();
+            thumbnails.mount();
+          {%- else -%}
+            main.mount();                                    
+          {%- endif -%}
+        });                   
+      </script>  
+      
+      <script type="text/javascript">                
+        const mediaObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {            
+              entry.target.removeAttribute('src')                                                                        
+              if(entry.isIntersecting){                             
+                setTimeout(() => {                  
+                  if(entry.target.classList.contains('js-youtube')){                  
+                    entry.target.src = `https://www.youtube.com/embed/${entry.target.id}?autoplay=1&controls=1&enablejsapi=1&loop=&modestbranding=1&origin=https%3A%2F%2Felevated-theme.myshopify.com&playlist=0naJdo9ue4E&playsinline=1&rel=0`                              
+
+                  } else {
+                    entry.target.src = `https://player.vimeo.com/video/${entry.target.id}?autoplay=1&byline=0&controls=1&loop=&playsinline=1&title=0`
+                  }               
+                }, 100)                   
+              } else {                
+                entry.target.removeAttribute('src')                              
+              }                            
+            });
+          },
+          {
+            threshold: .01
+          }
+        );
+      
+        document.querySelectorAll('.external-video iframe').forEach(video => mediaObserver.observe(video))                                                    
+      </script>        
+    {%- else -%}
+      <div class="product__media-item">
+        {%- case product.featured_media.media_type -%}
+          {%- when 'external_video' -%}
+            {%- assign video_class = 'js-' | append: product.featured_media.host -%}
+            {%- if product.featured_media.host == 'youtube' -%}
+              {{ product.featured_media | external_video_url: autoplay: true, loop: loop, playlist: product.featured_media.external_id | external_video_tag: class: video_class, id: product.featured_media.external_id }}
+            {%- else -%}
+              {{ product.featured_media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, id: product.featured_media.external_id }}
+            {%- endif -%}                                        
+          {%- when 'video' -%}
+            {{ product.featured_media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: 'none', title: product.featured_media.alt }}
+          {%- when 'model' -%}
+            {{ product.featured_media | media_tag: image_size: "1440x", toggleable: true }}
+          {%- when 'image' -%}
+            {%- render 'responsive-img', image: product.featured_media, imageWidth: '1440', lazy_load: false -%}                        
+        {%- endcase -%}                
+      </div>
+    {%- endif -%}        
+  </div>
+  
+  <div class="product__info-container container flex--one-half{% if section.settings.enable_sticky_info and section.settings.gallery_layout == 'stacked' %} product-item--sticky{% endif %}">    
+    <div id="ProductInfo-{{ section.id }}" class="product__info container">
+      {%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}        
+        {%- when 'text' -%}
+          <p class="product__text{% if block.settings.uppercase %} text-uppercase{% endif %}" {{ block.shopify_attributes }}>
+            {{- block.settings.text -}}
+          </p>
+        {%- when 'title' -%}
+          <h1 {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>            
+        {%- when 'price' -%}
+          <div {{ block.shopify_attributes }}>
+            {%- render 'price', product: product, section_id: section.id, show_badges: true, unit_price: true -%}
+          </div>
+          {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
+            <div class="product__tax">
+              {%- if shop.taxes_included -%}
+                {{ 'products.product.include_taxes' | t }}
+              {%- endif -%}
+              {%- if shop.shipping_policy.body != blank -%}
+                {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <div {{ block.shopify_attributes }}>
+            {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+            {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              {{ form | payment_terms }}
+            {%- endform -%}
+          </div>
+        {%- when 'description' -%}
+          {%- if product.description != blank -%}
+            <div class="product__description">
+              {{ product.description }}
+            </div>
+          {%- endif -%}
+        {% comment %} Needs dev {% endcomment %}
+        {%- when 'custom_liquid' -%}
+          <div {{ block.shopify_attributes }}>
+            {{ block.settings.custom_liquid }}
+          </div>        
+        {%- when 'collapsible_tab' -%}          
+					{%- liquid 
+						assign heading = block.settings.heading | downcase
+						assign content = nil
+					  if heading  == "description" and product.description != blank
+							assign content = product.description
+						elsif heading == "ingredients" and product.metafields.product.ingredients != blank
+							assign content = product.metafields.product.ingredients
+						elsif heading == "how-to" and product.metafields.prod.howto != blank
+							assign content = product.metafields.prod.howto
+						else
+							assign content = block.settings.content
+						endif 
+					-%}
+					{%- if content != blank-%}
+          <div {{ block.shopify_attributes }}>
+            {%- assign heading = block.settings.heading | default: block.settings.page.title -%}
+            {% render 'collapsible-item', 
+              heading: heading,                            
+              content: content,
+              page_content: block.settings.page.content,              
+            %}
+          </div>          
+					{%- endif -%}
+        {%- when 'tabs' -%}
+          {%- assign tab1_content = block.settings.tab1_content -%}
+          {%- if block.settings.show_product_description -%}
+            {%- assign tab1_content = product.description -%}
+          {%- endif -%}
+          {%- render 'tabs', 
+            tab1: block.settings.tab1,
+            tab1_content: tab1_content,
+            tab2: block.settings.tab2,
+            tab2_content: block.settings.tab2_content,
+            tab3: block.settings.tab3,
+            tab3_content: block.settings.tab3_content
+          -%}        
+        {%- when 'quantity_selector' -%}
+          <div class="product-form__quantity" {{ block.shopify_attributes }}>
+            <div class="quantity-wrapper">
+              <label for="Quantity-{{ section.id }}">
+                {{ 'products.product.quantity.label' | t }}
+              </label><br>
+              <input class="quantity__input"
+                type="number"
+                name="quantity"
+                id="Quantity-{{ section.id }}"
+                min="1"
+                value="1"
+                form="{{ product_form_id }}">
+            </div>            
+          </div>        
+        {%- when 'popup' -%}
+          {%- assign _page = pages[block.settings.popup_page] -%}
+
+          {%- if block.settings.popup_trigger != blank -%}
+            <modal-dialog>
+              <button id="ModalTrigger" class="btn btn--unstyled link-styled">{{ block.settings.popup_trigger }}</button>
+              <div class="modal flex aic jcc">
+                <div class="overlay"></div>
+                <dialog class="modal__container">
+                  <button id="ModalClose" class="modal__close btn btn--unstyled content--floating">
+                    {% render 'icon', icon: 'close' %}
+                  </button>
+                                
+                  <h2 class="text-center">{{ _page.title }}</h2>
+                  <div class="rte">{{ _page.content }}</div>
+                </dialog>        
+              </div>        
+            </modal-dialog>
+          {%- endif -%}        
+        {%- when 'share' -%}          
+          {% render 'sharing-buttons', section_id: section.id, share_label: block.settings.share_label %}          
+        {%- when 'variant_picker' -%}
+          {% render 'variant-picker', product: product, variant_picker: block.settings.picker_type, single_product: true %}
+        {%- when 'buy_buttons' -%}
+          <div class="product-form{% if block.settings.show_dynamic_checkout %} product-form--dynamic-checkout{% endif %}" {{ block.shopify_attributes }}>                      
+            <product-form>
+              <div class="product-form__error-message-wrapper" role="alert" hidden>
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-error" viewBox="0 0 13 13">
+                  <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                  <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                  <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                  <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+                </svg>
+                <span class="product-form__error-message"></span>
+              </div>
+
+              {%- form 'product', product, id: product_form_id, class: 'form single-product--form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
+                <div class="product-form__buttons">
+                  <button
+                    type="submit"
+                    name="add"
+                    id="AddToCartButton"
+                    class="product-form__submit btn btn--primary content--full-width {{ product.selling_plan_groups }}"
+                    {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+                  >
+                      <span>
+                        {%- if product.selected_or_first_available_variant.available -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                      <div class="loading-overlay__spinner" hidden>
+                        <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </div>
+                  </button>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    {{ form | payment_button }}
+                  {%- endif -%}
+                </div>
+              {%- endform -%}
+            </product-form>                          
+          </div>
+          
+        {%- when 'rating' -%}
+          {%- if product.metafields.reviews.rating.value != blank -%}
+            {% render 'rating', product: product %}
+          {%- endif -%}                    
+        {%- when 'pickup' -%} 
+          <div class="pickup-availability-wrapper no-js-hidden">            
+            {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true -%}          
+            <pickup-availability
+              {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %} available{% endif %}
+              data-root-url="{{ routes.root_url }}"
+              data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+              data-has-only-default-variant="{{ product.has_only_default_variant }}"
+            >
+              <div class="loading-overlay__spinner">
+                <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+              <template>
+                <pickup-availability-preview>                  
+                  <div class="pickup-availability__info">
+                    <p>{{ 'products.product.pickup_availability.unavailable' | t }}</p>
+                    <button id="pickupAvailabilityTrigger" class="btn btn--unstyled link-styled">
+                      {{ 'products.product.pickup_availability.refresh' | t }}
+                    </button>
+                  </div>
+                </pickup-availability-preview>
+              </template>
+            </pickup-availability>
+
+            <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+          </div>                                
+        {%- when 'complimentary_products' -%}
+          {%- if block.settings.product1 != blank or block.settings.product2 != blank or block.settings.product3 != blank -%}
+            {{ 'product-card.css' | asset_url | stylesheet_tag }}
+            {{ 'variants.css' | asset_url | stylesheet_tag }}
+            {{ 'complimantary-products.css' | asset_url | stylesheet_tag }}
+            <div class="complimentary-products">
+              <h2 class="text-center">{{ block.settings.heading }}</h2>
+              <div class="flex jcc flex--gap" style="--flex-gap: 1rem">
+                {%- if block.settings.product1 != blank -%}                
+                  {% render 'product-card', product: block.settings.product1, section_id: section.id, card_layout_floating: false, variant_picker: 'dropdown' %}
+                {%- endif -%}
+                {%- if block.settings.product2 != blank -%}
+                  {% render 'product-card', product: block.settings.product2, section_id: section.id, card_layout_floating: false, variant_picker: 'dropdown' %}
+                {%- endif -%}
+                {%- if block.settings.product3 != blank -%}
+                  {% render 'product-card', product: block.settings.product3, section_id: section.id, card_layout_floating: false, variant_picker: 'dropdown' %}
+                {%- endif -%}
+              </div>            
+            </div>
+            
+            {%- unless settings.card_enable_quick_add == 'none' -%}
+              <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+            {%- endunless -%}  
+          {%- endif -%}          
+        {%- endcase -%}
+      {%- endfor -%}      
+
+			{%- if product.metafields['prod']['about_the_collection'] != blank -%}
+				<div {{ block.shopify_attributes }}>
+					{%- assign heading = block.settings.heading | default: block.settings.page.title -%}
+					{% render 'collapsible-item', 
+						heading: "ABOUT THE COLLECTION",                            
+						content: product.metafields['prod']['about_the_collection']              
+					%}
+				</div>          
+			{%- endif -%}
+			
+    </div>
+  </div>
+
+  {%- if section.settings.sticky_atc -%}
+    <div class="sticky-atc">
+      <button class="btn btn--primary">{{ 'products.product.sticky_atc' | t }}</button>
+    </div>  
+  {%- endif -%}  
+
+  {%- assign first_3d_model = product.media | where: "media_type", "model" | first -%}
+  {%- if first_3d_model -%}
+    
+  {%- endif -%}
+
+  {%- if product.media.size > 0 -%}    
+  {%- endif -%}
+
+  {%- if first_3d_model -%}
+    
+  {%- endif -%}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function isIE() {
+        const ua = window.navigator.userAgent;
+        const msie = ua.indexOf('MSIE ');
+        const trident = ua.indexOf('Trident/');
+
+        return (msie > 0 || trident > 0);
+      }
+
+      if (!isIE()) return;
+      const hiddenInput = document.querySelector('#{{ product_form_id }} input[name="id"]');
+      const noScriptInputWrapper = document.createElement('div');
+      const variantSwitcher = document.querySelector('variant-radios[data-section="{{ section.id }}"]') || document.querySelector('variant-selects[data-section="{{ section.id }}"]');
+      noScriptInputWrapper.innerHTML = document.querySelector('.product-form__noscript-wrapper-{{ section.id }}').textContent;
+      variantSwitcher.outerHTML = noScriptInputWrapper.outerHTML;
+
+      document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function(event) {
+        hiddenInput.value = event.currentTarget.value;
+      });
+    });
+  </script>
+
+  {%- liquid
+    if product.selected_or_first_available_variant.featured_media
+      assign seo_media = product.selected_or_first_available_variant.featured_media
+    else
+      assign seo_media = product.featured_media
+    endif
+  -%}
+
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": {{ request.origin | append: product.url | json }},
+      {% if seo_media -%}
+        "image": [
+          {{ seo_media | image_url: width: seo_media.preview_image.width | prepend: "https:" | json }}
+        ],
+      {%- endif %}
+      "description": {{ product.description | strip_html | json }},
+      {% if product.selected_or_first_available_variant.sku != blank -%}
+        "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      {%- endif %}
+      "brand": {
+        "@type": "Brand",
+        "name": {{ product.vendor | json }}
+      },
+      "offers": [
+        {%- for variant in product.variants -%}
+          {
+            "@type" : "Offer",
+            {%- if variant.sku != blank -%}
+              "sku": {{ variant.sku | json }},
+            {%- endif -%}
+            {%- if variant.barcode.size == 12 -%}
+              "gtin12": {{ variant.barcode }},
+            {%- endif -%}
+            {%- if variant.barcode.size == 13 -%}
+              "gtin13": {{ variant.barcode }},
+            {%- endif -%}
+            {%- if variant.barcode.size == 14 -%}
+              "gtin14": {{ variant.barcode }},
+            {%- endif -%}
+            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "price" : {{ variant.price | divided_by: 100.00 | json }},
+            "priceCurrency" : {{ cart.currency.iso_code | json }},
+            "url" : {{ request.origin | append: variant.url | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</section>
+
+{% javascript %}    
+  const atcObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {      
+        if(entry.isIntersecting){
+          entry.target.closest('.product-wrapper').querySelector('.sticky-atc').classList.remove('active');
+        } else {
+          entry.target.closest('.product-wrapper').querySelector('.sticky-atc').classList.add('active');
+        }
+      });
+    },
+    {
+      threshold: 0.25
+    }
+  );
+  
+  atcObserver.observe(document.querySelector('#AddToCartButton'));  
+  document.querySelector('.sticky-atc').addEventListener('click', () => {
+    document.querySelector('.product-form').scrollIntoView({behavior: "smooth", block: "end", inline: "nearest"});
+  })  
+{% endjavascript %}
+
+
+<script>
+	const slideArray = [
+{%- for media in product.media -%}
+{
+	alt: `{{media.alt}}`,
+	mediaType: '{{media.media_type}}',
+	mediaHost: '{{ media.host }}',
+	media: `
+{%- liquid                              
+	assign preload_video = 'none'
+	assign lazy_load = true
+-%}
+{%- case media.media_type -%}
+	{%- when 'external_video' -%}
+		{%- assign video_class = 'js-' | append: media.host -%}
+		{%- if media.host == 'youtube' -%}
+			{{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+		{%- else -%}
+			{{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+		{%- endif -%}                                        
+	{%- when 'video' -%}
+		{{ media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: preload_video, title: media.alt }}
+	{%- when 'model' -%}
+		{{ media | media_tag: image_size: "1440x", toggleable: true }}
+	{%- when 'image' -%}
+		{%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
+{%- endcase -%}`,               
+thumbMedia: `{%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
+	{%- if media.media_type == 'external_video' or media.media_type == 'video' -%}<span class="video-icon">{% render 'icon', icon: 'play' %}</span>{%- endif -%}`
+},
+{%- endfor -%}
+];
+
+const mediaRatio = '{{ 1 | divided_by: product.featured_media.aspect_ratio | times: 100 }}%';
+
+function initSlides(variantTitle, variantTitle) {
+	let mainSlidesHtml = '';
+	slidesArray.forEach( (el, i) => {
+		if(el.alt == variantTitle) {
+			let videoClass = ''
+			if(el.mediaType == 'video'){
+				videoClass = 'media-video'
+				else if (el.mediaType == 'external_video'){
+					videoClass = `media-video external-video external-video--${el.mediaHost} external-video__cover`
+				}
+			}
+			mainSlidesHtml += `<li data-media-position="${i}" class="splide__slide product__media-item media-ratio ${videoClass} style="--media-ratio:${mediaRatio}" >`
+			mainSlidesHtml += el.media;
+			mainSlidesHtml += `</li>`;
+
+			thumbSlidesHtml += `<li class="splide__slide >`
+			thumbSlidesHtml += el.thumbMedia;
+			thumbSlidesHtml += `</li>`
+		}
+	})	
+
+	document.getElementById('main-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${mainSlidesHtml}</ul></div>`
+	document.getElementById('thumbnail-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${thumbSlidesHtml}</ul></div>`
+}
+
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "class": "section has-image",
+  "blocks": [
+    {
+      "type": "@app"
+    },    
+    {
+      "type": "text",
+      "name": "t:sections.main-product.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Text block",
+          "label": "t:sections.main-product.blocks.text.settings.text.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "uppercase",
+          "label": "Enable uppercase",
+          "default": true
+        }        
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main-product.blocks.price.name",
+      "limit": 1
+    },
+    {
+      "type": "quantity_selector",
+      "name": "t:sections.main-product.blocks.quantity_selector.name",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main-product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__1.label"
+            },
+            {
+              "value": "radios",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__2.label"
+            }
+          ],
+          "default": "radios",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-product.blocks.share.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "share_label",
+          "label": "t:sections.main-product.blocks.share.settings.text.label",
+          "default": "Share"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.share.settings.featured_image_info.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.share.settings.title_info.content"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.main-product.blocks.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.main-product.blocks.custom_liquid.settings.custom_liquid.label",
+          "info": "t:sections.main-product.blocks.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main-product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Collapsible row",
+          "info": "t:sections.main-product.blocks.collapsible_tab.settings.heading.info",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.heading.label"
+        },        
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.content.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
+        }
+      ]
+    },
+    {
+      "type": "tabs",
+      "name": "Tabs",
+      "limit": 1,
+      "settings": [        
+        {
+          "type": "text",
+          "id": "tab1",
+          "label": "Tab heading",
+          "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_description",
+          "label": "Enable product description",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "tab1_content",
+          "label": "Custom description"
+        },
+        {
+          "type": "text",
+          "id": "tab2",
+          "label": "Tab heading",
+          "default": "Details"
+        },
+        {
+          "type": "richtext",
+          "id": "tab2_content",
+          "label": "Details"
+        },
+        {
+          "type": "text",
+          "id": "tab3",
+          "label": "Tab heading",
+          "default": "Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "tab3_content",
+          "label": "Shipping"
+        }
+      ]
+    },    
+    {
+      "type": "complimentary_products",
+      "name": "Complimentary products",
+      "limit": 1,
+      "settings": [        
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Complete the look"          
+        },
+        {
+          "type": "paragraph",
+          "content": "Assign product specific recommendations by creating shopify metafileds"
+        },
+        {
+          "type": "product",
+          "id": "product1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product3",
+          "label": "Product 3"
+        }
+      ]
+    },
+    {
+      "type": "pickup",
+      "name": "Pickup",
+      "limit": 1
+    },
+    {
+      "type": "popup",
+      "name": "Popup modal",
+      "settings": [        
+        {
+          "type": "text",
+          "id": "popup_trigger",
+          "default": "Popup trigger",
+          "label": "Popup trigger"
+        },
+        {
+          "type": "page",
+          "id": "popup_page",
+          "label": "Popup page"
+        }
+      ]
+    },    
+    {
+      "type": "rating",
+      "name": "t:sections.main-product.blocks.rating.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "narrow_width",
+      "label": "t:sections.all.narrow_width.section_narrow_width",
+      "default": false,
+      "info": "Applies to Thumbnail Carousel layout option"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "t:sections.main-product.settings.enable_sticky_info.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_breadcrumbs",
+      "default": true,
+      "label": "Enable breadcrumbs"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.settings.header.content",
+      "info": "t:sections.main-product.settings.header.info"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:sections.main-product.settings.gallery_layout.options__1.label"
+        },        
+        {
+          "value": "thumbnail_slider",
+          "label": "t:sections.main-product.settings.gallery_layout.options__3.label"
+        }
+      ],
+      "default": "stacked",
+      "label": "t:sections.main-product.settings.gallery_layout.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_autoplay",
+      "default": true,
+      "label": "Loop video"
+    },    
+    {
+      "type": "header",
+      "content": "Desktop Layout Stacked Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": true,
+      "label": "Enable background (optional)"
+    },
+    {
+      "type": "text",
+      "id": "bg_image_position",
+      "label": "Select image position from gallery",
+      "default": "2"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_custom",
+      "label": "Custom BG image"
+    },    
+    {
+      "type": "header",
+      "content": "Sticky ATC"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_atc",
+      "label": "Enable sticky add to cart",
+      "default": true,
+      "info": "Mobile only"
+    }    
+  ]
+}
+{% endschema %}

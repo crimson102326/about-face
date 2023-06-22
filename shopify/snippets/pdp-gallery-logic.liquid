@@ -1,0 +1,187 @@
+<script type="text/javascript">
+
+	const slideArray = [
+{%- for media in product.media -%}
+{	alt: `{{media.alt}}`, mediaType: '{{media.media_type}}',	mediaHost: '{{ media.host }}', media: `
+{%- liquid                              
+	assign preload_video = 'none'
+	assign lazy_load = true
+-%}
+{%- case media.media_type -%}
+	{%- when 'external_video' -%}
+		{%- assign video_class = 'js-' | append: media.host -%}
+		{%- if media.host == 'youtube' -%}
+			{{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+		{%- else -%}
+			{{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy", id: media.external_id }}
+		{%- endif -%}                                        
+	{%- when 'video' -%}
+		{{ media | media_tag: image_size: "1440x", autoplay: true, loop: true, controls: true, preload: preload_video, title: media.alt }}
+	{%- when 'model' -%}
+		{{ media | media_tag: image_size: "1440x", toggleable: true }}
+	{%- when 'image' -%}
+		{%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
+{%- endcase -%}`, thumbMedia: `{%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
+	{%- if media.media_type == 'external_video' or media.media_type == 'video' -%}<span class="video-icon">{% render 'icon', icon: 'play' %}</span>{%- endif -%}` },
+{%- endfor -%}
+];
+
+				const mediaRatio = '{{ 1 | divided_by: product.featured_media.aspect_ratio | times: 100 }}%';
+
+				function initSlides(variantTitle) {
+					//console.log('init slides----------')
+					//console.log(variantTitle)
+
+					document.getElementById('main-carousel').innerHTML = '';
+					document.getElementById('thumbnail-carousel').innerHTML = '';
+					let mainSlidesHtml = '';
+					let thumbSlidesHtml = '';
+					let count = 0;
+
+					slideArray.forEach( (el, i) => {
+						if(el.alt.toLowerCase() == variantTitle.toLowerCase() || variantTitle == "all variants") {
+							count++;
+							let videoClass = ''
+							if(el.mediaType == 'video'){
+								videoClass = 'media-video'
+							} else if (el.mediaType == 'external_video'){
+								videoClass = `media-video external-video external-video--${el.mediaHost} external-video__cover`
+							}
+
+							mainSlidesHtml += `<li data-media-position="${count}" class="splide__slide product__media-item media-ratio ${videoClass}" style="--media-ratio:${mediaRatio}" >`
+							mainSlidesHtml += el.media;
+							mainSlidesHtml += `</li>`;
+
+							thumbSlidesHtml += `<li class="splide__slide >`
+							thumbSlidesHtml += el.thumbMedia;
+							thumbSlidesHtml += `</li>`
+						}
+					})	
+					//console.log(mainSlidesHtml)
+					document.getElementById('main-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${mainSlidesHtml}</ul></div>`
+					document.getElementById('thumbnail-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${thumbSlidesHtml}</ul></div>`
+				}
+				{% if product.options contains 'color' or product.options contains 'Color' %}
+					//console.log('init slides {{product.selected_variant.title}} <<')
+					//console.log('init slides {{product.selected_or_first_available_variant.title}} <<')
+					initSlides('{{product.selected_or_first_available_variant.title}}');
+				{% else %}
+					//console.log('init slides all')
+					initSlides('all variants');
+				{% endif %}
+
+				var main;
+				{%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
+				var thumbnails;
+				{%- endif -%}
+        document.addEventListener( 'DOMContentLoaded', function() {
+          main = new Splide( '#shopify-section-{{ section.id }} .splide', {
+            pagination: true,                  
+            arrows: false,                    
+            type: 'loop',        
+            autoHeight: true,    
+            mediaQuery: 'min',
+            breakpoints: {
+              769: {        
+                pagination: false,      
+                {% if section.settings.gallery_layout == 'stacked' %}          
+                  destroy: true
+                {% endif %}                        
+              }
+            }            
+          });                      
+
+          main.on('pagination:mounted', function( data ){
+            const videos = []
+            document.querySelectorAll('.splide__slide.media-video').forEach(el => {
+              if(!el.classList.contains('splide__slide--clone')){
+                videos.push(el.dataset.mediaPosition)
+              }              
+            })            
+            
+            data.items.forEach( function ( item, index ) {
+              videos.forEach(el => {                
+                if(el == (index + 1)) {
+                  item.button.classList.add('video');
+                }                
+              })                            
+            });
+          });          
+
+          {%- if section.settings.gallery_layout == 'thumbnail_slider' -%}
+            thumbnails = new Splide( '#thumbnail-carousel', {              
+              perPage     : 3,               
+              gap         : 16,              
+              type        : 'loop',
+              pagination  : false,
+              isNavigation: true,              
+              mediaQuery  : 'min',              
+              breakpoints : {
+                1025: {
+                  direction : 'ttb',
+                  height    : '408px',    
+                  gap       : 24,                  
+                  fixedWidth  : 90,
+                  fixedHeight : 120, 
+                }
+              }
+            });
+
+            main.sync(thumbnails);            
+            main.mount();
+            thumbnails.mount();
+          {%- else -%}
+            main.mount();                                    
+          {%- endif -%}
+
+					if(document.getElementsByClassName('color')[0]){
+						Array.from(document.getElementsByClassName('color')[0].getElementsByClassName('swatch')).forEach(el => {
+							el.addEventListener('click', e => {
+								//console.log('el.dataset.value')
+								//console.log(el.dataset.value)
+								{% if section.settings.gallery_layout == 'thumbnail_slider' %}
+								thumbnails.destroy(true);                                    
+								{% endif %}
+								main.destroy(true);                                    
+								initSlides(el.dataset.value)
+								{% if section.settings.gallery_layout == 'thumbnail_slider' %}
+								main.sync(thumbnails);            
+								{% endif %}
+								main.mount();                                    
+								{% if section.settings.gallery_layout == 'thumbnail_slider' %}
+								thumbnails.mount();
+								{% endif %}
+							})
+						})                   
+					}
+					//open first accordion
+					document.getElementsByClassName('product__info-container')[0].getElementsByClassName('collapsible-item')[0].getElementsByTagName('summary')[0].click()
+				});                   
+      </script>  
+      
+<script type="text/javascript">                
+	const mediaObserver = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {            
+				entry.target.removeAttribute('src')                                                                        
+				if(entry.isIntersecting){                             
+					setTimeout(() => {                  
+						if(entry.target.classList.contains('js-youtube')){                  
+							entry.target.src = `https://www.youtube.com/embed/${entry.target.id}?autoplay=1&controls=1&enablejsapi=1&loop=&modestbranding=1&origin=https%3A%2F%2Felevated-theme.myshopify.com&playlist=0naJdo9ue4E&playsinline=1&rel=0`                              
+
+						} else {
+							entry.target.src = `https://player.vimeo.com/video/${entry.target.id}?autoplay=1&byline=0&controls=1&loop=&playsinline=1&title=0`
+						}               
+					}, 100)                   
+				} else {                
+					entry.target.removeAttribute('src')                              
+				}                            
+			});
+		},
+		{
+			threshold: .01
+		}
+	);
+
+	document.querySelectorAll('.external-video iframe').forEach(video => mediaObserver.observe(video))                                                    
+</script>        

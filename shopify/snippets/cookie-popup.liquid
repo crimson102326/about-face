@@ -1,0 +1,17 @@
+<dialog class="cookies-popup" data-cookies="{{ settings.cookie_duration }}">
+  {%- if settings.cookies_heading != blank -%}
+    <h2 class="cookie-title">{{ settings.cookies_heading }}</h2>
+  {%- endif -%}
+
+  <div>{{ settings.cookies_content }}</div>    
+
+  <button
+    id="cookiesTrigger"
+    class="btn btn--unstyled btn--link link-styled"
+    type="button" 
+    aria-label="{{ 'accessibility.close' | t }}">    
+    OK, GOT IT!
+  </button>      
+</dialog>          
+
+<script src="{{ 'cookies-popup.js' | asset_url }}" defer="defer"></script>

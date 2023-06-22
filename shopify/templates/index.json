@@ -1,13 +1,67 @@
 {
   "sections": {
+    "847e0623-46fd-4ad5-a6d2-f2038bec2582": {
+      "type": "image-banner",
+      "blocks": {
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h0",
+            "collection": ""
+          }
+        },
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
+          }
+        },
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-2": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-0",
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-1",
+        "template--15917815627916__847e0623-46fd-4ad5-a6d2-f2038bec2582-1679581097efe6ba28-2"
+      ],
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/assets_b297f248014240fd84bd869f04f93154_b2d4f93bff7b416e8aa1a3b06ed10bf3.webp",
+        "image_mobile": "shopify:\/\/shop_images\/AntiPopHome_Page-Banner-Mobile.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "shopify:\/\/collections\/drop-019-anti-pop-art",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": false
+      }
+    },
     "slideshow": {
       "type": "slideshow",
+      "disabled": true,
       "blocks": {
         "1663013886963a0789-1": {
           "type": "slide",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Background_image.png",
-            "image_mobile": "shopify:\/\/shop_images\/Background_image_10da0e80-2784-4db9-91bc-6258ff32d3c9.png",
+            "image": "shopify:\/\/shop_images\/TheMinis_HomePage_Banner_DESKTOP.gif",
+            "image_mobile": "shopify:\/\/shop_images\/TheMinis_HomePage_Banner_Mobile.gif",
             "image_focal": "middle",
             "image_overlay_opacity": 0,
             "image_banner_url": "",
@@ -15,7 +69,6 @@
             "full_width": true,
             "content_position": "aie jcc",
             "text_alignment": "center",
-            "show_text_box": true,
             "color_schema": "color-schema-gradient",
             "subheading": "",
             "subheading_size": "h6",
@@ -33,8 +86,6 @@
         "1663013886963a0789-0": {
           "type": "slide",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Background_image_b03af799-7e7e-43fe-bdaa-8f07fe347fef.png",
-            "image_mobile": "shopify:\/\/shop_images\/NSF_Novt21-2695_1_e76d35ba-5c89-4b08-aca6-c4ceb897e899.png",
             "image_focal": "middle",
             "image_overlay_opacity": 0,
             "image_banner_url": "",
@@ -42,7 +93,6 @@
             "full_width": false,
             "content_position": "aic jcc",
             "text_alignment": "center",
-            "show_text_box": true,
             "color_schema": "color-schema-inverse",
             "subheading": "",
             "subheading_size": "h6",
@@ -70,61 +120,63 @@
         "slider_pagination": "dots",
         "auto_rotate": false,
         "change_slides_speed": 5,
+        "slider_animation": "fade",
         "accessibility_info": "Slideshow about our brand",
         "enable_lazy": false
       }
     },
     "multicolumn": {
       "type": "multicolumn",
+      "disabled": true,
       "blocks": {
         "template--15994339918023__85edf220-8e81-4e94-89e7-81672226cd1b-1665781079cbf8faef-0": {
           "type": "column",
           "settings": {
-            "image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_0c8d8fab-7043-4158-b142-7ad96fd5bcdc.png",
             "heading": "Image banner",
+            "collection": "",
             "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "\/",
             "button_style": "btn--link",
-            "gradient": true
+            "color_schema": "color-schema-gradient"
           }
         },
         "template--15994339918023__85edf220-8e81-4e94-89e7-81672226cd1b-1665781079cbf8faef-1": {
           "type": "column",
           "settings": {
-            "image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_0c8d8fab-7043-4158-b142-7ad96fd5bcdc.png",
             "heading": "Image banner",
+            "collection": "",
             "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "\/",
             "button_style": "btn--link",
-            "gradient": true
+            "color_schema": "color-schema-gradient"
           }
         },
         "8dd94729-386c-4592-9ea0-b52b5e04f4f8": {
           "type": "column",
           "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_0c8d8fab-7043-4158-b142-7ad96fd5bcdc.png",
             "heading": "Image banner",
+            "collection": "",
             "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "",
             "button_style": "btn--primary",
-            "gradient": true
+            "color_schema": "color-schema-gradient"
           }
         },
         "c63d17db-5089-40ac-bd20-6f967625a75c": {
           "type": "column",
           "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_0c8d8fab-7043-4158-b142-7ad96fd5bcdc.png",
             "heading": "Image banner",
+            "collection": "",
             "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "",
             "button_style": "btn--primary",
-            "gradient": false
+            "color_schema": "color-schema-gradient"
           }
         }
       },
@@ -138,7 +190,7 @@
         "heading": "Heading",
         "heading_size": "h2",
         "heading_alignment": "center",
-        "bg_image": "shopify:\/\/shop_images\/new_arrivals_2be1e042-5fb2-45fa-8fb6-cf3b901e857b_1.png",
+        "bg_color": "",
         "button_label_1": "Button label",
         "button_link_1": "\/",
         "button_style": "btn--primary",
@@ -149,123 +201,30 @@
         "mobile_layout": "scroll"
       }
     },
-    "testimonials": {
-      "type": "testimonials",
-      "blocks": {
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-0": {
-          "type": "testimonial",
-          "settings": {
-            "subheading": "subheading",
-            "subheading_size": "h6",
-            "heading": "",
-            "heading_size": "h2",
-            "text": "<p>Man bun letterpress bicycle rights pabst, whatever selfies hashtag air plant intelligentsia hexagon succulents green juice. Selfies bitters tilde migas pickled vegan live-edge drinking vinegar viral pork belly. Freegan irony green juice copper mug chia disrupt. Pitchfork four loko readymade shabby chic live-edge pug green juice health goth messenger bag.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary"
-          }
-        },
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-1": {
-          "type": "testimonial",
-          "settings": {
-            "subheading": "Subheading",
-            "subheading_size": "h6",
-            "heading": "",
-            "heading_size": "h2",
-            "text": "<p>Man bun letterpress bicycle rights pabst, whatever selfies hashtag air plant intelligentsia hexagon succulents green juice. Selfies bitters tilde migas pickled vegan live-edge drinking vinegar viral pork belly. Freegan irony green juice copper mug chia disrupt. Pitchfork four loko readymade shabby chic live-edge pug green juice health goth messenger bag.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary"
-          }
-        },
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-2": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "subheading": "Subheading",
-            "subheading_size": "h6",
-            "heading": "",
-            "heading_size": "h2",
-            "text": "<p>Man bun letterpress bicycle rights pabst, whatever selfies hashtag air plant intelligentsia hexagon succulents green juice. Selfies bitters tilde migas pickled vegan live-edge drinking vinegar viral pork belly. Freegan irony green juice copper mug chia disrupt. Pitchfork four loko readymade shabby chic live-edge pug green juice health goth messenger bag.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-0",
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-1",
-        "template--16062633705671__d8d54a66-578c-43bd-a4df-68aa30b1f5e6-166586235791bd3aa4-2"
-      ],
-      "settings": {
-        "layout": "slider",
-        "slider_pagination": "dots",
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "accessibility_info": "Slideshow about our brand",
-        "color_schema": "color-schema-1",
-        "text_alignment": "center",
-        "padding_top": 50,
-        "padding_bottom": 50
-      }
-    },
-    "image-with-text": {
-      "type": "image-with-text",
-      "blocks": {
-        "16627647744595d6bf-0": {
-          "type": "image",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/Image.png",
-            "image_height": "auto",
-            "image_focal": "middle",
-            "secondary_image": "shopify:\/\/shop_images\/WOMENS---TEES_8cc6c672-24f7-477a-a826-73bff221f33e_1.png"
-          }
-        },
-        "fd9d576c-d769-4fc4-a238-e0f17fa5915e": {
-          "type": "text",
-          "settings": {
-            "subheading": "",
-            "subheading_size": "h4",
-            "heading": "Image banner",
-            "heading_size": "h1",
-            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>",
-            "button_label_1": "Button label",
-            "button_link_1": "\/",
-            "button_style": "btn--link",
-            "color_schema": "color-schema-8",
-            "text_alignment": "left"
-          }
-        }
-      },
-      "block_order": [
-        "16627647744595d6bf-0",
-        "fd9d576c-d769-4fc4-a238-e0f17fa5915e"
-      ],
-      "settings": {
-        "bg_image": "shopify:\/\/shop_images\/AdobeStock_136730966_1.png",
-        "full_width": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "featured-collection": {
       "type": "featured-collection",
       "blocks": {
+        "0fc4a2c0-ef15-4d40-a001-9d1ac79ab337": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "SHOP THE ANTI-POP ART DROP",
+            "subheading_size": "h6"
+          }
+        },
         "c7197a6b-db4b-4652-b018-bed92e1bc33c": {
           "type": "heading",
+          "disabled": true,
           "settings": {
-            "heading": "Image banner",
+            "heading": "Best Sellers",
             "heading_size": "h0",
-            "heading_alignment": "center"
+            "heading_alignment": "left"
           }
         },
         "d04123cb-7fc7-4b94-9737-c85f42d094cf": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "layout": "1",
-            "image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_4077a3c5-3ba3-431e-b734-96aa71848cc9.png",
-            "image_mobile": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2.png",
             "content_position": "aie jcs",
             "text_alignment": "center",
             "color_schema": "color-schema-gradient",
@@ -282,71 +241,34 @@
         "346c9087-030d-4555-9a71-ad5f76c1a186": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Button label",
-            "button_link_1": "\/",
-            "button_style": "btn--primary"
+            "button_label_1": "SHOP ALL",
+            "button_style": "btn--link link-styled"
           }
         }
       },
       "block_order": [
+        "0fc4a2c0-ef15-4d40-a001-9d1ac79ab337",
         "c7197a6b-db4b-4652-b018-bed92e1bc33c",
         "d04123cb-7fc7-4b94-9737-c85f42d094cf",
         "346c9087-030d-4555-9a71-ad5f76c1a186"
       ],
       "settings": {
-        "collection": "collection1",
-        "products_to_show": 12,
-        "columns_desktop": 4,
+        "collection": "drop-019-anti-pop-art",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "layout": "slider",
+        "button_position": true,
+        "slider_option": "slider_all",
+        "slider_navigation": true,
+        "slider_pagination": true,
         "card_layout": "stacked",
-        "enable_mobile_slider": true,
         "padding_top": 24,
         "padding_bottom": 24
       }
     },
-    "video": {
-      "type": "video",
-      "blocks": {
-        "166440743152e4485e-0": {
-          "type": "heading",
-          "settings": {
-            "heading": "Image banner",
-            "heading_size": "h0",
-            "collection": ""
-          }
-        },
-        "166440743152e4485e-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Give customers details about the banner image(s) or content on the template.<\/p>"
-          }
-        },
-        "166440743152e4485e-2": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "166440743152e4485e-0",
-        "166440743152e4485e-1",
-        "166440743152e4485e-2"
-      ],
-      "settings": {
-        "narrow_width": false,
-        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-        "video_preview": true,
-        "image_height": "auto",
-        "content_position": "aie jcs",
-        "text_alignment": "center",
-        "color_schema": "color-schema-gradient",
-        "show_text_box": false
-      }
-    },
     "shop-the-look": {
       "type": "shop-the-look",
+      "disabled": true,
       "blocks": {
         "176e4c13-b937-44e6-aa06-112fb6a9b552": {
           "type": "product",
@@ -373,8 +295,6 @@
         "5e72a032-b182-4947-a936-6d77c5db9f5d"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/Background_image_b03af799-7e7e-43fe-bdaa-8f07fe347fef.png",
-        "image_mobile": "shopify:\/\/shop_images\/NSF_Novt21-2695_1_e76d35ba-5c89-4b08-aca6-c4ceb897e899.png",
         "image_height": "auto",
         "image_focal": "middle",
         "subheading": "subheading",
@@ -388,37 +308,13 @@
         "content_position": "aic jcc",
         "text_alignment": "center",
         "color_schema": "color-schema-gradient",
-        "bg_color": "#3d4e37",
-        "image_inner": "shopify:\/\/shop_images\/NSF_Novt21-2695_1.png",
+        "color_schema_inner": "color-schema-1",
         "card_layout": "floating"
-      }
-    },
-    "featured-blog": {
-      "type": "featured-blog",
-      "settings": {
-        "heading": "Blog posts",
-        "heading_size": "h2",
-        "heading_alignment": "center",
-        "bg_image": "shopify:\/\/shop_images\/new_arrivals_2be1e042-5fb2-45fa-8fb6-cf3b901e857b_1.png",
-        "show_view_all": true,
-        "button_style": "btn--primary",
-        "blog": "news",
-        "post_limit": 1,
-        "padded_layout": true,
-        "alt_layout": false,
-        "show_image": true,
-        "hero_image": "shopify:\/\/shop_images\/COLLECTION_-_BEST_SELLERS_2_36faef3b-8822-42a8-9449-d8dfc196c6fc.png",
-        "show_date": true,
-        "show_author": true,
-        "show_excerpt": true,
-        "gradient": true,
-        "padding_top": 50,
-        "padding_bottom": 50,
-        "mobile_layout": "scroll"
       }
     },
     "newsletter": {
       "type": "newsletter",
+      "disabled": true,
       "blocks": {
         "ff2d63b5-93da-4b29-b967-f61014a2a514": {
           "type": "heading",
@@ -451,109 +347,123 @@
         "padding_bottom": 48
       }
     },
-    "featured-product": {
-      "type": "featured-product",
-      "blocks": {
-        "1664407434c3905823-0": {
-          "type": "title",
-          "settings": {
-            "heading_size": "h4"
-          }
-        },
-        "1664407434c3905823-1": {
-          "type": "text",
-          "settings": {
-            "text": "Text block",
-            "uppercase": true
-          }
-        },
-        "1664407434c3905823-2": {
-          "type": "price",
-          "settings": {
-          }
-        },
-        "1664407434c3905823-3": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "radios"
-          }
-        },
-        "1664407434c3905823-4": {
-          "type": "quantity_selector",
-          "settings": {
-          }
-        },
-        "1664407434c3905823-5": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": false
-          }
-        },
-        "1664407434c3905823-6": {
-          "type": "tabs",
-          "settings": {
-            "description": true,
-            "tab1": "Description",
-            "tab1_content": "<p>Occupy anim man bun chicharrones. Excepteur hashtag tbh brunch thundercats shaman, laborum taxidermy meditation stumptown chicharrones live-edge hella irony. Stumptown coloring book banh mi sunt next level craft beer cred asymmetrical ramps affogato. Tote bag artisan excepteur viral master cleanse before they sold out photo booth yr readymade shoreditch cillum.<\/p>",
-            "tab2": "Details",
-            "tab2_content": "<p>Occupy anim man bun chicharrones. Excepteur hashtag tbh brunch thundercats shaman, laborum taxidermy meditation stumptown chicharrones live-edge hella irony. Stumptown coloring book banh mi sunt next level craft beer cred asymmetrical ramps affogato. Tote bag artisan excepteur viral master cleanse before they sold out photo booth yr readymade shoreditch cillum.<\/p>",
-            "tab3": "Shipping",
-            "tab3_content": "<p>Occupy anim man bun chicharrones. Excepteur hashtag tbh brunch thundercats shaman, laborum taxidermy meditation stumptown chicharrones live-edge hella irony. Stumptown coloring book banh mi sunt next level craft beer cred asymmetrical ramps affogato. Tote bag artisan excepteur viral master cleanse before they sold out photo booth yr readymade shoreditch cillum.<\/p>"
-          }
-        },
-        "1664407434c3905823-7": {
-          "type": "share",
-          "disabled": true,
-          "settings": {
-            "share_label": "Share"
-          }
-        }
-      },
-      "block_order": [
-        "1664407434c3905823-0",
-        "1664407434c3905823-1",
-        "1664407434c3905823-2",
-        "1664407434c3905823-3",
-        "1664407434c3905823-4",
-        "1664407434c3905823-5",
-        "1664407434c3905823-6",
-        "1664407434c3905823-7"
-      ],
-      "settings": {
-        "product": "amazing-aluminum-bag-collection1",
-        "heading": "Heading",
-        "heading_size": "h2",
-        "heading_alignment": "center",
-        "featured_image": "shopify:\/\/shop_images\/NSF_Novt21-1362_1.png",
-        "bg_image": "shopify:\/\/shop_images\/NSF_Novt21-1407_1.png",
-        "alt_layout": false,
-        "button_style": "btn--primary",
-        "padding_top": 24,
-        "padding_bottom": 28
-      }
-    },
     "51150011-76cd-4c0f-9d36-1810925a84d7": {
       "type": "contact-form",
+      "disabled": true,
       "settings": {
         "heading": "Contact form",
         "heading_size": "h1",
         "heading_alignment": "center",
+        "show_labels": false,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "7700e59d-c208-4052-93cb-90c03bf712f7": {
+      "type": "image-banner",
+      "settings": {
+        "narrow_width": false,
+        "image": "shopify:\/\/shop_images\/Fractal_repack-02-DESKTOP_1.gif",
+        "image_mobile": "shopify:\/\/shop_images\/Fractal_repack-02-MOBILE_1.gif",
+        "image_height": "auto",
+        "image_focal": "middle",
+        "image_overlay_opacity": 0,
+        "image_banner_url": "shopify:\/\/products\/fractal-glitter-eye-paint",
+        "max_width": 75,
+        "full_width": true,
+        "content_position": "aic jcc",
+        "text_alignment": "center",
+        "color_schema": "color-schema-1",
+        "show_text_below": false,
+        "enable_lazy": true
+      }
+    },
+    "5eda7060-342a-4f78-924e-784276223b3d": {
+      "type": "featured-collection",
+      "blocks": {
+        "54c29052-0b61-47c6-99bf-b60254732035": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "SHOP BESTSELLERS",
+            "subheading_size": "h6"
+          }
+        },
+        "00ff0732-d851-45de-8af4-b8c2902606fa": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "SHOP ALL",
+            "button_style": "btn--link link-styled"
+          }
+        }
+      },
+      "block_order": [
+        "54c29052-0b61-47c6-99bf-b60254732035",
+        "00ff0732-d851-45de-8af4-b8c2902606fa"
+      ],
+      "settings": {
+        "collection": "bestsellers",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "layout": "slider",
+        "button_position": true,
+        "slider_option": "slider_all",
+        "slider_navigation": true,
+        "slider_pagination": true,
+        "card_layout": "stacked",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "978bd411-d7f4-460c-ae41-ad3a971307b0": {
+      "type": "dynamic-brand-statement",
+      "settings": {
+        "bg_image_desktop": "shopify:\/\/shop_images\/AF_Brand_Statement_Swatch_Desktop.png",
+        "bg_image_mobile": "shopify:\/\/shop_images\/AF_Brand_Statement_Swatch_Mobile.png",
+        "title": "MULTI–\nDIMENSIONAL\nMAKEUP",
+        "subtitle": "FOR EVERY ONE\nFOR EVERY WHERE\nFOR EVERY WAY",
+        "text": "We are about the undefinable celebration of all forms of self, for when three dimensions aren’t enough."
+      }
+    },
+    "92724f13-12c5-4ebf-b183-20699f3d9687": {
+      "type": "dynamic-instafeed",
+      "blocks": {
+        "6079ffc3-480d-4bf8-b0d3-0a61dbe9244d": {
+          "type": "link",
+          "settings": {
+            "title": "@aboutfacebeauty",
+            "link": "https:\/\/www.instagram.com\/aboutfacebeauty\/"
+          }
+        },
+        "bef2665a-5e98-47aa-a80f-8d0c1dea21a7": {
+          "type": "link",
+          "settings": {
+            "title": "#ABOUTFACEBEAUTY",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "6079ffc3-480d-4bf8-b0d3-0a61dbe9244d",
+        "bef2665a-5e98-47aa-a80f-8d0c1dea21a7"
+      ],
+      "settings": {
+        "title": "MADE FOR THE MANY OF YOU.",
+        "instafeed_code": "<script src=\"\/\/foursixty.com\/media\/scripts\/fs.slider.v2.5.js\" data-feed-id=\"about-face\" data-theme=\"slider_v2_5\" data-connector-filter=\"45117,45118\" data-category-filter=\"Homepage\" data-cell-size=\"25%\"><\/script>\n<style>.fs-has-links::after { padding:5px 7.5px;background-color:#ffffff;color:rgba(0, 0, 0, 0.8);content:\"SHOP IT\"; } .fs-wrapper { height:auto; } .fs-slider_v2_5  .fs-entry-container { height:0 !important;width:25%!important;padding-top:25%!important; } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:Times New Roman, serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-slider-next-button, .fs-slider-prev-button { opacity:1; } .fs-wrapper { margin:auto;width:calc(100% - 120px); } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0, 0, 0, 0.8);margin:0px; } div.fs-entry-date { display:none; } div.fs-entry-title { display:none; } .fs-slider_v2_5 .fs-wrapper div.fs-timeline-entry { margin:1px; } <\/style>",
+        "bg_image": "shopify:\/\/shop_images\/pure-white-background-85a2a7fd.jpg"
       }
     }
   },
   "order": [
+    "847e0623-46fd-4ad5-a6d2-f2038bec2582",
     "slideshow",
     "multicolumn",
-    "testimonials",
-    "image-with-text",
     "featured-collection",
-    "video",
     "shop-the-look",
-    "featured-blog",
     "newsletter",
-    "featured-product",
-    "51150011-76cd-4c0f-9d36-1810925a84d7"
+    "51150011-76cd-4c0f-9d36-1810925a84d7",
+    "7700e59d-c208-4052-93cb-90c03bf712f7",
+    "5eda7060-342a-4f78-924e-784276223b3d",
+    "978bd411-d7f4-460c-ae41-ad3a971307b0",
+    "92724f13-12c5-4ebf-b183-20699f3d9687"
   ]
 }

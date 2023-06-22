@@ -1,49 +1,89 @@
+{{ 'collection.css' | asset_url | stylesheet_tag }}
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'variants.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'recently-viewed.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign card_layout_floating = false
+  if section.settings.card_layout == 'floating'
+    assign card_layout_floating = true 
+  endif
+-%}
 
 {%- style -%}
   #shopify-section-{{ section.id }} .section-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
-    border-top: 1px solid var(--color-border);
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  @media screen and (min-width: 769px) {
+  @media screen and (min-width: 1025px) {
     #shopify-section-{{ section.id }} .section-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
-    }     
+    }
   }
+
+  {% if section.settings.enable_slider %}
+    @media screen and (max-width: 768px) {
+      .section-recently-viewed-products .page-width {
+        padding-right: 0;        
+      }
+    }
+  {% endif %}
 {%- endstyle -%}
 
 
-<recently-viewed-products class="recently-viewed-products" data-url="{{ routes.search_url }}?section_id={{ section.id }}&type=product&q="{% if request.page_type == 'product' %} data-product-id="{{ product.id }}"{% endif %}>
-  {%- if request.page_type == 'search' and search.performed and search.results_count > 0 -%}
-    <div class="section-padding">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="text-center {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}      
-      
-      {%- assign parsed_terms = search.terms | split: ' OR ' -%}
+<recently-viewed-products class="recently-viewed-products page-width" data-url="{{ routes.search_url }}?section_id={{ section.id }}&type=product&q="{% if request.page_type == 'product' %} data-product-id="{{ product.id }}"{% endif %}>    
+  {%- if request.page_type == 'search' and search.performed and search.results_count > 0 -%}            
+    {%- assign parsed_terms = search.terms | split: ' OR ' -%}
 
-      <ul class="collection__grid flex list-unstyled" role="list">
-        {%- for parsed_term in parsed_terms -%}
-          {%- assign id = parsed_term | split: 'id:' | last | times: 1 -%}
-          {%- for product in search.results -%}
-            {%- if product.id == id -%}
-              <li class="grid__item" {{product.id }} - {{id}}>
-                {% render 'product-card', product: product, section_id: section.id, card_layout_floating: card_layout_floating %}
-              </li>
-              {%- break -%}
-            {%- endif -%}
+    <div class="section-padding page-width scroll-animation">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-heading text-center {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}                  
+
+      {%- if section.settings.enable_slider -%}
+        
+    
+        <div class="splide" data-type="{% if section.settings.products_to_show > section.settings.columns_desktop %}loop{% else %}slide{% endif %}" data-pagination="{{ section.settings.slider_pagination }}" data-navigation="{{ section.settings.slider_navigation }}" data-columns-desktop="{{ section.settings.columns_desktop }}">
+          <div class="splide__track">
+            <ul class="splide__list list-unstyled" role="list">
+              {%- for parsed_term in parsed_terms -%}
+                {%- assign index = forloop.index -%}
+                {%- assign id = parsed_term | split: 'id:' | last | times: 1 -%}
+                {%- for product in search.results -%}
+                  {%- if product.id == id -%}                              
+                    <li class="splide__slide fade-in-up" style="--transition-delay: {{ index | times: 0.15 }}s">              
+                      {% render 'product-card', product: product, section_id: section.id, card_layout_floating: card_layout_floating %}
+                    </li>
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            </ul>          
+          </div>          
+        </div>                        
+
+        
+      {%- else -%}
+        <ul data-view="{{ section.settings.columns_desktop }}" class="collection__grid flex list-unstyled" role="list">
+          {%- for parsed_term in parsed_terms -%}
+            {%- assign index = forloop.index -%}
+            {%- assign id = parsed_term | split: 'id:' | last | times: 1 -%}
+            {%- for product in search.results -%}
+              {%- if product.id == id -%}                              
+                <li class="fade-in-up" style="--transition-delay: {{ index | times: 0.15 }}s">              
+                  {% render 'product-card', product: product, section_id: section.id, card_layout_floating: card_layout_floating %}
+                </li>
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
           {%- endfor -%}
-        {%- endfor -%}
-      </ul>      
+        </ul>          
+      {%- endif -%}            
     </div>
   {%- endif -%}
 </recently-viewed-products>
-
-<script src="{{ 'recently-viewed.js' | asset_url }}" defer="defer"></script>  
 
 {%- unless settings.card_enable_quick_add == 'none' -%}
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
@@ -88,6 +128,46 @@
       ],
       "default": "h2",
       "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.product-recommendations.settings.products_to_show.label"
+    },      
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+    },
+    {
+      "type": "header",
+      "content": "Slider controls"
+    },    
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "default": false,
+      "label": "Enable slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_navigation",
+      "label": "t:sections.slideshow.settings.slider_navigation.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_pagination",
+      "label": "t:sections.slideshow.settings.slider_pagination.options__2.label",
+      "default": true
     },
     {
       "type": "header",
