@@ -1,9 +1,23 @@
 <!doctype html>
 <html class="no-js{% if settings.enable_animations %} js-scroll-animations{%- endif -%}" lang="{{ request.locale.iso_code }}">
-  <head>
+  <head>{% render 'skio-head' %}{% render 'pagefly-head' %}
+  
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WZKCZGW');</script>
+<!-- End Google Tag Manager -->
+    
     {% render 'head' %}        
     {{ content_for_header }}    
-  </head>
+  
+  {% include 'friendbuy' %}
+{% if request.design_mode %}
+<script async src="https://cdn.builder.io/js/webcomponents"></script>
+{% endif %}
+        </head>
   
   <body class="template-{{ request.page_type }}">          
 
@@ -49,5 +63,7 @@
     </ul>
     
     {% render 'klaviyo-bis' %}
-  </body>
+   {% include 'smile-initializer' %}
+
+</body>
 </html>

@@ -17,7 +17,7 @@
     "card_show_vendor": false,
     "card_show_price_varies": false,
     "card_enable_quick_add": "button",
-    "color_swatch_config": "This Bliss: #eeefe6\nStay in Bed: #eec7ce\nPlease Indulge Me: #e0c2c3\nSmell Before Rain: #ae9188\nSmoke Signal: #245c4e\nWhite Noise: #f1f1f1\nLost Unfound: #0c2340\nCloned: #864a33\nDionysus: #b8698c\nSlumber: #cc9a8e\nNudist Judas: #9e6950\nSo Long Summer: #894c53\nAsk Nicely: #db9d97\nCautionary Tale: #682145\nTake Aim: #852e2c\nCradled: #d4aaa0\nClockwork: #9e6950\nPaper Romance: #894c53\nPink in the Morning: #db9d97\nMadness: #682145\nLost Time: #852e2c\nChaos Theory: #f4be49\nInferno: #cd7925\nBaroque: #eba6b0\n2002: #c8d8eb\nAcidic: #bad405\nOxide: #f1f1f1\nKill the Lights: #000000\nFight or Flight: #f5dadf\nShaken or Stirred: #f2cfb0\nSunstruck: #c07d59\nReluctance: #c78c67\nGreek Tragedy: #e6b080\nSmother: #e8bcd8\nLightspun: #c78c67\nSuch Great Heights: #eec7ce\nPlease Obey: #e8bcd8\nPayton: #c78c67\nPrelude: #eeefe6\nCreature: #4c9fc8\nLast Goodnight: #b17c81\nSaccharine: #e6437b\nNight Sight: #000000\nHush Tonite: #571a1a\nFireside: #c20430\nLittle Little: #b17c81\nNew Love: #e6437b\n4ever Flame: #c20430\nLockdown: #642340\nMatte Mates - Red: #c20430\nMatte Mates - Mauve: #b17c81\nMatte Mates - Pink: #e6437b\nMatte Mates - Brick: #642340\nFireside + 4ever Flame: #c20430\nLast Goodnight + Little Little: #b17c81\nSaccharine + New Love: #e6437b\nHush Tonite + Lockdown: #642340\nTake Aim + Lost Time: #852e2c\nSo Long Summer + Paper Romance: #894c53\nSlumber + Cradled: #cc9a8e\nAsk Nicely + Pink In The Morning: #db9d97\nCautionary Tale + Madness: #682145\nNudist Judas + Clockwork: #9e6950\nIts Not You Its Me: #f395c7\nUnholy: #59cbe8\nLong Time No See: #a5dfd3\nNo Hard Feelings: #e9e186\nIncoming: #f1e87c\nReplicant: #81c8bd\nFreaked: #af96a6\nEverything Now: #abc380\nIce Dusted: #dbdee6\nPrinced: #b8acd6\nFrenzy: #e5cedb\nFreaked + Replicant + Everything Now: \nFreaked + Replicant + Incoming: \nSummer Reflections: #f1be48\nCitrus Trio: \nButterfly Collective: #d86018\nReady Set Saffron: #f1be48\nAliens R Real: #e1d555\nHot Honey: #ff8da1\nAngel on Fire: #b66c6d\nNot All At Once: #e1e1e1\nBroken Beams: #a47449\nStars on Fire: #d5a286\nPlastic Petal: #dea39c\nAdore Me: #a47f74\nWish You Were Here: #b07c83\nDouble Clutch: #bc8a7e\nBlame Game: #cf6f77\nPlaydate: #b65a65\nBaby Be Good: #dea39c\nAfter Party: #a47f74\nMidnight Seduction: #b07c83\nSmoking Room: #bc8a7e\nRaw Kiss: #cf6f77\nFalse Alarm: #b65a65\nDilemma: #dea39c\nFantasist: #a47f74\nNot Your Baby: #b07c83\nObscure Desire: #bc8a7e\nThrough The Fields: #cf6f77\nMonarchy: #b65a65\nLiberte: #cf7177\nWestward: #b46a55\nMagdalene: #3f2a56\nVisions: #8b84d7\nHummingbird: #7a3e3a\nGospel Fiction: #874b52\nSudden Shift: #bc204b\nExistential Crisis: #d4aaa0\nGold Dusk Woman: #d5bb8d\nEclipsed: #8c3c67\nInterlude: #c5bfb7\nEnvy Baby: #00b097\nTin Pan Alley: #e7ceb5\nRefract: #c7c9c7\nApollo Empire: #d19f74\nSmolder: #bc8a7e\nFracture: #ae886b\nDigital Demise: #83412c\nAll About the Benjamins: #337179\nAbove Santorini: #007096\nHidden Garden: #857874\nWeightless: #5c3d31\nInfinity: #5c4e63\nVintage Granada: #7e4966\nArt of Darkness: #000000\nDionysus + Baroque: #b8698c\nCloned + Kill The Lights: #864a33\nSET 1: GOLD: #84754e\nSET 2: SILVER: #8a8d8f\nSmell Before Rain + Chaos Theory: #a99289\nSET 1: NEUTRAL: #bc8a7e\nSET 2: BOLD: #337179\nSET 3: BIT OF BOTH: #e7ceb5\nIn Dreams: #00b097\nEverything Now + In Dreams: #abbb6c\nIncoming + Inferno: #e9df71\nLIGHT THEORY: #ebd1d6\nSAGE ROOM: #a978a0\nOUT OF BODY: #c4a28a\nSAINT CEREMONY: #a27786\nJUNIPER LEAF: #003a40\nASCENT: #00b199\nCGI: #c7addb\nLOUDISH: #ba785e\nWAY OUT WEST: #995426\nLIGHTWARP: #c7d1e3\nUNBOUND: #6f4f47\nORANGE BLOSSOM: #e98924\nSANDALWOOD: #feeb34\nRED CURRANT: #ed1a3b\nUnrestrained: #d5c2d7\nRoses in the Walls: #cca1a5\nTurkish Breakfast: #906952\nLa Zona Rosa: #fa75b9\nSpectre: #e84713\nVertigo Flowers: #70b355\nBlue Monday: #2787ff\nNew Karma: #a020f0\nScream of Consciousness: #ff0000\nIt's Blitz: #ffde14\nNo Queen Blues: #0432ff\nLight Transcending: #facc9c\nOn Pointe: #f7cae8\nCapulets: #bf8e76\nHappy Endings: #d7a599\nMomentary Bliss: #f09492\nSound the Alarm: #ee2737\nLove like a Sunset: #fd6900\nSad Song: #d7a599\nBaby's Arms: #f09492\nUnforgettable Season: #d25b73\nSaint Sangria: #a50050\nCanyon on Fire: #fd6900\nSerrated Bite: #ee2737\nHappy Endings: #d7a599\nTalking Backwards: #d25b73\nDesire Lines: #a50050\nKeep The Change: #8a8d8f\nHoney & Venom: #84754e\nInto the Void: #000000\nEquestrian: #612c06\nDevils Diary: #682145\nBlue is the New Black: #002060\nHigh Altitude: #f1f1f1\nSo Important: #b73d25\nEternal Sunshine: #ffe609\nElectric Slide: #cbe330\nReptilian: #039859\nCall Me Crazy: #006b68\nSadgrl: #096bff\nLeave Me Breathless: #ff9eda\nBirds of Paradise: #f6b26b\n01 Blonde: #dcbca0\n02 Taupe: #a38870\n03 Auburn: #af795f\n04 Light Brown: #93694c\n05 Ash Brown: #785843\n06 Chocolate Brown: #694328\n07 Black Brown: #432a19\n08 Soft Black: #2f2e2e\nLotus Leaf: #f6eee4\nMiracle Mimosa: #e7c7a0\nActual Ambrosia: #b38570\nDream Syndicate: #624e42\nGreen: #0bdc18\nBlack: #000000\nQuickie: #fe837f\nRaunchy: #f6927c\nCowgirl: #dc624d\nSmash: #dd4b46\nBig O: #b52d31\nLaid: #f891be\nChampagne Room: #fc6989\nGet Some: #c26c8d\nShagged: #be459c\nScore: #cd72df\nNashi Pear: #bd625e\nPink Piña: #e48f93\nPamplemousse: #d25b73\nGuava Crush: #ef6079\nPeach Punisher: #d05a57\nWatermelon Take: #df4661\nBerry Smash: #a5307c\nDragonfruit Fusion: #df1995\nOrange Daze: #e10600\nCherry Good: #a50034\nWicked Apple: #651c32\nKiwi Fuzz: #874f47\nThe Cranberries: #781f1c\nDate Me: #572d2d\nGreen: #00ff00\nBlack: #000000",
+    "color_swatch_config": "This Bliss: #eeefe6\nStay in Bed: #eec7ce\nPlease Indulge Me: #e0c2c3\nSmell Before Rain: #ae9188\nSmoke Signal: #245c4e\nWhite Noise: #f1f1f1\nLost Unfound: #0c2340\nCloned: #864a33\nDionysus: #b8698c\nSlumber: #cc9a8e\nNudist Judas: #9e6950\nSo Long Summer: #894c53\nAsk Nicely: #db9d97\nCautionary Tale: #682145\nTake Aim: #852e2c\nCradled: #d4aaa0\nClockwork: #9e6950\nPaper Romance: #894c53\nPink in the Morning: #db9d97\nMadness: #682145\nLost Time: #852e2c\nChaos Theory: #f4be49\nInferno: #cd7925\nBaroque: #eba6b0\n2002: #c8d8eb\nAcidic: #bad405\nOxide: #f1f1f1\nKill the Lights: #000000\nFight or Flight: #f5dadf\nShaken or Stirred: #f2cfb0\nSunstruck: #c07d59\nReluctance: #c78c67\nGreek Tragedy: #e6b080\nSmother: #e8bcd8\nLightspun: #c78c67\nSuch Great Heights: #eec7ce\nPlease Obey: #e8bcd8\nPayton: #c78c67\nPrelude: #eeefe6\nCreature: #4c9fc8\nLast Goodnight: #b17c81\nSaccharine: #e6437b\nNight Sight: #000000\nHush Tonite: #571a1a\nFireside: #c20430\nLittle Little: #b17c81\nNew Love: #e6437b\n4ever Flame: #c20430\nLockdown: #642340\nMatte Mates - Red: #c20430\nMatte Mates - Mauve: #b17c81\nMatte Mates - Pink: #e6437b\nMatte Mates - Brick: #642340\nFireside + 4ever Flame: #c20430\nLast Goodnight + Little Little: #b17c81\nSaccharine + New Love: #e6437b\nHush Tonite + Lockdown: #642340\nTake Aim + Lost Time: #852e2c\nSo Long Summer + Paper Romance: #894c53\nSlumber + Cradled: #cc9a8e\nAsk Nicely + Pink In The Morning: #db9d97\nCautionary Tale + Madness: #682145\nNudist Judas + Clockwork: #9e6950\nIts Not You Its Me: #f395c7\nUnholy: #59cbe8\nLong Time No See: #a5dfd3\nNo Hard Feelings: #e9e186\nIncoming: #f1e87c\nReplicant: #81c8bd\nFreaked: #af96a6\nEverything Now: #abc380\nIce Dusted: #dbdee6\nPrinced: #b8acd6\nFrenzy: #e5cedb\nFreaked + Replicant + Everything Now: \nFreaked + Replicant + Incoming: \nSummer Reflections: #f1be48\nCitrus Trio: \nButterfly Collective: #d86018\nReady Set Saffron: #f1be48\nAliens R Real: #e1d555\nHot Honey: #ff8da1\nAngel on Fire: #b66c6d\nNot All At Once: #e1e1e1\nBroken Beams: #a47449\nStars on Fire: #d5a286\nPlastic Petal: #dea39c\nAdore Me: #a47f74\nWish You Were Here: #b07c83\nDouble Clutch: #bc8a7e\nBlame Game: #cf6f77\nPlaydate: #b65a65\nBaby Be Good: #dea39c\nAfter Party: #a47f74\nMidnight Seduction: #b07c83\nSmoking Room: #bc8a7e\nRaw Kiss: #cf6f77\nFalse Alarm: #b65a65\nDilemma: #dea39c\nFantasist: #a47f74\nNot Your Baby: #b07c83\nObscure Desire: #bc8a7e\nThrough The Fields: #cf6f77\nMonarchy: #b65a65\nLiberte: #cf7177\nWestward: #b46a55\nMagdalene: #3f2a56\nVisions: #8b84d7\nHummingbird: #7a3e3a\nGospel Fiction: #874b52\nSudden Shift: #bc204b\nExistential Crisis: #d4aaa0\nGold Dusk Woman: #d5bb8d\nEclipsed: #8c3c67\nInterlude: #c5bfb7\nEnvy Baby: #00b097\nTin Pan Alley: #e7ceb5\nRefract: #c7c9c7\nApollo Empire: #d19f74\nSmolder: #bc8a7e\nFracture: #ae886b\nDigital Demise: #83412c\nAll About the Benjamins: #337179\nAbove Santorini: #007096\nHidden Garden: #857874\nWeightless: #5c3d31\nInfinity: #5c4e63\nVintage Granada: #7e4966\nArt of Darkness: #000000\nDionysus + Baroque: #b8698c\nCloned + Kill The Lights: #864a33\nSET 1: GOLD: #84754e\nSET 2: SILVER: #8a8d8f\nSmell Before Rain + Chaos Theory: #a99289\nSET 1: NEUTRAL: #bc8a7e\nSET 2: BOLD: #337179\nSET 3: BIT OF BOTH: #e7ceb5\nIn Dreams: #00b097\nEverything Now + In Dreams: #abbb6c\nIncoming + Inferno: #e9df71\nLIGHT THEORY: #ebd1d6\nSAGE ROOM: #a978a0\nOUT OF BODY: #c4a28a\nSAINT CEREMONY: #a27786\nJUNIPER LEAF: #003a40\nASCENT: #00b199\nCGI: #c7addb\nLOUDISH: #ba785e\nWAY OUT WEST: #995426\nLIGHTWARP: #c7d1e3\nUNBOUND: #6f4f47\nORANGE BLOSSOM: #e98924\nSANDALWOOD: #feeb34\nRED CURRANT: #ed1a3b\nUnrestrained: #d5c2d7\nRoses in the Walls: #cca1a5\nTurkish Breakfast: #906952\nLa Zona Rosa: #fa75b9\nSpectre: #e84713\nVertigo Flowers: #70b355\nBlue Monday: #2787ff\nNew Karma: #a020f0\nScream of Consciousness: #ff0000\nIt's Blitz: #ffde14\nNo Queen Blues: #0432ff\nLight Transcending: #facc9c\nOn Pointe: #f7cae8\nCapulets: #bf8e76\nHappy Endings: #d7a599\nMomentary Bliss: #f09492\nSound the Alarm: #ee2737\nLove like a Sunset: #fd6900\nSad Song: #d7a599\nBaby's Arms: #f09492\nUnforgettable Season: #d25b73\nSaint Sangria: #a50050\nCanyon on Fire: #fd6900\nSerrated Bite: #ee2737\nHappy Endings: #d7a599\nTalking Backwards: #d25b73\nDesire Lines: #a50050\nKeep The Change: #8a8d8f\nHoney & Venom: #84754e\nInto the Void: #000000\nEquestrian: #612c06\nDevils Diary: #682145\nBlue is the New Black: #002060\nHigh Altitude: #f1f1f1\nSo Important: #b73d25\nEternal Sunshine: #ffe609\nElectric Slide: #cbe330\nReptilian: #039859\nCall Me Crazy: #006b68\nSadgrl: #096bff\nLeave Me Breathless: #ff9eda\nBirds of Paradise: #f6b26b\n01 Blonde: #dcbca0\n02 Taupe: #a38870\n03 Auburn: #af795f\n04 Light Brown: #93694c\n05 Ash Brown: #785843\n06 Chocolate Brown: #694328\n07 Black Brown: #432a19\n08 Soft Black: #2f2e2e\nLotus Leaf: #f6eee4\nMiracle Mimosa: #e7c7a0\nActual Ambrosia: #b38570\nDream Syndicate: #624e42\nGreen: #0bdc18\nBlack: #000000\nQuickie: #fe837f\nRaunchy: #f6927c\nCowgirl: #dc624d\nSmash: #dd4b46\nBig O: #b52d31\nLaid: #f891be\nChampagne Room: #fc6989\nGet Some: #c26c8d\nShagged: #be459c\nScore: #cd72df\nNashi Pear: #bd625e\nPink Piña: #e48f93\nPamplemousse: #d25b73\nGuava Crush: #ef6079\nPeach Punisher: #d05a57\nWatermelon Take: #df4661\nBerry Smash: #a5307c\nDragonfruit Fusion: #df1995\nOrange Daze: #e10600\nCherry Good: #a50034\nWicked Apple: #651c32\nKiwi Fuzz: #874f47\nThe Cranberries: #781f1c\nDate Me: #572d2d\nGreen: #00ff00\nBlack: #000000\nTaxi Driver:#EF9600\nMarigold: #D05A57\nSweet Disposition: #0047BB\nCrocodile Rock: #007B5F\nMorning Glory: #6558B1\nDare to Bare: #7B4D35\nFeel it All: #7C3A2D\nScorcher: #512F2E\nPlay Hooky: #472426\nBitter Half: #9A6A4F\nNude Awakening: #9A6A4F\nOblivion: #7B4D35\nBurnt Sienna: #7C3A2D\nGrunge Guru: #512F2E\nDeja Brew: #472426\nShameless: #9A6A4F\nScorpio Rising: #7B4D35\nIncinerate: #7C3A2D\nSmoked: #512F2E\nGrounded: #472426",
     "cart_type": "drawer",
     "social_twitter_link": "",
     "share_twitter": false,
@@ -40,17 +40,17 @@
               "link": "shopify:\/\/collections\/bestsellers"
             }
           },
-          "06fc026a-c2f8-4616-8c28-01fa22ae5569": {
+          "80f93981-88fb-485c-a4c8-c888a1569ca3": {
             "type": "announcement",
             "settings": {
-              "text": "shop the drop!",
-              "link": "shopify:\/\/collections\/drop-17-ripe-ready"
+              "text": "Experiencing high order volume! Please allow 2-3 days of processing time.",
+              "link": ""
             }
           }
         },
         "block_order": [
           "1636fb42-2a80-4520-84e4-91b87ebc8e69",
-          "06fc026a-c2f8-4616-8c28-01fa22ae5569"
+          "80f93981-88fb-485c-a4c8-c888a1569ca3"
         ],
         "settings": {
           "enable_announcement_bar": true,
@@ -152,7 +152,7 @@
           "show_dynamic_checkout": true,
           "show_recommendations": true,
           "recommedations_heading": "You may also like",
-          "recommedations_to_show": 4
+          "recommedations_to_show": 10
         }
       },
       "search-drawer": {
@@ -171,6 +171,30 @@
         "settings": {
           "show_preview_data": true
         }
+      },
+      "855628211100114053": {
+        "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/klaviyo-onsite-embed\/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "6174324309569838175": {
+        "type": "shopify:\/\/apps\/smile-loyalty-rewards\/blocks\/smile-shopify-app\/2fae4e25-1841-4ea2-bc02-bd548478c4f6",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "16881471024131275657": {
+        "type": "shopify:\/\/apps\/searchanise-search-discovery\/blocks\/app-embed\/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "10431957531522714341": {
+        "type": "shopify:\/\/apps\/seoant-image\/blocks\/pagespeed-preloading\/b6edaf80-ee08-4404-951c-d8f577b5c1b1",
+        "disabled": false,
+        "settings": {
+        }
       }
     }
   },
@@ -181,5 +205,10 @@
     },
     "Splendid": {
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "@media screen and (min-width: 1025px) {.template-search .product-grid-container {padding-left: 70px; padding-right: 70px; }}"
+    ]
   }
 }

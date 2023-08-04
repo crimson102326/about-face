@@ -65,7 +65,7 @@
             "image": "shopify:\/\/shop_images\/image_11_4007acaa-719d-4735-a095-b4d38850cd01.png",
             "heading": "HIGH-PERFORMANCEMAKEUP",
             "collection": "",
-            "text": "<p>Pigment-saturated,<br\/>longwearing, buildable<br\/>versatile formulas<\/p>",
+            "text": "<p>Pigment-saturated, buildable<br\/>versatile formulas<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "",
             "button_style": "btn--primary",
@@ -78,7 +78,7 @@
             "image": "shopify:\/\/shop_images\/image_12.png",
             "heading": "VEGAN, CLEAN +CRUELTY-FREE",
             "collection": "",
-            "text": "<p>Formulated without gluten,phthalates,parabens or synthetic fragrances<\/p>",
+            "text": "<p>Formulated without phthalates, PFAs or parabens<\/p>",
             "button_label_1": "Button label",
             "button_link_1": "",
             "button_style": "btn--primary",
@@ -134,6 +134,46 @@
         "padding_top": 50,
         "padding_bottom": 50,
         "mobile_layout": "scroll"
+      }
+    },
+    "5cffd9dc-2b4a-4775-9709-500c7b141077": {
+      "type": "rich-text",
+      "blocks": {
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-0": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h2"
+          }
+        },
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>about-face: cleanly formulated<\/p><p>about-face is all for transparency. What you see is what you get. We challenge the norm in everything we do — from our products to our campaigns. Our cutting-edge formulas are cleanly-formulatedm, a.k.a mindfully made without potentially harmful ingredients, like phthalates, PFAs, parabens, BHA, BPA, retinyl palmitate, mercury or mercury-containing ingredients, resorcinol, urea, and formaldehyde.  Click <a href=\"https:\/\/aboutface.com\/pages\/ingredients\" title=\"https:\/\/aboutface.com\/pages\/ingredients\">here<\/a> to see our complete ‘made without’ list.<\/p><p>While we hold ourselves to our own strict guidelines, we also follow EU beauty standards, which have banned and\/ or limited more than 1,600 harmful ingredients.  about-face also adheres to Ulta’s “Made Without List” + the brand is certified clean, vegan + cruelty-free within their Conscious Beauty pillars. To learn more about those ingredient requirements, follow this <a href=\"https:\/\/www.ulta.com\/discover\/conscious-beauty\/clean-ingredients\"><span style=\"text-decoration:underline\">link<\/span><\/a>.<\/p>"
+          }
+        },
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-2": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-0",
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-1",
+        "template--15964708962444__5cffd9dc-2b4a-4775-9709-500c7b141077-1689718035341dc2a3-2"
+      ],
+      "settings": {
+        "color_schema": "color-schema-1",
+        "text_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "max_width": 45,
+        "full_width": true
       }
     },
     "3bc05718-a932-42a6-a7e6-55dea992d3a9": {
@@ -193,6 +233,7 @@
     },
     "38c8d30c-1c07-4941-a70c-3a31f5de9269": {
       "type": "image-banner",
+      "disabled": true,
       "blocks": {
         "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0": {
           "type": "heading",
@@ -220,12 +261,20 @@
             "button_link_2": "",
             "button_style": "btn--primary"
           }
+        },
+        "408adf2d-e19d-486d-a90e-082c016873fa": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "subheading",
+            "subheading_size": "h6"
+          }
         }
       },
       "block_order": [
         "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0",
         "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-1",
-        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2"
+        "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2",
+        "408adf2d-e19d-486d-a90e-082c016873fa"
       ],
       "settings": {
         "narrow_width": false,
@@ -384,6 +433,7 @@
   "order": [
     "3f25e11a-99a1-46ed-902a-11c41174537a",
     "48743b4e-5bb7-489e-bcfa-6630070437da",
+    "5cffd9dc-2b4a-4775-9709-500c7b141077",
     "3bc05718-a932-42a6-a7e6-55dea992d3a9",
     "38c8d30c-1c07-4941-a70c-3a31f5de9269",
     "b0592c8a-a44d-44d9-95a6-de8fe3c11255",

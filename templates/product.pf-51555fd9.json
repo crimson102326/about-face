@@ -1,0 +1,159 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+          }
+        },
+        "390393f1-6b8c-4fdb-aaf3-4e99e1f1fa89": {
+          "type": "subtitle",
+          "settings": {
+          }
+        },
+        "57c4fdeb-45a1-49b0-a5aa-dd43924dbeae": {
+          "type": "weight",
+          "settings": {
+          }
+        },
+        "54fec8f3-2515-4245-8faf-0639fcadd731": {
+          "type": "rating",
+          "settings": {
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "radios"
+          }
+        },
+        "16121764-1560-481d-a9cd-78b44068a3f1": {
+          "type": "complimentary_products",
+          "disabled": true,
+          "settings": {
+            "heading": "Complete the look",
+            "product1": "amazing-aluminum-bag-collection1",
+            "product2": "amazing-aluminum-bag-collection1",
+            "product3": "amazing-aluminum-bag-collection1"
+          }
+        },
+        "ba2301e8-6916-4f88-bdb1-3ba88fe0f323": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "content": "",
+            "page": ""
+          }
+        },
+        "fa8bb221-5414-4a92-b083-7af0ea6e5218": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How-To",
+            "content": "",
+            "page": ""
+          }
+        },
+        "af6b6ed6-d0f6-4b18-8cbc-b5ffdab69e6f": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "390393f1-6b8c-4fdb-aaf3-4e99e1f1fa89",
+        "57c4fdeb-45a1-49b0-a5aa-dd43924dbeae",
+        "54fec8f3-2515-4245-8faf-0639fcadd731",
+        "price",
+        "quantity_selector",
+        "buy_buttons",
+        "variant_picker",
+        "16121764-1560-481d-a9cd-78b44068a3f1",
+        "ba2301e8-6916-4f88-bdb1-3ba88fe0f323",
+        "fa8bb221-5414-4a92-b083-7af0ea6e5218",
+        "af6b6ed6-d0f6-4b18-8cbc-b5ffdab69e6f"
+      ],
+      "settings": {
+        "narrow_width": true,
+        "enable_sticky_info": true,
+        "enable_breadcrumbs": true,
+        "gallery_layout": "thumbnail_slider",
+        "enable_video_autoplay": true,
+        "enable_background": true,
+        "bg_image_position": "2",
+        "sticky_atc": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "enable_slider": false,
+        "slider_navigation": true,
+        "slider_pagination": true,
+        "card_layout": "stacked",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "499a61b4-cf60-43a8-9da3-883cd69cb5c7": {
+      "type": "foursixty",
+      "settings": {
+      }
+    },
+    "168072824440d6f08d": {
+      "type": "apps",
+      "blocks": {
+        "039a8fbc-9d08-40a3-922e-9b423946aae6": {
+          "type": "shopify:\/\/apps\/okendo-product-reviews-ugc\/blocks\/reviews-widget\/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "039a8fbc-9d08-40a3-922e-9b423946aae6"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "pf-51555fd9": {
+      "type": "pf-51555fd9",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-recommendations",
+    "499a61b4-cf60-43a8-9da3-883cd69cb5c7",
+    "168072824440d6f08d",
+    "pf-51555fd9"
+  ]
+}

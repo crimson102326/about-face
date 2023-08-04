@@ -38,12 +38,12 @@
       ],
       "settings": {
         "narrow_width": false,
-        "image": "shopify:\/\/shop_images\/assets_b297f248014240fd84bd869f04f93154_b2d4f93bff7b416e8aa1a3b06ed10bf3.webp",
-        "image_mobile": "shopify:\/\/shop_images\/AntiPopHome_Page-Banner-Mobile.gif",
+        "image": "shopify:\/\/shop_images\/NudeBeach_Home-Page-Banner-DESKTOP.gif",
+        "image_mobile": "shopify:\/\/shop_images\/NudeBeach_Home-Page-Banner-MOBILE.gif",
         "image_height": "auto",
         "image_focal": "middle",
         "image_overlay_opacity": 0,
-        "image_banner_url": "shopify:\/\/collections\/drop-019-anti-pop-art",
+        "image_banner_url": "shopify:\/\/collections\/nude-beach-drop",
         "max_width": 75,
         "full_width": true,
         "content_position": "aic jcc",
@@ -207,7 +207,7 @@
         "0fc4a2c0-ef15-4d40-a001-9d1ac79ab337": {
           "type": "subheading",
           "settings": {
-            "subheading": "SHOP THE ANTI-POP ART DROP",
+            "subheading": "SHOP BEST SELLERS",
             "subheading_size": "h6"
           }
         },
@@ -253,9 +253,9 @@
         "346c9087-030d-4555-9a71-ad5f76c1a186"
       ],
       "settings": {
-        "collection": "drop-019-anti-pop-art",
-        "products_to_show": 6,
-        "columns_desktop": 3,
+        "collection": "bestsellers",
+        "products_to_show": 12,
+        "columns_desktop": 4,
         "layout": "slider",
         "button_position": true,
         "slider_option": "slider_all",
@@ -363,12 +363,12 @@
       "type": "image-banner",
       "settings": {
         "narrow_width": false,
-        "image": "shopify:\/\/shop_images\/Fractal_repack-02-DESKTOP_1.gif",
-        "image_mobile": "shopify:\/\/shop_images\/Fractal_repack-02-MOBILE_1.gif",
+        "image": "shopify:\/\/shop_images\/TheMinis_HomePage_Banner_DESKTOP.gif",
+        "image_mobile": "shopify:\/\/shop_images\/TheMinis_HomePage_Banner_Mobile.gif",
         "image_height": "auto",
         "image_focal": "middle",
         "image_overlay_opacity": 0,
-        "image_banner_url": "shopify:\/\/products\/fractal-glitter-eye-paint",
+        "image_banner_url": "shopify:\/\/collections\/drop-18-matte-minis",
         "max_width": 75,
         "full_width": true,
         "content_position": "aic jcc",
@@ -384,7 +384,7 @@
         "54c29052-0b61-47c6-99bf-b60254732035": {
           "type": "subheading",
           "settings": {
-            "subheading": "SHOP BESTSELLERS",
+            "subheading": "SHOP HALSEY'S FAVORITES",
             "subheading_size": "h6"
           }
         },
@@ -401,9 +401,9 @@
         "00ff0732-d851-45de-8af4-b8c2902606fa"
       ],
       "settings": {
-        "collection": "bestsellers",
-        "products_to_show": 6,
-        "columns_desktop": 3,
+        "collection": "halseys-favorites",
+        "products_to_show": 12,
+        "columns_desktop": 4,
         "layout": "slider",
         "button_position": true,
         "slider_option": "slider_all",
