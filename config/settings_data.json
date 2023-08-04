@@ -208,7 +208,7 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "@media screen and (min-width: 1025px) {.template-search .product-grid-container {padding-left: 70px; padding-right: 70px; }}"
+
     ]
   }
 }
