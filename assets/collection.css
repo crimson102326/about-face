@@ -5,11 +5,13 @@
   grid-auto-flow: dense;
 }
 
-[data-view='1'].collection__grid {
+[data-view='1'].collection__grid,
+[data-view='1'].template-search__results .collection__grid {
   grid-template-columns: 1fr;
 }
 
-[data-view='4'].collection__grid .promo-banner {
+[data-view='4'].collection__grid .promo-banner,
+[data-view='4'].template-search__results .collection__grid .promo-banner {
   grid-column: 1 / span 1;
 }
 
@@ -17,39 +19,49 @@
   grid-column: 1 / span 1;
 }
 
-[data-view='2'].collection__grid {
+[data-view='2'].collection__grid,
+[data-view='2'].template-search__results .collection__grid {
   grid-template-columns: repeat(2, 1fr);
 }
 
 @media screen and (min-width: 1025px) {
-  [data-view='3'].collection__grid {
+  [data-view='3'].collection__grid,
+	[data-view='3'].template-search__results .collection__grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  [data-view='4'].collection__grid {
+  [data-view='4'].collection__grid,
+	[data-view='4'].template-search__results .collection__grid {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  [data-view='4'].collection__grid .product-card__info {
+  [data-view='4'].collection__grid .product-card__info,
+	[data-view='4'].template-search__results .collection__grid .product-card__info {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  [data-view='4'].collection__grid .product-info--floating .rating {
+  [data-view='4'].collection__grid .product-info--floating .rating,
+	[data-view='4'].template-search__results .collection__grid .product-info--floating .rating {
     text-align: left;
   }
 
-  [data-view='4'].collection__grid .product-info--floating .price {
+  [data-view='4'].collection__grid .product-info--floating .price,
+	[data-view='4'].template-search__results .product-info--floating .price {
     justify-content: flex-start;
   }
 
-  [data-view='8'].collection__grid {
+  [data-view='8'].collection__grid,
+	[data-view='8'].template-search__results .collection__grid {
     grid-template-columns: repeat(8, 1fr);
     gap: 0;
   }
 
   [data-view='8'].collection__grid .product-info--floating,
-  [data-view='8'].collection__grid .product-card__info {
+  [data-view='8'].collection__grid .product-card__info,
+	[data-view='8'].template-search__results .collection__grid .product-info--floating,
+	[data-view='8'].template-search__results .collection__grid .product-card__info
+	{
     display: none;
   }
 }

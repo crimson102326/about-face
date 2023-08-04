@@ -2585,3 +2585,11 @@ details .details__icon {
 	height: 2px;
 	background: #d4d4d4;
 }
+
+/*Search page */
+@media screen and (min-width: 1025px) {
+  .template-search .product-grid-container {
+    padding-left: 70px;
+    padding-right: 70px;
+  }
+}
