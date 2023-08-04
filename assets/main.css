@@ -2587,6 +2587,10 @@ details .details__icon {
 }
 
 /*Search page */
+.template-search .product-grid-container {
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
 @media screen and (min-width: 1025px) {
   .template-search .product-grid-container {
     padding-left: 70px;
