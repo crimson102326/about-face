@@ -363,6 +363,10 @@ input[type='number'] {
   flex-wrap: wrap;
 }
 
+.layout-contained #main-carousel {
+	max-width: 531px;
+}
+
 @media screen and (max-width: 768px) {
   .product__media {
     position: sticky;
@@ -443,6 +447,7 @@ input[type='number'] {
 
   #main-carousel {
     padding: 0;
+		flex: 0 0 100%;
   }
 
   #main-carousel .media-video {
@@ -514,6 +519,7 @@ input[type='number'] {
     margin-left: 1rem;
     order: 1;
     transform: none;
+		max-width: 531px;
   }
 
   .layout-contained #thumbnail-carousel {

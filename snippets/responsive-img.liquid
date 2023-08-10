@@ -29,11 +29,12 @@
 			{%- if imageMobile.width >= 160 -%}{{ imageMobile | image_url: width: 240 }} 240w,{%- endif -%}
 			{%- if imageMobile.width >= 320 -%}{{ imageMobile | image_url: width: 320 }} 320w,{%- endif -%}
 			{%- if imageMobile.width >= 375 -%}{{ imageMobile | image_url: width: 375 }} 375w,{%- endif -%}
+			{%- if imageMobile.width >= 531 -%}{{ imageMobile | image_url: width: 531 }} 531w,{%- endif -%}
 			{%- if imageMobile.width >= 550 -%}{{ imageMobile | image_url: width: 550 }} 550w,{%- endif -%}
 			{%- if imageMobile.width >= 750 -%}{{ imageMobile | image_url: width: 750 }} 750w,{%- endif -%}			
 		"
 		sizes="100vw" />
-	<img 
+	<img data-asdf="{{imageMobile.width}}" 
 		{% unless lazy_load == false %}loading="lazy"{% endunless %}
 		{% if classes != blank %}class="{{ classes }}"{% endif %}				 
 		src="{{ imageMobile | image_url: width: imageWidth }}" 
