@@ -4,12 +4,24 @@ If you plan to remove PageFly, please see the guide in our help center first: ht
 {% endcomment %}
 <!doctype html>
 <html class="no-js{% if settings.enable_animations %} js-scroll-animations{%- endif -%}" lang="{{ request.locale.iso_code }}">
-  <head>{% render 'pagefly-head' %}
+  <head>{% render 'skio-head' %}{% render 'pagefly-head' %}
+  
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WZKCZGW');</script>
+<!-- End Google Tag Manager -->
+    
     {% render 'head' %}        
     {{ content_for_header }}    
   
   {% include 'friendbuy' %}
-</head>
+{% if request.design_mode %}
+<script async src="https://cdn.builder.io/js/webcomponents"></script>
+{% endif %}
+        </head>
   
   <body class="template-{{ request.page_type }}"><div class="pagefly-container">{{ content_for_layout }}</div></body>
 </html>

@@ -25,6 +25,7 @@
 <link rel="preload" href="{{ 'main.css' | asset_url }}" as="style">
 <link rel="preload" href="{{ 'main.js' | asset_url }}" as="script">
 
+
 <title>
   {{ page_title }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -139,3 +140,6 @@
   <script src="{{ 'password.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
+{%- unless settings.card_enable_quick_add == 'none' -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}  

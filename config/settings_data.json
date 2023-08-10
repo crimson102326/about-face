@@ -145,6 +145,9 @@
       },
       "cart-drawer": {
         "type": "cart-drawer",
+        "custom_css": [
+          ".cart-recommendations__grid li {flex: 0 0 calc(25% - 0.25rem);}"
+        ],
         "settings": {
           "show_free_shipping_calculator": true,
           "show_cart_note": true,
