@@ -34,7 +34,7 @@
 			{%- if imageMobile.width >= 750 -%}{{ imageMobile | image_url: width: 750 }} 750w,{%- endif -%}			
 		"
 		sizes="100vw" />
-	<img data-asdf="{{imageMobile.width}}" 
+	<img 
 		{% unless lazy_load == false %}loading="lazy"{% endunless %}
 		{% if classes != blank %}class="{{ classes }}"{% endif %}				 
 		src="{{ imageMobile | image_url: width: imageWidth }}" 
