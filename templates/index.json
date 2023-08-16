@@ -55,7 +55,6 @@
     },
     "slideshow": {
       "type": "slideshow",
-      "disabled": true,
       "blocks": {
         "1663013886963a0789-1": {
           "type": "slide",
@@ -112,6 +111,7 @@
         "1663013886963a0789-1",
         "1663013886963a0789-0"
       ],
+      "disabled": true,
       "settings": {
         "direction": "ttb",
         "narrow_width": false,
@@ -127,7 +127,6 @@
     },
     "multicolumn": {
       "type": "multicolumn",
-      "disabled": true,
       "blocks": {
         "template--15994339918023__85edf220-8e81-4e94-89e7-81672226cd1b-1665781079cbf8faef-0": {
           "type": "column",
@@ -186,6 +185,7 @@
         "8dd94729-386c-4592-9ea0-b52b5e04f4f8",
         "c63d17db-5089-40ac-bd20-6f967625a75c"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Heading",
         "heading_size": "h2",
@@ -268,7 +268,6 @@
     },
     "shop-the-look": {
       "type": "shop-the-look",
-      "disabled": true,
       "blocks": {
         "176e4c13-b937-44e6-aa06-112fb6a9b552": {
           "type": "product",
@@ -294,6 +293,7 @@
         "a596f256-674d-4fa2-af89-28e67fbc25ca",
         "5e72a032-b182-4947-a936-6d77c5db9f5d"
       ],
+      "disabled": true,
       "settings": {
         "image_height": "auto",
         "image_focal": "middle",
@@ -314,7 +314,6 @@
     },
     "newsletter": {
       "type": "newsletter",
-      "disabled": true,
       "blocks": {
         "ff2d63b5-93da-4b29-b967-f61014a2a514": {
           "type": "heading",
@@ -340,6 +339,7 @@
         "1662158857257e4e89-1",
         "1662158857257e4e89-2"
       ],
+      "disabled": true,
       "settings": {
         "color_schema": "color-schema-1",
         "full_width": true,
