@@ -20,9 +20,8 @@
 	{%- when 'model' -%}
 		{{ media | media_tag: image_size: "1440x", toggleable: true }}
 	{%- when 'image' -%}
-		{%- render 'responsive-img', image: media, lazy_load: lazy_load, imageWidth: '1440' -%}                        
-{%- endcase -%}`, thumbMedia: `{%- render 'responsive-img', image: media, lazy_load: false, imageWidth: '90' -%}                        
-	{%- if media.media_type == 'external_video' or media.media_type == 'video' -%}<span class="video-icon">{% render 'icon', icon: 'play' %}</span>{%- endif -%}` },
+		{{ media | image_url }}
+{%- endcase -%}` },
 {%- endfor -%}
 ];
 
@@ -38,6 +37,8 @@
 					let thumbSlidesHtml = '';
 					let count = 0;
 
+
+
 					slideArray.forEach( (el, i) => {
 						if(el.alt.toLowerCase() == variantTitle.toLowerCase() || variantTitle == "all variants") {
 							count++;
@@ -49,17 +50,51 @@
 							}
 
 							mainSlidesHtml += `<li data-media-position="${count}" class="splide__slide product__media-item media-ratio ${videoClass}" style="--media-ratio:${mediaRatio}" >`
-							mainSlidesHtml += el.media;
+							if(el.mediaType == "image"){
+								mainSlidesHtml += mediaString(el.media, el.alt, 1440, 1920);
+							} else {
+								mainSlidesHtml += el.media;
+							}
 							mainSlidesHtml += `</li>`;
 
 							thumbSlidesHtml += `<li class="splide__slide >`
-							thumbSlidesHtml += el.thumbMedia;
+							//if(el.mediaType == "image"){
+								thumbSlidesHtml += mediaString(el.media, el.alt, 90, 120);
+							//} else {
+							  //thumbSlidesHtml += el.thumbMedia;
+							//}
+
+							if(el.mediaType == "video"){
+								thumbSlidesHtml += `<span class="video-icon">{% render 'icon', icon: 'play' %}</span>`;
+							}
+							
 							thumbSlidesHtml += `</li>`
 						}
 					})	
 					//console.log(mainSlidesHtml)
 					document.getElementById('main-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${mainSlidesHtml}</ul></div>`
 					document.getElementById('thumbnail-carousel').innerHTML = `<div class="splide__track"><ul class="splide__list list-unstyled">${thumbSlidesHtml}</ul></div>`
+
+					function mediaString(src, alt, w, h) {
+					  let str = `<picture>
+							<source 
+								srcset="${src}&width=1280 1280w"
+								sizes="100vw"		
+								media="(min-width: 769px)" />
+							<source	
+								srcset="${src}&width=160 160w,${src}&width=240 240w,${src}&width=320 320w,${src}&width=375 375w,"
+								sizes="100vw" />
+							<img 
+								loading="lazy"
+								src="${src}&width=1440" 
+								alt="${alt}"
+								width="${w}"
+								height="${h}"
+								style="--image-focal: middle"
+							>
+						</picture>`
+						return str;
+					}
 				}
 				{% if product.options contains 'color' or product.options contains 'Color' %}
 					//console.log('init slides {{product.selected_variant.title}} <<')
