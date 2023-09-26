@@ -239,6 +239,24 @@
               {%- form 'product', product, id: product_form_id, class: 'form single-product--form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                 <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
                 <div class="product-form__buttons">
+                
+                {% assign skioSellingPlanGroups = product.selling_plan_groups | where: 'app_id', 'SKIO' %}
+                {% if skioSellingPlanGroups.size > 0 %}
+                  <skio-plan-picker 
+                    product='{{ product | json | escape }}'
+                    selectedVariant='{{ product.selected_or_first_available_variant | json | escape }}'
+                    formId='{{ product_form_id }}'
+                    externalPriceSelector='#price-inner-button .money'
+                    externalPriceSelectorWithCurrency='[data-product-price-list] .money'
+                    currency='USD'
+                    useVariantInputClickEvents='false'
+                    variantInputSelector=''
+                    >
+                  </skio-plan-picker>
+                  <input type="hidden" aria-hidden="true" name="selling_plan" value="">
+                  <script src="{{ 'skio-plan-picker-component.js' | asset_url }}" type="module"></script>
+                {% endif %}
+                
                   <button
                     type="submit"
                     name="add"
