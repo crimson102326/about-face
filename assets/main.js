@@ -277,6 +277,9 @@ class VariantSelects extends HTMLElement {
       this.updateShareUrl();
       this.updateUnavailableVariants();
       this.updateSelectedValues();
+			
+      let skio = document.querySelector('skio-plan-picker')
+      if (skio) skio.selectedVariant = this.currentVariant
     }
   }
 
