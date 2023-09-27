@@ -142,8 +142,6 @@
           "disabled": true,
           "settings": {
             "button_label_1": "Play Video",
-            "button_label_2": "Button label",
-            "button_link_2": "",
             "button_style": "btn--primary"
           }
         }

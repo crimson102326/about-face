@@ -5,7 +5,6 @@
       "settings": {
         "layout": "collage",
         "show_image": true,
-        "image_height": "medium",
         "show_date": true,
         "show_author": false,
         "padding_top": 36,

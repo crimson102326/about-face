@@ -3,7 +3,7 @@
     "main": {
       "type": "main-search",
       "custom_css": [
-
+        "@media screen and (min-width: 1025px) {.collection__grid {grid-template-columns: repeat(4, 1fr);}}"
       ],
       "settings": {
         "columns_desktop": 4,
