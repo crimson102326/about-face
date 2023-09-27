@@ -233,7 +233,6 @@
     },
     "38c8d30c-1c07-4941-a70c-3a31f5de9269": {
       "type": "image-banner",
-      "disabled": true,
       "blocks": {
         "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-0": {
           "type": "heading",
@@ -276,6 +275,7 @@
         "template--15930423574668__38c8d30c-1c07-4941-a70c-3a31f5de9269-1680796600b7a3909c-2",
         "408adf2d-e19d-486d-a90e-082c016873fa"
       ],
+      "disabled": true,
       "settings": {
         "narrow_width": false,
         "image": "shopify:\/\/shop_images\/About-Face_About-Us-Desktop_04.gif",
