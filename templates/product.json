@@ -71,6 +71,15 @@
             "page": ""
           }
         },
+        "af6b6ed6-d0f6-4b18-8cbc-b5ffdab69e6f": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Ingredients",
+            "content": "",
+            "page": ""
+          }
+        },
         "ce7acfda-e515-4a1c-ac8b-c3c68ae958b7": {
           "type": "custom_liquid",
           "settings": {
@@ -89,7 +98,9 @@
         "variant_picker",
         "16121764-1560-481d-a9cd-78b44068a3f1",
         "ba2301e8-6916-4f88-bdb1-3ba88fe0f323",
-        "fa8bb221-5414-4a92-b083-7af0ea6e5218"
+        "fa8bb221-5414-4a92-b083-7af0ea6e5218",
+        "af6b6ed6-d0f6-4b18-8cbc-b5ffdab69e6f",
+        "ce7acfda-e515-4a1c-ac8b-c3c68ae958b7"
       ],
       "settings": {
         "narrow_width": true,
