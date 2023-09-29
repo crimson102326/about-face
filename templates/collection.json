@@ -3,6 +3,8 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
+        "show_collection_title": true,
+        "show_product_count": true,
         "show_collection_description": false,
         "show_collection_image": false,
         "image_height": "512px",
@@ -13,12 +15,44 @@
         "mobile_image_height": 250
       }
     },
+    "a824ea20-c1ad-456a-a87b-3da09214854d": {
+      "type": "rich-text",
+      "blocks": {
+        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Celebrate with Halsey's faves at 40% off:  Select products only:<\/p><p>Light Lock Highlight Fluid in 'Shaken or Stirred'<\/p><p>Matte Fluid Eye Paint in 'Capulets'<\/p><p>Cheek Freak Blush Balm in 'Get Some' <\/p><p>Shadowstick in 'Oxide'<\/p><p>Matte Fix Lip Pencil in 'Cradled'<\/p><p>Cherry Pick Lip Color Butter in 'Cherry Good'<\/p>"
+          }
+        },
+        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-buttons-1": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-text-1",
+        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-buttons-1"
+      ],
+      "settings": {
+        "color_schema": "color-schema-1",
+        "text_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "max_width": 45,
+        "full_width": true
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
         "enable_breadcrumbs": true,
         "products_per_page": 24,
         "columns_desktop": 4,
+        "columns_mobile": "1",
         "card_layout": "stacked",
         "enable_filtering": false,
         "filter_type": "drawer",
@@ -35,6 +69,7 @@
   },
   "order": [
     "banner",
+    "a824ea20-c1ad-456a-a87b-3da09214854d",
     "product-grid"
   ]
 }
