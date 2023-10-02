@@ -74,7 +74,7 @@
                             </td>
     
                             <td class="cart-item__details container flex flex--column" role="cell" headers="CartDrawer-ColumnProduct">                          
-                              <a href="{{ item.url }}" class="cart-item__name link-styled--reverse">{{ item.product.title | escape }}</a>
+                              <a href="{{ item.url }}" class="cart-item__name link-styled--reverse">{{ item.product.title | escape | replace: '™', '<sup>TM</sup>' }}</a>
                               {%- if section.settings.show_vendor -%}
                                 <p class="cart-item__vendor">{{ item.product.vendor }}</p>
                               {%- endif -%}                          

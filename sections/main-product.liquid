@@ -96,7 +96,7 @@
             {{- block.settings.text -}}
           </p>
         {%- when 'title' -%}
-          <h1 {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>            
+          <h1 {{ block.shopify_attributes }}>{{ product.title | escape | replace: '™', '<sup>TM</sup>' }}</h1>         
         {%- when 'price' -%}
           <div {{ block.shopify_attributes }}>
             {%- render 'price', product: product, section_id: section.id, show_badges: true, unit_price: true -%}

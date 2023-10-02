@@ -31,6 +31,9 @@
     assign variant_type = variant_picker | default: settings.variant_picker
   -%}
 
+	{%- assign product_title = product.title | escape | replace: '™', '<sup>TM</sup>' -%}
+
+
   <div id="{{ product.id }}" class="product-card">
     <span class="item-added__success content--floating">
       {% render 'icon', icon: 'success' %}
@@ -71,7 +74,7 @@
             <div class="product-card__info flex jcb flex--mobile">
               <div>          
                 <div class="product-card__title">
-                  <a href="{{ product.url | within: collection }}" class="link-styled--reverse">{{ product.title | escape }}</a>
+                  <a href="{{ product.url | within: collection }}" class="link-styled--reverse">{{ product_title }}</a>
 									 <a href="{{ product.url | within: collection }}" class="product-card__subtitle">{{ product.metafields.prod.desc | strip_html | truncate: 32 }}</a>
                 </div>
 
@@ -104,7 +107,7 @@
           <div>          
             <div class="product-card__title">
               <a href="{{ product.url | within: collection }}" class="link-styled--reverse">
-                {{ product.title | escape }}
+                {{ product_title }}
               </a>
 
 							 <a href="{{ product.url | within: collection }}" class="product-card__subtitle">{{ product.metafields.prod.desc | strip_html | truncate: 32 }}</a>

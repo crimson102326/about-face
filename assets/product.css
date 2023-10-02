@@ -1054,3 +1054,15 @@ pickup-availability-drawer li h3 {
 .product__info .price-item--compare {
 	order: 0;
 }
+
+.product__info h1 sup {
+	vertical-align: unset;
+	transform: scale(0.6) translateY(-20px);
+	display: inline-block;
+}
+
+.breadcrumbs sup {
+	vertical-align: unset;
+	transform: scale(0.75) translateY(-6px);
+	display: inline-block;
+}

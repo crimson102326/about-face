@@ -20,7 +20,9 @@
         {{ collection.title | link_to: url, class: "link-styled" }}
       {%- endif %}      
       <span aria-hidden="true">/</span>
-      <span>{{ product.title }}</span>
+
+			{%- assign product_title = product.title | escape | replace: '™', '<sup>TM</sup>' -%}
+      <span>{{ product_title }}</span>
 
     {%- elsif template.name == 'collection' and collection.handle %}
       <span aria-hidden="true">/</span>

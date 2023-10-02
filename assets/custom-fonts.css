@@ -16,7 +16,8 @@
 
 @font-face {
 	font-family: 'Gothic';
-	src: url('MS-Gothic.woff');
+	/*src: url('MS-Gothic.woff');*/
+	src: url('https://cdn.shopify.com/s/files/1/0370/6064/0908/files/Ms.Gothic-Regular.ttf');
 	font-weight: normal;
 	font-style: normal;
 	font-display: fallback;

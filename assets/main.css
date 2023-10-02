@@ -2597,3 +2597,15 @@ details .details__icon {
     padding-right: 70px;
   }
 }
+
+.product-card__title sup {
+	vertical-align: unset;
+	transform: scale(0.75) translateY(-8px);
+	display: inline-block;
+}
+
+.cart-item__details sup {
+	vertical-align: unset;
+	transform: scale(0.75) translateY(-8px);
+	display: inline-block;
+}
