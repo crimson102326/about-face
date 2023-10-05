@@ -17,26 +17,6 @@
     },
     "a824ea20-c1ad-456a-a87b-3da09214854d": {
       "type": "rich-text",
-      "blocks": {
-        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-text-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Celebrate with Halsey's faves at 40% off-- Select products only:<\/p><p>Light Lock Highlight Fluid in 'Shaken or Stirred'<\/p><p>Matte Fluid Eye Paint in 'Capulets'<\/p><p>Cheek Freak Blush Balm in 'Get Some' <\/p><p>Shadowstick in 'Oxide'<\/p><p>Matte Fix Lip Pencil in 'Cradled'<\/p><p>Cherry Pick Lip Color Butter in 'Cherry Good'<\/p>"
-          }
-        },
-        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-buttons-1": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Button label",
-            "button_link_1": "",
-            "button_style": "btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-text-1",
-        "template--16010143662220__a824ea20-c1ad-456a-a87b-3da09214854d-buttons-1"
-      ],
       "settings": {
         "color_schema": "color-schema-1",
         "text_alignment": "center",
